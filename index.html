@@ -948,7 +948,7 @@ button,input,select{font:inherit;color:inherit}
     var hauteur = Math.round((FIN - DEBUT) * ECH);
     var axe = "";
     for (var t = DEBUT; t <= FIN; t += 60) {
-      axe += '<span style="top:' + Math.round((t - DEBUT) * ECH) + 'px">' + Math.floor(t / 60) + ' h</span>';
+      axe += '<span style="top:' + (Math.round((t - DEBUT) * ECH) + 33) + 'px">' + Math.floor(t / 60) + ' h</span>';
     }
     var trames = "";
     for (var u = DEBUT; u <= FIN; u += 60) {
