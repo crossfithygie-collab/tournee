@@ -410,7 +410,10 @@ button,input,select{font:inherit;color:inherit}
         { h:600, min:30,  nom:"Marc Delaby",    presta:"Coupe homme",                prix:22, qui:"manon", etat:"sans" },
         { h:645, min:90,  nom:"Laure Fontaine", presta:"Couleur racines + brushing", prix:68, qui:"cleo",  etat:"paye" },
         { h:870, min:45,  nom:"Alice Bodart",   presta:"Coupe femme",                prix:32, qui:"manon", etat:"attente" },
-        { h:900, min:120, nom:"Chloé Renard",   presta:"Balayage + soin",            prix:95, qui:"ines",  etat:"paye" }
+        { h:900, min:120, nom:"Chloé Renard",   presta:"Balayage + soin",            prix:95, qui:"ines",  etat:"paye" },
+        { h:750, min:45,  nom:"Fatima Zahri",   presta:"Coupe femme",                prix:32, qui:"manon", etat:"paye" },
+        { h:960, min:90,  nom:"Élodie Bricout", presta:"Couleur racines + brushing", prix:68, qui:"cleo",  etat:"paye" },
+        { h:1020, min:30, nom:"Hugo Pollet",    presta:"Coupe homme",                prix:22, qui:"manon", etat:"sans" }
       ],
       trou:{ h:780, qui:"ines", texte:"Désistement de 13 h 00 chez Inès." },
       relances:[
@@ -535,7 +538,8 @@ button,input,select{font:inherit;color:inherit}
 
     var b2, b3;
     if (salon) {
-      b2 = Math.round(minutes / (d.equipe.length * 8 * 60) * 100) + " %";
+      /* 7 h travaillées par coiffeuse sur la journée, pauses déduites */
+      b2 = Math.round(minutes / (d.equipe.length * 420) * 100) + " %";
       b3 = d.equipe.length;
     } else {
       b2 = minutesRoute + " min";
