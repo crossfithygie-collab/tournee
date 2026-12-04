@@ -85,6 +85,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 h1,h2,h3,h4{font-family:var(--titre);letter-spacing:-.025em;text-wrap:balance;margin:0}
 button,input,select{font:inherit;color:inherit}
 .num{font-variant-numeric:tabular-nums}
+a{color:var(--accent)}
 
 .fond{background-image:var(--wash);background-repeat:no-repeat;min-height:100%}
 .app{max-width:540px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));
@@ -98,11 +99,11 @@ button,input,select{font:inherit;color:inherit}
 .marque{font-family:var(--titre);font-weight:800;font-size:19px;letter-spacing:-.04em;display:flex;align-items:center;gap:7px}
 .pin{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
 .bascule{margin-left:auto;display:flex;background:var(--card-2);border-radius:999px;padding:3px;gap:2px}
-.bascule button{border:0;background:transparent;border-radius:999px;padding:7px 13px;font-size:12.5px;
-  font-weight:600;cursor:pointer;color:var(--muted);white-space:nowrap}
+.bascule button{border:0;background:transparent;border-radius:999px;padding:10px 13px;font-size:12.5px;
+  font-weight:600;cursor:pointer;color:var(--muted);white-space:nowrap;min-height:44px}
 .bascule button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 
-.demo{display:flex;align-items:center;gap:8px;margin-top:14px;padding:9px 14px;border-radius:999px;
+.demo{margin-top:14px;padding:10px 15px;border-radius:16px;
   background:var(--card);border:1px solid var(--line);font-size:12.5px;color:var(--muted)}
 .demo b{color:var(--ink);font-weight:600}
 
@@ -126,18 +127,20 @@ button,input,select{font:inherit;color:inherit}
 .filtres{display:flex;gap:7px;margin-top:14px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
 .filtres::-webkit-scrollbar{display:none}
 .filtres button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;
-  padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:38px}
+  padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:40px}
 .filtres button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .puce{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
 
 .fil{margin-top:16px}
 .rdv{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 16px;box-shadow:var(--shadow);
-  display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:start;position:relative;overflow:hidden}
+  position:relative;overflow:hidden}
 .rdv .bande{position:absolute;left:0;top:0;bottom:0;width:4px}
-.heure{font-family:var(--titre);font-weight:800;font-size:16px;letter-spacing:-.03em;padding-top:1px}
+.rdv .haut{display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:start;
+  width:100%;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:inherit}
+.heure{font-family:var(--titre);font-weight:800;font-size:16px;letter-spacing:-.03em;padding-top:1px;display:block}
 .heure small{display:block;font-weight:600;font-size:11.5px;color:var(--muted);letter-spacing:0}
 .rdv h3{font-size:16px;font-weight:700}
-.presta{color:var(--muted);font-size:13.5px;margin-top:1px}
+.presta{color:var(--muted);font-size:13.5px;margin-top:1px;display:block}
 .lieu{display:block;margin-top:9px;font-size:12.5px;color:var(--muted)}
 .prix{float:right;font-family:var(--titre);font-weight:700;font-size:15px}
 .etiq{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;
@@ -145,6 +148,11 @@ button,input,select{font:inherit;color:inherit}
 .etiq.att{background:var(--route-soft);color:var(--route)}
 .etiq.qui{background:var(--accent-soft);color:var(--accent)}
 .etiq.neuf{background:var(--accent);color:var(--accent-ink)}
+.outils-rdv{display:flex;gap:7px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap}
+.outils-rdv a,.outils-rdv button{flex:1;min-width:88px;border:1px solid var(--line);background:transparent;
+  border-radius:999px;padding:9px 10px;font-size:12.5px;font-weight:600;cursor:pointer;min-height:40px;
+  text-align:center;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.outils-rdv .sup{color:var(--bad);border-color:var(--bad-soft)}
 
 .trajet{display:flex;align-items:center;gap:10px;padding:9px 0 9px 24px;position:relative;
   font-size:12.5px;color:var(--route);font-weight:600}
@@ -158,17 +166,16 @@ button,input,select{font:inherit;color:inherit}
 .carte{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
 .liste{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 
-.cli{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:start}
 .ini{width:38px;height:38px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
   display:grid;place-items:center;font-family:var(--titre);font-weight:800;font-size:14px;flex:none}
-.cli h3{font-size:15.5px;font-weight:700}
-.cli .meta{font-size:12.5px;color:var(--muted);margin-top:2px}
 .jauge{height:5px;border-radius:999px;background:var(--card-2);margin-top:9px;overflow:hidden}
 .jauge i{display:block;height:100%;border-radius:999px;background:var(--bad)}
+.jauge.fid i{background:var(--accent)}
+.jauge.ok i{background:var(--good)}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;cursor:pointer;
   background:var(--ink);color:var(--bg);border-radius:999px;padding:11px 18px;font-size:14px;font-weight:600;
-  min-height:44px;transition:transform .15s ease,opacity .15s ease}
+  min-height:46px;transition:transform .15s ease,opacity .15s ease;text-decoration:none}
 .btn:hover{transform:translateY(-1px)}
 .btn:active{transform:translateY(0)}
 .btn.plein{background:var(--accent);color:var(--accent-ink)}
@@ -177,7 +184,8 @@ button,input,select{font:inherit;color:inherit}
 .btn[disabled]{opacity:.5;cursor:default;transform:none}
 .btn:focus-visible,.bascule button:focus-visible,.onglet:focus-visible,.modes button:focus-visible,
 .filtres button:focus-visible,.mini:focus-visible,.inter:focus-visible,.opt:focus-visible,.cr:focus-visible,
-.segment button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.segment button:focus-visible,input:focus-visible,select:focus-visible,.rdv .haut:focus-visible,
+.ligne-cli:focus-visible,.jour-col:focus-visible,.bloc-rdv:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 .cand{display:flex;align-items:center;gap:11px;padding:11px 0;border-top:1px solid var(--line)}
 .cand:first-child{border-top:0}
@@ -185,8 +193,8 @@ button,input,select{font:inherit;color:inherit}
 .cand h4{font-size:14.5px;font-weight:600}
 .cand .meta{font-size:12px;color:var(--muted)}
 .cand .meta.loin{color:var(--bad)}
-.mini{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 13px;
-  font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;min-height:38px}
+.mini{border:1px solid var(--line);background:transparent;border-radius:999px;padding:9px 13px;
+  font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;min-height:40px}
 .mini.fait{background:var(--good-soft);color:var(--good);border-color:transparent}
 .mini[disabled]{opacity:.45;cursor:default}
 
@@ -197,6 +205,7 @@ button,input,select{font:inherit;color:inherit}
 
 .avis{margin-top:12px;background:var(--route-soft);color:var(--route);border-radius:12px;padding:11px 13px;
   font-size:13px;font-weight:600}
+.avis.rouge{background:var(--bad-soft);color:var(--bad)}
 
 .chiffres{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
@@ -237,14 +246,14 @@ button,input,select{font:inherit;color:inherit}
 .inter[disabled]{opacity:.4;cursor:default}
 .segment{display:flex;gap:6px;margin:4px 0 12px}
 .segment button{flex:1;border:1px solid var(--line);background:transparent;border-radius:11px;padding:9px 4px;
-  font-size:13px;font-weight:600;cursor:pointer;min-height:42px}
+  font-size:13px;font-weight:600;cursor:pointer;min-height:44px}
 .segment button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .eteint{opacity:.45}
 
 .champ{margin-top:12px}
 .champ label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px}
 .champ input,.champ select{width:100%;background:var(--card-2);border:1px solid var(--line);border-radius:12px;
-  padding:12px 13px;font-size:15px;min-height:46px}
+  padding:12px 13px;font-size:16px;min-height:48px}
 .deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
 .onglets{position:fixed;left:0;right:0;bottom:0;z-index:18;background:var(--card);border-top:1px solid var(--line);
@@ -252,36 +261,11 @@ button,input,select{font:inherit;color:inherit}
   padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
 .onglets .dedans{max-width:540px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
 .onglet{border:0;background:transparent;cursor:pointer;padding:10px 2px 12px;display:flex;flex-direction:column;
-  align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:var(--muted);position:relative}
+  align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:var(--muted);position:relative;min-height:56px}
 .onglet svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .onglet[aria-selected="true"]{color:var(--accent)}
 .point{position:absolute;top:8px;left:calc(50% + 9px);width:7px;height:7px;border-radius:50%;background:var(--bad)}
 
-.entete{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px;box-shadow:var(--shadow)}
-.entete h2{font-size:23px;font-weight:800}
-.entete p{margin:6px 0 0;color:var(--muted);font-size:14px}
-.choix{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);
-  border:1px solid var(--line);border-radius:14px;padding:13px 15px;cursor:pointer;min-height:54px}
-.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
-.opt .corps{flex:1;min-width:0}
-.opt h4{font-size:14.5px;font-weight:600}
-.opt .meta{font-size:12.5px;color:var(--muted)}
-.opt .p{font-family:var(--titre);font-weight:700;font-size:15px}
-.creneaux{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:12px}
-.cr{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 6px;font-size:13.5px;
-  font-weight:600;cursor:pointer;min-height:44px}
-.cr[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.recap{margin-top:14px;background:var(--card-2);border-radius:14px;padding:14px}
-.ligne{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:3px 0}
-.ligne.fort{font-weight:700;border-top:1px solid var(--line);margin-top:7px;padding-top:9px}
-.note{font-size:12.5px;color:var(--muted);margin-top:10px}
-.ok-ecran{text-align:center;padding:26px 16px}
-.ok-rond{width:58px;height:58px;border-radius:50%;background:var(--good-soft);color:var(--good);
-  display:grid;place-items:center;margin:0 auto 14px}
-.ok-rond svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-
-/* planning */
 .axe-jour{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0;margin-top:14px;
   background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .heures{position:relative;border-right:1px solid var(--line)}
@@ -293,29 +277,28 @@ button,input,select{font:inherit;color:inherit}
   padding:8px 6px;text-align:center;font-size:12px;font-weight:700;display:flex;align-items:center;
   justify-content:center;gap:5px}
 .trame{position:absolute;left:0;right:0;border-top:1px solid var(--line);opacity:.5}
-.bloc-rdv{position:absolute;left:3px;right:3px;border-radius:9px;padding:5px 7px;overflow:hidden;
+.bloc-rdv{position:absolute;border-radius:9px;padding:5px 7px;overflow:hidden;
   color:#fff;font-size:11px;line-height:1.25;cursor:pointer;text-align:left;border:0}
 .bloc-rdv b{display:block;font-weight:700;font-size:11.5px}
 .bloc-vide{position:absolute;left:3px;right:3px;border-radius:9px;border:1.5px dashed var(--accent);
   color:var(--accent);font-size:10.5px;font-weight:700;display:grid;place-items:center}
 .semaine{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:14px}
 .jour-col{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 4px;
-  cursor:pointer;text-align:center}
+  cursor:pointer;text-align:center;min-height:76px}
 .jour-col[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
 .jour-col b{display:block;font-size:12px;font-weight:700}
 .jour-col em{font-style:normal;display:block;font-size:10.5px;color:var(--muted)}
-.mini-barres{display:flex;flex-direction:column;gap:2px;margin-top:6px;min-height:34px;justify-content:flex-end}
+.mini-barres{display:flex;flex-direction:column;gap:2px;margin-top:6px;min-height:30px;justify-content:flex-end}
 .mini-barres i{height:4px;border-radius:2px;display:block}
 .jour-col .ca{font-size:10.5px;color:var(--muted);margin-top:5px;display:block}
 
-/* fiche cliente */
 .recherche{width:100%;background:var(--card);border:1px solid var(--line);border-radius:999px;
-  padding:12px 16px;font-size:15px;min-height:46px;margin-top:14px}
+  padding:12px 16px;font-size:16px;min-height:48px;margin-top:14px}
 .ligne-cli{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);
   border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:62px}
 .ligne-cli .corps{flex:1;min-width:0}
 .ligne-cli h4{font-size:15px;font-weight:700}
-.ligne-cli .meta{font-size:12.5px;color:var(--muted)}
+.ligne-cli .meta{font-size:12.5px;color:var(--muted);display:block}
 .ligne-cli .droite{text-align:right;flex:none}
 .ligne-cli .droite b{display:block;font-family:var(--titre);font-size:14px;font-weight:700}
 .ligne-cli .droite span{font-size:11px;color:var(--muted)}
@@ -324,10 +307,8 @@ button,input,select{font:inherit;color:inherit}
   border-radius:999px;padding:3px 8px;display:inline-block;margin-top:4px}
 .pastille-fid{font-size:11px;font-weight:700;color:var(--good);background:var(--good-soft);
   border-radius:999px;padding:3px 8px;display:inline-block;margin-top:4px;margin-left:5px}
-.jauge.fid i{background:var(--accent)}
-.jauge.ok i{background:var(--good)}
 .retour{display:inline-flex;align-items:center;gap:6px;background:none;border:0;cursor:pointer;
-  color:var(--accent);font-size:13.5px;font-weight:600;padding:8px 0;margin-top:14px}
+  color:var(--accent);font-size:13.5px;font-weight:600;padding:10px 0;margin-top:12px;min-height:44px}
 .fiche-tete{display:flex;align-items:center;gap:14px}
 .fiche-tete .ini{width:52px;height:52px;font-size:18px}
 .coord{display:flex;flex-direction:column;gap:2px;margin-top:12px;font-size:13.5px;color:var(--muted)}
@@ -336,7 +317,35 @@ button,input,select{font:inherit;color:inherit}
 .histo .l:first-child{border-top:0}
 .histo .d{color:var(--muted);font-size:12.5px}
 
+.entete{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px;box-shadow:var(--shadow)}
+.entete h2{font-size:23px;font-weight:800}
+.entete p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.choix{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:13px 15px;cursor:pointer;min-height:56px}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt .corps{flex:1;min-width:0}
+.opt h4{font-size:14.5px;font-weight:600}
+.opt .meta{font-size:12.5px;color:var(--muted)}
+.opt .p{font-family:var(--titre);font-weight:700;font-size:15px}
+.creneaux{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;margin-top:12px}
+.cr{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 6px;font-size:13px;
+  font-weight:600;cursor:pointer;min-height:48px;line-height:1.3}
+.cr small{display:block;font-weight:500;font-size:11.5px;opacity:.75}
+.cr[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.recap{margin-top:14px;background:var(--card-2);border-radius:14px;padding:14px}
+.ligne{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:3px 0}
+.ligne.fort{font-weight:700;border-top:1px solid var(--line);margin-top:7px;padding-top:9px}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.coche{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:13px;color:var(--muted);cursor:pointer}
+.coche input{width:22px;height:22px;flex:none;margin:1px 0 0}
+.ok-ecran{text-align:center;padding:26px 16px}
+.ok-rond{width:58px;height:58px;border-radius:50%;background:var(--good-soft);color:var(--good);
+  display:grid;place-items:center;margin:0 auto 14px}
+.ok-rond svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
 .pied{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.pied button{background:none;border:0;color:var(--accent);font-weight:600;cursor:pointer;padding:6px 0;font-size:12.5px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 
@@ -351,7 +360,9 @@ button,input,select{font:inherit;color:inherit}
     </div>
   </div>
 
-  <div class="demo"><b>Démo</b><span id="demo-texte"></span></div>
+  <div class="demo"><b>Démo</b> <span id="demo-texte"></span>
+    Noms, adresses, codes d’accès et numéros entièrement fictifs.
+    Le côté pro est ouvert ici, il demandera un code dans la vraie application.</div>
 
   <div class="modes" role="group" aria-label="Type d’activité">
     <button type="button" id="m-domicile" aria-pressed="true">
@@ -384,7 +395,7 @@ button,input,select{font:inherit;color:inherit}
         <button class="onglet" type="button" role="tab" aria-selected="false" data-vue="clientes">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
           <span class="point" id="pastille"></span>
-          Clientes
+          Fichier
         </button>
         <button class="onglet" type="button" role="tab" aria-selected="false" data-vue="chiffres">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-6M22 19H2"/></svg>
@@ -407,37 +418,69 @@ button,input,select{font:inherit;color:inherit}
 (function(){
   "use strict";
 
-  /* ═══════════ données de démonstration ═══════════ */
+  /* ═══════════ catalogue et géographie ═══════════ */
 
   var PRESTATIONS = [
     { nom:"Coupe femme",                 min:45,  prix:32 },
     { nom:"Coupe homme",                 min:30,  prix:22 },
+    { nom:"Coupe + couleur",             min:105, prix:72 },
     { nom:"Couleur racines + brushing",  min:90,  prix:68 },
     { nom:"Balayage + soin",             min:120, prix:95 }
   ];
 
-  /* positions approximatives, pour recalculer la route quand on ajoute un rendez-vous */
+  /* positions approximatives, pour calculer la route entre deux rendez-vous */
   var POS = {
     "Seclin":[0,0], "Vendeville":[2,2], "Templemars":[3,4], "Wattignies":[1,7],
     "Houplin-Ancoisne":[-3,2], "Lille":[6,12]
   };
 
+  var JOURS = [
+    { id:"lun", nom:"Lun", date:"30" }, { id:"mar", nom:"Mar", date:"1" },
+    { id:"mer", nom:"Mer", date:"2" },  { id:"jeu", nom:"Jeu", date:"3" },
+    { id:"ven", nom:"Ven", date:"4" },  { id:"sam", nom:"Sam", date:"5" }
+  ];
+  /* la semaine proposée à la cliente, celle qui vient */
+  var PROCHAINS = [
+    { id:"lun", nom:"Lun.", date:"7 déc." },  { id:"mar", nom:"Mar.", date:"8 déc." },
+    { id:"mer", nom:"Mer.", date:"9 déc." },  { id:"jeu", nom:"Jeu.", date:"10 déc." },
+    { id:"ven", nom:"Ven.", date:"11 déc." }, { id:"sam", nom:"Sam.", date:"12 déc." }
+  ];
+
+  var OUVRE = 540, FERME = 1140;   /* 9 h à 19 h : on ne pose rien en dehors */
+  var NETTOYAGE = 10;              /* minutes de remise en état entre deux clientes, en salon */
+
+  /* ═══════════ données de démonstration ═══════════ */
+
   var DATA = {
     domicile: {
       nom:"Léa Marchand",
       sous:"Coiffeuse à domicile · Seclin, Templemars, Wattignies, Vendeville, Houplin-Ancoisne",
-      demo:" · Léa Marchand, coiffeuse à domicile, secteur Seclin. Données fictives.",
+      demo:"Léa Marchand, coiffeuse à domicile, secteur Seclin.",
       moi:"Aurélie Flament",
       equipe:null,
       rdv:[
-        { h:540, min:90, nom:"Nathalie Caron", presta:"Couleur racines + brushing", prix:68,
-          ville:"Seclin", detail:"12 rue Marx Dormoy · 2e étage, code 4417B", etat:"paye" },
-        { h:645, min:45, nom:"Sophie Lemaire", presta:"Coupe femme", prix:32,
-          ville:"Templemars", detail:"4 allée des Tilleuls · maison, portail bleu", etat:"paye" },
-        { h:705, min:120, nom:"Karine Dubus", presta:"Balayage + soin", prix:95,
-          ville:"Wattignies", detail:"7 rue du Maréchal Leclerc · se garer dans la cour", etat:"paye" },
-        { h:1020, min:105, nom:"Émilie Vasseur", presta:"Coupe + couleur", prix:72,
-          ville:"Seclin", detail:"22 rue Jean Jaurès · sonner chez Vasseur-Delbeke", etat:"attente" }
+        { jour:"lun", h:540, min:45,  nom:"Aurélie Flament",     presta:"Coupe femme",                prix:32, ville:"Seclin",           ac:10, etat:"paye" },
+        { jour:"lun", h:630, min:90,  nom:"Martine Top",         presta:"Couleur racines + brushing", prix:68, ville:"Seclin",           ac:20, etat:"paye" },
+        { jour:"lun", h:870, min:120, nom:"Julie Delplanque",    presta:"Balayage + soin",            prix:95, ville:"Vendeville",       ac:29, etat:"paye" },
+        { jour:"mar", h:555, min:120, nom:"Nadia Belkacem",      presta:"Balayage + soin",            prix:95, ville:"Vendeville",       ac:29, etat:"paye" },
+        { jour:"mar", h:720, min:45,  nom:"Claire Dassonville",  presta:"Coupe femme",                prix:32, ville:"Templemars",       ac:10, etat:"paye" },
+        { jour:"mar", h:960, min:90,  nom:"Hélène Six",          presta:"Couleur racines + brushing", prix:68, ville:"Templemars",       ac:20, etat:"paye" },
+        { jour:"mer", h:540, min:30,  nom:"Thomas Caron",        presta:"Coupe homme",                prix:22, ville:"Seclin",           ac:0,  etat:"sans" },
+        { jour:"mer", h:600, min:45,  nom:"Manon Dubus",         presta:"Coupe femme",                prix:32, ville:"Wattignies",       ac:10, etat:"paye" },
+        { jour:"jeu", h:570, min:90,  nom:"Christelle Verdière", presta:"Couleur racines + brushing", prix:68, ville:"Houplin-Ancoisne", ac:20, etat:"paye" },
+        { jour:"jeu", h:720, min:120, nom:"Sabine Leroy",        presta:"Balayage + soin",            prix:95, ville:"Seclin",           ac:29, etat:"paye" },
+        { jour:"jeu", h:930, min:45,  nom:"Léna Caruso",         presta:"Coupe femme",                prix:32, ville:"Wattignies",       ac:10, etat:"paye" },
+        { jour:"jeu", h:1020, min:30, nom:"Paul Flament",        presta:"Coupe homme",                prix:22, ville:"Seclin",           ac:0,  etat:"sans" },
+        { jour:"ven", h:540, min:90,  nom:"Nathalie Caron",      presta:"Couleur racines + brushing", prix:68, ville:"Seclin",
+          detail:"12 rue des Lilas · 2e étage, code 0000A", ac:20, etat:"paye" },
+        { jour:"ven", h:645, min:45,  nom:"Sophie Lemaire",      presta:"Coupe femme",                prix:32, ville:"Templemars",
+          detail:"4 allée des Charmes · maison, portail bleu", ac:10, etat:"paye" },
+        { jour:"ven", h:705, min:120, nom:"Karine Dubus",        presta:"Balayage + soin",            prix:95, ville:"Wattignies",
+          detail:"7 impasse du Moulin · se garer dans la cour", ac:29, etat:"paye" },
+        { jour:"ven", h:1020, min:105, nom:"Émilie Vasseur",     presta:"Coupe + couleur",            prix:72, ville:"Seclin",
+          detail:"22 rue des Peupliers · sonner chez Vasseur", ac:22, etat:"attente" },
+        { jour:"sam", h:540, min:45,  nom:"Inès Delva",          presta:"Coupe femme",                prix:32, ville:"Templemars",       ac:10, etat:"paye" },
+        { jour:"sam", h:600, min:90,  nom:"Fanny Dhaussy",       presta:"Couleur racines + brushing", prix:68, ville:"Templemars",       ac:20, etat:"paye" }
       ],
       trou:{ h:930, ville:"Wattignies", texte:"Manon a annulé hier soir." },
       relances:[
@@ -449,81 +492,28 @@ button,input,select{font:inherit;color:inherit}
           sms:"Coucou Aurélie, c’est Léa. Je passe sur Seclin lundi après-midi, je te garde un créneau ?" }
       ],
       candidates:[
-        { nom:"Léna Caruso", ou:"Wattignies", route:4, veut:"Coupe + brushing",
+        { nom:"Léna Caruso", ou:"Wattignies", route:5, veut:"Coupe + brushing",
           sms:"Léna, j’ai une place qui se libère vendredi à 15 h 30, je suis juste à côté avant. Ça t’irait ?" },
-        { nom:"Fanny Dhaussy", ou:"Templemars", route:7, veut:"Coupe femme",
+        { nom:"Fanny Dhaussy", ou:"Templemars", route:12, veut:"Coupe femme",
           sms:"Fanny, un créneau se libère vendredi 15 h 30 sur Templemars. Je te le garde une heure, tu me dis ?" },
-        { nom:"Inès Roussel", ou:"Lille", route:22, veut:"Couleur",
-          sms:"Inès, j’ai vendredi 15 h 30 mais Lille me fait 22 min de route depuis mon rendez-vous. Je préfère te proposer lundi matin." }
+        { nom:"Inès Roussel", ou:"Lille", route:20, veut:"Couleur",
+          sms:"Inès, j’ai vendredi 15 h 30 mais Lille me fait 20 min de route depuis mon rendez-vous. Je préfère te proposer lundi matin." }
       ],
-      semaine:{
-        lun:[{h:540,min:45,nom:"Aurélie Flament",presta:"Coupe femme",prix:32,ville:"Seclin"},
-             {h:630,min:90,nom:"Martine Top",presta:"Couleur racines + brushing",prix:68,ville:"Seclin"},
-             {h:870,min:120,nom:"Julie Delplanque",presta:"Balayage + soin",prix:95,ville:"Vendeville"}],
-        mar:[{h:555,min:120,nom:"Nadia Belkacem",presta:"Balayage + soin",prix:95,ville:"Vendeville"},
-             {h:720,min:45,nom:"Claire Dassonville",presta:"Coupe femme",prix:32,ville:"Templemars"},
-             {h:960,min:90,nom:"Hélène Six",presta:"Couleur racines + brushing",prix:68,ville:"Templemars"}],
-        mer:[{h:540,min:30,nom:"Thomas Caron",presta:"Coupe homme",prix:22,ville:"Seclin"},
-             {h:600,min:45,nom:"Manon Dubus",presta:"Coupe femme",prix:32,ville:"Wattignies"}],
-        jeu:[{h:570,min:90,nom:"Christelle Verdière",presta:"Couleur racines + brushing",prix:68,ville:"Houplin-Ancoisne"},
-             {h:720,min:120,nom:"Sabine Leroy",presta:"Balayage + soin",prix:95,ville:"Seclin"},
-             {h:930,min:45,nom:"Léna Caruso",presta:"Coupe femme",prix:32,ville:"Wattignies"},
-             {h:1020,min:30,nom:"Paul Flament",presta:"Coupe homme",prix:22,ville:"Seclin"}],
-        sam:[{h:510,min:45,nom:"Inès Delva",presta:"Coupe femme",prix:32,ville:"Templemars"},
-             {h:600,min:90,nom:"Fanny Dhaussy",presta:"Couleur racines + brushing",prix:68,ville:"Templemars"}]
-      },
-      clients:[
-        { nom:"Christelle Verdière", ou:"Houplin-Ancoisne", tel:"06 39 98 14 02", mail:"c.verdiere@example.com",
-          depuis:"mars 2024", visites:19, total:1216, rythme:7, ecoule:11, favori:"Couleur racines + brushing",
-          note:"Coloration 7.3. Chien qui aboie, sonner deux fois. Préfère le jeudi en fin d’après-midi.",
-          histo:[["18 sept.","Couleur racines + brushing",68],["31 juil.","Couleur racines + brushing",68],["12 juin","Coupe + couleur",72]] },
-        { nom:"Nadia Belkacem", ou:"Vendeville", tel:"06 39 98 27 55", mail:"n.belkacem@example.com",
-          depuis:"janvier 2025", visites:11, total:935, rythme:6, ecoule:9, favori:"Balayage + soin",
-          note:"Cheveux épais, prévoir 20 min de plus. Immeuble sans ascenseur, 3e étage.",
-          histo:[["2 oct.","Balayage + soin",95],["21 août","Balayage + soin",95],["3 juil.","Coupe femme",32]] },
-        { nom:"Aurélie Flament", ou:"Seclin", tel:"06 39 98 41 73", mail:"a.flament@example.com",
-          depuis:"septembre 2023", visites:28, total:1344, rythme:5, ecoule:8, favori:"Coupe femme",
-          note:"Vient avec sa fille une fois sur deux, prévoir deux coupes.",
-          histo:[["9 oct.","Coupe femme",32],["4 sept.","Coupe femme",32],["28 juil.","Coupe + couleur",72]] },
-        { nom:"Nathalie Caron", ou:"Seclin", tel:"06 39 98 55 18", mail:"n.caron@example.com",
-          depuis:"mai 2022", visites:41, total:2788, rythme:8, ecoule:8, favori:"Couleur racines + brushing",
-          note:"Code 4417B. Allergie au produit ammoniaqué, gamme sans ammoniaque uniquement.",
-          histo:[["4 déc.","Couleur racines + brushing",68],["9 oct.","Couleur racines + brushing",68],["14 août","Coupe + couleur",72]] },
-        { nom:"Karine Dubus", ou:"Wattignies", tel:"06 39 98 60 94", mail:"k.dubus@example.com",
-          depuis:"février 2025", visites:9, total:855, rythme:10, ecoule:10, favori:"Balayage + soin",
-          note:"Se gare dans la cour. Aime le café pendant la pose.",
-          histo:[["4 déc.","Balayage + soin",95],["25 sept.","Balayage + soin",95],["17 juil.","Balayage + soin",95]] },
-        { nom:"Sophie Lemaire", ou:"Templemars", tel:"06 39 98 72 36", mail:"s.lemaire@example.com",
-          depuis:"novembre 2024", visites:14, total:518, rythme:6, ecoule:6, favori:"Coupe femme",
-          note:"Portail bleu. Toujours pressée, prévoir juste la coupe.",
-          histo:[["4 déc.","Coupe femme",32],["23 oct.","Coupe femme",32],["11 sept.","Coupe femme",32]] },
-        { nom:"Émilie Vasseur", ou:"Seclin", tel:"06 39 98 83 41", mail:"e.vasseur@example.com",
-          depuis:"juin 2024", visites:16, total:1104, rythme:7, ecoule:7, favori:"Coupe + couleur",
-          note:"Sonner chez Vasseur-Delbeke. Acompte toujours réglé en retard, relancer la veille.",
-          histo:[["4 déc.","Coupe + couleur",72],["16 oct.","Coupe + couleur",72],["28 août","Coupe femme",32]] },
-        { nom:"Léna Caruso", ou:"Wattignies", tel:"06 39 98 90 27", mail:"l.caruso@example.com",
-          depuis:"août 2026", visites:3, total:96, rythme:6, ecoule:4, favori:"Coupe femme",
-          note:"Nouvelle. Venue par le bouche à oreille de Karine Dubus.",
-          histo:[["6 nov.","Coupe femme",32],["24 sept.","Coupe femme",32],["12 août","Coupe femme",32]] },
-        { nom:"Fanny Dhaussy", ou:"Templemars", tel:"06 39 98 11 68", mail:"f.dhaussy@example.com",
-          depuis:"avril 2025", visites:8, total:520, rythme:9, ecoule:5, favori:"Couleur racines + brushing",
-          note:"Travaille de nuit, ne pas proposer avant 11 h.",
-          histo:[["30 oct.","Couleur racines + brushing",68],["22 août","Couleur racines + brushing",68],["13 juin","Coupe femme",32]] }
-      ],
-      chiffres:{ ca:"3 180 €", acompte:"148 €",
-        acompteTxt:"sauvés par l’acompte : 2 lapins qui ne sont pas arrivés",
+      chiffres:{ ca:"4 450 €",
+        acompte:"49 €", acompteTxt:"d’acomptes gardés sur 2 clientes qui ne sont pas venues",
         retour:"310 €", retourTxt:"5 clientes récupérées par le rappel de retour",
-        kpi3:"11 h", kpi3Txt:"de route, 142 km, contre 16 h en septembre",
+        kpi3:"11 h", kpi3Txt:"de route, 460 km, contre 16 h en septembre",
+        kpi4:"2", kpi4Txt:"clientes absentes, couvertes par l’acompte",
         barres:[52,61,48,72,66,88] },
-      pitch:["458 € récupérés en un mois pour 29 € d’abonnement.",
-             "Cinq heures de route en moins, soit trois rendez-vous de plus par semaine si tu veux.",
-             "Le fichier clientes reste chez toi. Aucune place de marché, aucune commission."]
+      pitch:["359 € sur le mois : 310 € de clientes revenues et 49 € d’acomptes gardés, pour 29 € d’abonnement.",
+             "Cinq heures de route en moins sur le mois, soit un rendez-vous de plus par semaine.",
+             "Le fichier t’appartient : ni revente, ni place de marché, ni commission."]
     },
 
     salon: {
       nom:"Studio Cléo",
-      sous:"Salon · 3 coiffeuses, 4 postes · Seclin",
-      demo:" · Studio Cléo, salon de 3 coiffeuses à Seclin. Données fictives.",
+      sous:"Salon · 3 coiffeuses, 4 postes · 14 rue des Tisserands, Seclin",
+      demo:"Studio Cléo, salon de 3 coiffeuses à Seclin.",
       moi:"Julie Mahieu",
       equipe:[
         { id:"cleo",  nom:"Cléo",  couleur:"#5B46E5", fait:"Couleur et balayage" },
@@ -531,17 +521,38 @@ button,input,select{font:inherit;color:inherit}
         { id:"manon", nom:"Manon", couleur:"#A45A12", fait:"Coupe et barbe" }
       ],
       rdv:[
-        { h:540, min:45,  nom:"Julie Mahieu",   presta:"Coupe femme",                prix:32, qui:"cleo",  etat:"paye" },
-        { h:555, min:120, nom:"Sarah Top",      presta:"Balayage + soin",            prix:95, qui:"ines",  etat:"paye" },
-        { h:600, min:30,  nom:"Marc Delaby",    presta:"Coupe homme",                prix:22, qui:"manon", etat:"sans" },
-        { h:645, min:90,  nom:"Laure Fontaine", presta:"Couleur racines + brushing", prix:68, qui:"cleo",  etat:"paye" },
-        { h:870, min:45,  nom:"Alice Bodart",   presta:"Coupe femme",                prix:32, qui:"manon", etat:"attente" },
-        { h:900, min:120, nom:"Chloé Renard",   presta:"Balayage + soin",            prix:95, qui:"ines",  etat:"paye" },
-        { h:750, min:45,  nom:"Fatima Zahri",   presta:"Coupe femme",                prix:32, qui:"manon", etat:"paye" },
-        { h:960, min:90,  nom:"Élodie Bricout", presta:"Couleur racines + brushing", prix:68, qui:"cleo",  etat:"paye" },
-        { h:1020, min:30, nom:"Hugo Pollet",    presta:"Coupe homme",                prix:22, qui:"manon", etat:"sans" }
+        { jour:"lun", h:540, min:45,  nom:"Camille Six",      presta:"Coupe femme",                prix:32, qui:"manon", ac:10, etat:"paye" },
+        { jour:"lun", h:600, min:120, nom:"Sandra Dewulf",    presta:"Balayage + soin",            prix:95, qui:"ines",  ac:29, etat:"paye" },
+        { jour:"lun", h:630, min:90,  nom:"Patricia Lenglet", presta:"Couleur racines + brushing", prix:68, qui:"cleo",  ac:20, etat:"paye" },
+        { jour:"lun", h:870, min:45,  nom:"Léa Pruvost",      presta:"Coupe femme",                prix:32, qui:"manon", ac:10, etat:"paye" },
+        { jour:"mar", h:555, min:90,  nom:"Agnès Bultez",     presta:"Couleur racines + brushing", prix:68, qui:"cleo",  ac:20, etat:"paye" },
+        { jour:"mar", h:600, min:30,  nom:"Yanis Khelifa",    presta:"Coupe homme",                prix:22, qui:"manon", ac:0,  etat:"sans" },
+        { jour:"mar", h:780, min:120, nom:"Noémie Carlier",   presta:"Balayage + soin",            prix:95, qui:"ines",  ac:29, etat:"paye" },
+        { jour:"mar", h:960, min:45,  nom:"Sonia Bruno",      presta:"Coupe femme",                prix:32, qui:"cleo",  ac:10, etat:"paye" },
+        { jour:"mer", h:540, min:45,  nom:"Lucie Fache",      presta:"Coupe femme",                prix:32, qui:"manon", ac:10, etat:"paye" },
+        { jour:"mer", h:645, min:120, nom:"Myriam Alloun",    presta:"Balayage + soin",            prix:95, qui:"ines",  ac:29, etat:"paye" },
+        { jour:"mer", h:900, min:90,  nom:"Delphine Wyart",   presta:"Couleur racines + brushing", prix:68, qui:"cleo",  ac:20, etat:"paye" },
+        { jour:"jeu", h:540, min:90,  nom:"Hélène Cailliau",  presta:"Couleur racines + brushing", prix:68, qui:"cleo",  ac:20, etat:"paye" },
+        { jour:"jeu", h:570, min:45,  nom:"Rachida Benali",   presta:"Coupe femme",                prix:32, qui:"manon", ac:10, etat:"paye" },
+        { jour:"jeu", h:720, min:120, nom:"Océane Druart",    presta:"Balayage + soin",            prix:95, qui:"ines",  ac:29, etat:"paye" },
+        { jour:"jeu", h:960, min:30,  nom:"Victor Leroy",     presta:"Coupe homme",                prix:22, qui:"manon", ac:0,  etat:"sans" },
+        { jour:"jeu", h:990, min:90,  nom:"Isabelle Prévost", presta:"Couleur racines + brushing", prix:68, qui:"cleo",  ac:20, etat:"paye" },
+        { jour:"ven", h:540, min:45,  nom:"Julie Mahieu",     presta:"Coupe femme",                prix:32, qui:"cleo",  ac:10, etat:"paye" },
+        { jour:"ven", h:555, min:120, nom:"Sarah Top",        presta:"Balayage + soin",            prix:95, qui:"ines",  ac:29, etat:"paye" },
+        { jour:"ven", h:600, min:30,  nom:"Marc Delaby",      presta:"Coupe homme",                prix:22, qui:"manon", ac:0,  etat:"sans" },
+        { jour:"ven", h:645, min:90,  nom:"Laure Fontaine",   presta:"Couleur racines + brushing", prix:68, qui:"cleo",  ac:20, etat:"paye" },
+        { jour:"ven", h:750, min:45,  nom:"Fatima Zahri",     presta:"Coupe femme",                prix:32, qui:"manon", ac:10, etat:"paye" },
+        { jour:"ven", h:870, min:45,  nom:"Alice Bodart",     presta:"Coupe femme",                prix:32, qui:"manon", ac:10, etat:"attente" },
+        { jour:"ven", h:900, min:120, nom:"Chloé Renard",     presta:"Balayage + soin",            prix:95, qui:"ines",  ac:29, etat:"paye" },
+        { jour:"ven", h:960, min:90,  nom:"Élodie Bricout",   presta:"Couleur racines + brushing", prix:68, qui:"cleo",  ac:20, etat:"paye" },
+        { jour:"ven", h:1020, min:30, nom:"Hugo Pollet",      presta:"Coupe homme",                prix:22, qui:"manon", ac:0,  etat:"sans" },
+        { jour:"sam", h:540, min:45,  nom:"Anne Dhalluin",    presta:"Coupe femme",                prix:32, qui:"manon", ac:10, etat:"paye" },
+        { jour:"sam", h:540, min:120, nom:"Julie Top",        presta:"Balayage + soin",            prix:95, qui:"ines",  ac:29, etat:"paye" },
+        { jour:"sam", h:600, min:90,  nom:"Céline Maillard",  presta:"Couleur racines + brushing", prix:68, qui:"cleo",  ac:20, etat:"paye" },
+        { jour:"sam", h:720, min:30,  nom:"Samir Haddad",     presta:"Coupe homme",                prix:22, qui:"manon", ac:0,  etat:"sans" },
+        { jour:"sam", h:780, min:45,  nom:"Elsa Vanhove",     presta:"Coupe femme",                prix:32, qui:"cleo",  ac:10, etat:"paye" }
       ],
-      trou:{ h:780, qui:"ines", texte:"Désistement de 13 h 00 chez Inès." },
+      trou:{ h:780, qui:"ines", texte:"Désistement de 13 h chez Inès." },
       relances:[
         { nom:"Patricia Lenglet", ou:"suivie par Cléo", rythme:6, ecoule:10, panier:68,
           sms:"Bonjour Patricia, c’est le Studio Cléo. Votre couleur date de 10 semaines, Cléo a de la place jeudi à 14 h." },
@@ -558,100 +569,130 @@ button,input,select{font:inherit;color:inherit}
         { nom:"Hélène Cailliau", ou:"attend chez Cléo seulement", route:99, veut:"Balayage",
           sms:"Hélène, la place d’aujourd’hui est chez Inès et vous préférez Cléo. On vous propose jeudi avec elle." }
       ],
-      semaine:{
-        lun:[{h:540,min:45,nom:"Camille Six",presta:"Coupe femme",prix:32,qui:"manon"},
-             {h:600,min:120,nom:"Sandra Dewulf",presta:"Balayage + soin",prix:95,qui:"ines"},
-             {h:630,min:90,nom:"Patricia Lenglet",presta:"Couleur racines + brushing",prix:68,qui:"cleo"},
-             {h:870,min:45,nom:"Léa Pruvost",presta:"Coupe femme",prix:32,qui:"manon"}],
-        mar:[{h:555,min:90,nom:"Agnès Bultez",presta:"Couleur racines + brushing",prix:68,qui:"cleo"},
-             {h:600,min:30,nom:"Yanis Khelifa",presta:"Coupe homme",prix:22,qui:"manon"},
-             {h:780,min:120,nom:"Noémie Carlier",presta:"Balayage + soin",prix:95,qui:"ines"},
-             {h:960,min:45,nom:"Sonia Bruno",presta:"Coupe femme",prix:32,qui:"cleo"}],
-        mer:[{h:540,min:45,nom:"Lucie Fache",presta:"Coupe femme",prix:32,qui:"manon"},
-             {h:645,min:120,nom:"Myriam Alloun",presta:"Balayage + soin",prix:95,qui:"ines"},
-             {h:900,min:90,nom:"Delphine Wyart",presta:"Couleur racines + brushing",prix:68,qui:"cleo"}],
-        jeu:[{h:540,min:90,nom:"Hélène Cailliau",presta:"Couleur racines + brushing",prix:68,qui:"cleo"},
-             {h:570,min:45,nom:"Rachida Benali",presta:"Coupe femme",prix:32,qui:"manon"},
-             {h:720,min:120,nom:"Océane Druart",presta:"Balayage + soin",prix:95,qui:"ines"},
-             {h:960,min:30,nom:"Victor Leroy",presta:"Coupe homme",prix:22,qui:"manon"},
-             {h:990,min:90,nom:"Isabelle Prévost",presta:"Couleur racines + brushing",prix:68,qui:"cleo"}],
-        sam:[{h:510,min:45,nom:"Anne Dhalluin",presta:"Coupe femme",prix:32,qui:"manon"},
-             {h:540,min:120,nom:"Julie Top",presta:"Balayage + soin",prix:95,qui:"ines"},
-             {h:600,min:90,nom:"Céline Maillard",presta:"Couleur racines + brushing",prix:68,qui:"cleo"},
-             {h:720,min:30,nom:"Samir Haddad",presta:"Coupe homme",prix:22,qui:"manon"},
-             {h:780,min:45,nom:"Elsa Vanhove",presta:"Coupe femme",prix:32,qui:"cleo"}]
-      },
-      clients:[
-        { nom:"Patricia Lenglet", ou:"suivie par Cléo", tel:"06 39 98 20 44", mail:"p.lenglet@example.com",
-          depuis:"octobre 2021", visites:47, total:3196, rythme:6, ecoule:10, favori:"Couleur racines + brushing",
-          note:"Coloration 6.1, pose 35 min. Ne veut que Cléo.",
-          histo:[["25 sept.","Couleur racines + brushing",68],["14 août","Couleur racines + brushing",68],["3 juil.","Coupe + couleur",72]] },
-        { nom:"Sandra Dewulf", ou:"suivie par Inès", tel:"06 39 98 33 91", mail:"s.dewulf@example.com",
-          depuis:"mai 2023", visites:22, total:2090, rythme:8, ecoule:13, favori:"Balayage + soin",
-          note:"Cheveux fins, balayage très léger. A annulé deux fois en 2026.",
-          histo:[["5 sept.","Balayage + soin",95],["11 juil.","Balayage + soin",95],["20 mai","Coupe femme",32]] },
-        { nom:"Camille Six", ou:"suivie par Manon", tel:"06 39 98 46 17", mail:"c.six@example.com",
-          depuis:"février 2026", visites:7, total:224, rythme:5, ecoule:9, favori:"Coupe femme",
-          note:"Étudiante, tarif réduit le mardi.",
-          histo:[["2 oct.","Coupe femme",32],["28 août","Coupe femme",32],["24 juil.","Coupe femme",32]] },
-        { nom:"Julie Mahieu", ou:"suivie par Cléo", tel:"06 39 98 51 73", mail:"j.mahieu@example.com",
-          depuis:"janvier 2024", visites:26, total:1248, rythme:6, ecoule:6, favori:"Coupe femme",
-          note:"Vient sur sa pause déjeuner, ne pas dépasser 45 min.",
-          histo:[["4 déc.","Coupe femme",32],["21 oct.","Coupe femme",32],["9 sept.","Coupe femme",32]] },
-        { nom:"Sarah Top", ou:"suivie par Inès", tel:"06 39 98 64 28", mail:"s.top@example.com",
-          depuis:"septembre 2022", visites:33, total:3135, rythme:9, ecoule:9, favori:"Balayage + soin",
-          note:"Toujours un café noisette. Paye en plusieurs fois sur les gros balayages.",
-          histo:[["4 déc.","Balayage + soin",95],["1er oct.","Balayage + soin",95],["30 juil.","Balayage + soin",95]] },
-        { nom:"Marc Delaby", ou:"suivi par Manon", tel:"06 39 98 70 05", mail:"m.delaby@example.com",
-          depuis:"mars 2025", visites:18, total:396, rythme:4, ecoule:4, favori:"Coupe homme",
-          note:"Dégradé court, tondeuse 2 sur les côtés.",
-          histo:[["4 déc.","Coupe homme",22],["6 nov.","Coupe homme",22],["9 oct.","Coupe homme",22]] },
-        { nom:"Myriam Alloun", ou:"suivie par Inès", tel:"06 39 98 82 59", mail:"m.alloun@example.com",
-          depuis:"juillet 2026", visites:4, total:380, rythme:8, ecoule:3, favori:"Balayage + soin",
-          note:"Nouvelle, venue par la vitrine. À fidéliser.",
-          histo:[["13 nov.","Balayage + soin",95],["18 sept.","Balayage + soin",95],["24 juil.","Coupe femme",32]] },
-        { nom:"Hélène Cailliau", ou:"suivie par Cléo", tel:"06 39 98 95 36", mail:"h.cailliau@example.com",
-          depuis:"avril 2024", visites:15, total:1140, rythme:7, ecoule:5, favori:"Balayage + soin",
-          note:"N’accepte que Cléo, refuse les remplacements.",
-          histo:[["30 oct.","Balayage + soin",95],["12 sept.","Coupe + couleur",72],["25 juil.","Balayage + soin",95]] }
-      ],
-      chiffres:{ ca:"14 600 €", acompte:"420 €",
-        acompteTxt:"sauvés par l’acompte : 6 rendez-vous non honorés évités",
+      chiffres:{ ca:"7 100 €",
+        acompte:"150 €", acompteTxt:"d’acomptes gardés sur 6 clientes qui ne sont pas venues",
         retour:"890 €", retourTxt:"12 clientes récupérées par le rappel de retour",
-        kpi3:"71 %", kpi3Txt:"de postes occupés, contre 63 % en septembre",
+        kpi3:"48 %", kpi3Txt:"du temps des coiffeuses rempli, contre 44 % en septembre",
+        kpi4:"6", kpi4Txt:"rendez-vous non honorés, couverts par l’acompte",
         barres:[58,64,51,70,68,85] },
-      pitch:["1 310 € récupérés en un mois pour 69 € d’abonnement.",
+      pitch:["1 040 € sur le mois : 890 € de clientes revenues et 150 € d’acomptes gardés, pour 69 € d’abonnement.",
              "Chaque coiffeuse voit sa journée, le salon voit l’ensemble.",
-             "Le fichier clientes reste au salon. Aucune place de marché, aucune commission."]
+             "Le fichier appartient au salon : ni revente, ni place de marché, ni commission."]
     }
   };
+
+  DATA.domicile.clients = [
+    { nom:"Christelle Verdière", ou:"Houplin-Ancoisne", tel:"06 39 98 14 02", mail:"c.verdiere@example.com",
+      depuis:"mars 2024", visites:19, total:1216, rythme:7, ecoule:11, favori:"Couleur racines + brushing",
+      note:"Coloration 7.3. Chien qui aboie, sonner deux fois. Préfère le jeudi en fin d’après-midi.",
+      histo:[["18 sept.","Couleur racines + brushing",68],["31 juil.","Couleur racines + brushing",68],["12 juin","Coupe + couleur",72]] },
+    { nom:"Nadia Belkacem", ou:"Vendeville", tel:"06 39 98 27 55", mail:"n.belkacem@example.com",
+      depuis:"janvier 2025", visites:11, total:935, rythme:6, ecoule:9, favori:"Balayage + soin",
+      note:"Cheveux épais, prévoir 20 min de plus. Immeuble sans ascenseur, 3e étage.",
+      histo:[["2 oct.","Balayage + soin",95],["21 août","Balayage + soin",95],["3 juil.","Coupe femme",32]] },
+    { nom:"Aurélie Flament", ou:"Seclin", tel:"06 39 98 41 73", mail:"a.flament@example.com",
+      depuis:"septembre 2023", visites:28, total:1344, rythme:5, ecoule:8, favori:"Coupe femme",
+      note:"Vient avec sa fille une fois sur deux, prévoir deux coupes.",
+      histo:[["9 oct.","Coupe femme",32],["4 sept.","Coupe femme",32],["28 juil.","Coupe + couleur",72]] },
+    { nom:"Nathalie Caron", ou:"Seclin", tel:"06 39 98 55 18", mail:"n.caron@example.com",
+      depuis:"mai 2022", visites:41, total:2788, rythme:8, ecoule:8, favori:"Couleur racines + brushing",
+      note:"Code 0000A. Allergie à l’ammoniaque, gamme sans ammoniaque uniquement.",
+      histo:[["9 oct.","Couleur racines + brushing",68],["14 août","Coupe + couleur",72],["19 juin","Couleur racines + brushing",68]] },
+    { nom:"Karine Dubus", ou:"Wattignies", tel:"06 39 98 60 94", mail:"k.dubus@example.com",
+      depuis:"février 2025", visites:9, total:855, rythme:10, ecoule:10, favori:"Balayage + soin",
+      note:"Se gare dans la cour. Aime le café pendant la pose.",
+      histo:[["25 sept.","Balayage + soin",95],["17 juil.","Balayage + soin",95],["8 mai","Balayage + soin",95]] },
+    { nom:"Sophie Lemaire", ou:"Templemars", tel:"06 39 98 72 36", mail:"s.lemaire@example.com",
+      depuis:"novembre 2024", visites:14, total:518, rythme:6, ecoule:6, favori:"Coupe femme",
+      note:"Portail bleu. Toujours pressée, prévoir juste la coupe.",
+      histo:[["23 oct.","Coupe femme",32],["11 sept.","Coupe femme",32],["30 juil.","Coupe femme",32]] },
+    { nom:"Émilie Vasseur", ou:"Seclin", tel:"06 39 98 83 41", mail:"e.vasseur@example.com",
+      depuis:"juin 2024", visites:16, total:1104, rythme:7, ecoule:7, favori:"Coupe + couleur",
+      note:"Sonner chez Vasseur. Acompte souvent réglé en retard, relancer la veille.",
+      histo:[["16 oct.","Coupe + couleur",72],["28 août","Coupe femme",32],["10 juil.","Coupe + couleur",72]] },
+    { nom:"Léna Caruso", ou:"Wattignies", tel:"06 39 98 90 27", mail:"l.caruso@example.com",
+      depuis:"août 2026", visites:3, total:96, rythme:6, ecoule:4, favori:"Coupe femme",
+      note:"Nouvelle. Venue par le bouche à oreille de Karine Dubus.",
+      histo:[["6 nov.","Coupe femme",32],["24 sept.","Coupe femme",32],["12 août","Coupe femme",32]] },
+    { nom:"Fanny Dhaussy", ou:"Templemars", tel:"06 39 98 11 68", mail:"f.dhaussy@example.com",
+      depuis:"avril 2025", visites:8, total:520, rythme:9, ecoule:5, favori:"Couleur racines + brushing",
+      note:"Travaille de nuit, ne pas proposer avant 11 h.",
+      histo:[["30 oct.","Couleur racines + brushing",68],["22 août","Couleur racines + brushing",68],["13 juin","Coupe femme",32]] }
+  ];
+
+  DATA.salon.clients = [
+    { nom:"Patricia Lenglet", ou:"suivie par Cléo", tel:"06 39 98 20 44", mail:"p.lenglet@example.com",
+      depuis:"octobre 2021", visites:47, total:3196, rythme:6, ecoule:10, favori:"Couleur racines + brushing",
+      note:"Coloration 6.1, pose 35 min. Ne veut que Cléo.",
+      histo:[["25 sept.","Couleur racines + brushing",68],["14 août","Couleur racines + brushing",68],["3 juil.","Coupe + couleur",72]] },
+    { nom:"Sandra Dewulf", ou:"suivie par Inès", tel:"06 39 98 33 91", mail:"s.dewulf@example.com",
+      depuis:"mai 2023", visites:22, total:2090, rythme:8, ecoule:13, favori:"Balayage + soin",
+      note:"Cheveux fins, balayage très léger. A annulé deux fois en 2026.",
+      histo:[["5 sept.","Balayage + soin",95],["11 juil.","Balayage + soin",95],["20 mai","Coupe femme",32]] },
+    { nom:"Camille Six", ou:"suivie par Manon", tel:"06 39 98 46 17", mail:"c.six@example.com",
+      depuis:"février 2026", visites:7, total:224, rythme:5, ecoule:9, favori:"Coupe femme",
+      note:"Étudiante, tarif réduit le mardi.",
+      histo:[["2 oct.","Coupe femme",32],["28 août","Coupe femme",32],["24 juil.","Coupe femme",32]] },
+    { nom:"Julie Mahieu", ou:"suivie par Cléo", tel:"06 39 98 51 73", mail:"j.mahieu@example.com",
+      depuis:"janvier 2024", visites:26, total:1248, rythme:6, ecoule:6, favori:"Coupe femme",
+      note:"Vient sur sa pause déjeuner, ne pas dépasser 45 min.",
+      histo:[["21 oct.","Coupe femme",32],["9 sept.","Coupe femme",32],["29 juil.","Coupe femme",32]] },
+    { nom:"Sarah Top", ou:"suivie par Inès", tel:"06 39 98 64 28", mail:"s.top@example.com",
+      depuis:"septembre 2022", visites:33, total:3135, rythme:9, ecoule:9, favori:"Balayage + soin",
+      note:"Toujours un café noisette. Paye en plusieurs fois sur les gros balayages.",
+      histo:[["1er oct.","Balayage + soin",95],["30 juil.","Balayage + soin",95],["28 mai","Balayage + soin",95]] },
+    { nom:"Marc Delaby", ou:"suivi par Manon", tel:"06 39 98 70 05", mail:"m.delaby@example.com",
+      depuis:"mars 2025", visites:18, total:396, rythme:4, ecoule:4, favori:"Coupe homme",
+      note:"Dégradé court, tondeuse 2 sur les côtés.",
+      histo:[["6 nov.","Coupe homme",22],["9 oct.","Coupe homme",22],["11 sept.","Coupe homme",22]] },
+    { nom:"Myriam Alloun", ou:"suivie par Inès", tel:"06 39 98 82 59", mail:"m.alloun@example.com",
+      depuis:"juillet 2026", visites:4, total:380, rythme:8, ecoule:3, favori:"Balayage + soin",
+      note:"Nouvelle, venue par la vitrine. À fidéliser.",
+      histo:[["13 nov.","Balayage + soin",95],["18 sept.","Balayage + soin",95],["24 juil.","Coupe femme",32]] },
+    { nom:"Hélène Cailliau", ou:"suivie par Cléo", tel:"06 39 98 95 36", mail:"h.cailliau@example.com",
+      depuis:"avril 2024", visites:15, total:1140, rythme:7, ecoule:5, favori:"Balayage + soin",
+      note:"N’accepte que Cléo, refuse les remplacements.",
+      histo:[["30 oct.","Balayage + soin",95],["12 sept.","Coupe + couleur",72],["25 juil.","Balayage + soin",95]] }
+  ];
 
   /* ═══════════ état ═══════════ */
 
   var S = {
-    mode:"domicile",
-    vue:"jour",
-    filtre:"tous",
-    jour:"ven",
-    filtreCli:"toutes",
-    q:"",
-    fiche:null,
+    mode:"domicile", vue:"jour", filtre:"tous", jour:"ven",
+    filtreCli:"toutes", q:"", fiche:null, edite:null, supprime:null,
     R:{ acompte:true, part:30, sms:true, envoi:"moi", veille:true, retour:true, trou:true,
         fid:true, fidType:"visites", fidToutes:10, fidCadeau:"Brushing offert",
-        fidPart:5, fidSeuil:20, fidPrevenir:true },
+        fidPart:5, fidSeuil:20, fidPrevenir:true, fidBase:null },
     faits:{}
   };
+  var SEQ = 1;
 
-  try {
-    var sauve = localStorage.getItem("tournee.reglages");
-    if (sauve) {
-      var o = JSON.parse(sauve);
-      Object.keys(S.R).forEach(function(k){ if (o && k in o) S.R[k] = o[k]; });
-    }
-  } catch (e) { /* navigation privée : on garde les valeurs par défaut */ }
+  function lire(cle){
+    try { var s = localStorage.getItem(cle); return s ? JSON.parse(s) : null; } catch (e) { return null; }
+  }
+  function ecrire(cle, v){
+    try { localStorage.setItem(cle, JSON.stringify(v)); } catch (e) { /* navigation privée */ }
+  }
 
+  var sauve = lire("tournee.reglages");
+  if (sauve) Object.keys(S.R).forEach(function(k){ if (k in sauve) S.R[k] = sauve[k]; });
+
+  function garderReglages(){ ecrire("tournee.reglages", S.R); }
+
+  function charger(mode){
+    var d = lire("tournee.data." + mode);
+    if (d && d.rdv && d.clients) { DATA[mode].rdv = d.rdv; DATA[mode].clients = d.clients; }
+  }
   function garder(){
-    try { localStorage.setItem("tournee.reglages", JSON.stringify(S.R)); } catch (e) {}
+    ecrire("tournee.data." + S.mode, { rdv: D().rdv, clients: D().clients });
+  }
+  function remettreAZero(){
+    try {
+      localStorage.removeItem("tournee.data.domicile");
+      localStorage.removeItem("tournee.data.salon");
+      localStorage.removeItem("tournee.reglages");
+    } catch (e) {}
+    location.reload();
   }
 
   function D(){ return DATA[S.mode]; }
@@ -660,7 +701,7 @@ button,input,select{font:inherit;color:inherit}
 
   function hhmm(m){
     var h = Math.floor(m / 60), r = m % 60;
-    return h + "h" + (r < 10 ? "0" + r : r);
+    return h + " h " + (r < 10 ? "0" + r : r);
   }
   function duree(m){
     var h = Math.floor(m / 60), r = m % 60;
@@ -672,33 +713,15 @@ button,input,select{font:inherit;color:inherit}
   function echap(t){
     return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }
+  function sansAccent(t){
+    return t.normalize ? t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase() : String(t).toLowerCase();
+  }
   function acompteDe(prix){
     return S.R.acompte ? Math.max(5, Math.round(prix * S.R.part / 100)) : 0;
   }
-
-  /* fidélité : où en est une cliente, selon le programme réglé par la pro */
-  function fidelite(c){
-    if (!S.R.fid || !c) return null;
-    if (S.R.fidType === "cagnotte") {
-      var cagnotte = Math.round((c.total || 0) * S.R.fidPart / 100);
-      return { type:"cagnotte", valeur:cagnotte, atteint:cagnotte >= S.R.fidSeuil,
-               part:Math.min(100, Math.round(cagnotte / S.R.fidSeuil * 100)),
-               texte:cagnotte + " € de cagnotte",
-               detail:cagnotte >= S.R.fidSeuil
-                 ? "Utilisable dès maintenant sur une prestation."
-                 : "Utilisable à partir de " + S.R.fidSeuil + " €, il manque " + (S.R.fidSeuil - cagnotte) + " €." };
-    }
-    var n = S.R.fidToutes;
-    var faites = (c.visites || 0) % n;
-    var atteint = (c.visites || 0) > 0 && faites === 0;
-    var fait = atteint ? n : faites;
-    var reste = n - faites;
-    return { type:"visites", valeur:fait, atteint:atteint,
-             part:Math.round(fait / n * 100),
-             texte:fait + (fait > 1 ? " visites" : " visite") + " sur " + n,
-             detail:atteint ? S.R.fidCadeau + ", à offrir au prochain rendez-vous."
-                            : "Encore " + reste + (reste > 1 ? " visites" : " visite") +
-                              " avant « " + S.R.fidCadeau + " »." };
+  function acompteRdv(r){
+    /* un acompte déjà encaissé ne bouge pas quand on change le réglage */
+    return S.R.acompte ? (typeof r.ac === "number" ? r.ac : acompteDe(r.prix)) : 0;
   }
   function route(a, b){
     var p = POS[a], q = POS[b];
@@ -711,14 +734,118 @@ button,input,select{font:inherit;color:inherit}
     for (var i = 0; i < e.length; i++) if (e[i].id === id) return e[i];
     return null;
   }
-  function tries(){
-    return D().rdv.slice().sort(function(a, b){ return a.h - b.h; });
+  function jourDe(id){
+    return D().rdv.filter(function(r){ return r.jour === id; })
+                  .sort(function(a, b){ return a.h - b.h; });
+  }
+  function idRdv(r){
+    if (!r.rid) r.rid = "r" + (SEQ++);
+    return r.rid;
+  }
+  function parId(rid){
+    for (var i = 0; i < D().rdv.length; i++) if (D().rdv[i].rid === rid) return D().rdv[i];
+    return null;
+  }
+  function clientDe(nom){
+    var l = D().clients;
+    for (var i = 0; i < l.length; i++) if (l[i].nom === nom) return l[i];
+    return null;
+  }
+  function telDe(nom){
+    var c = clientDe(nom);
+    return c && c.tel ? c.tel : "";
+  }
+
+  /* fidélité : où en est une personne, selon le programme réglé par la pro */
+  function fidelite(c){
+    if (!S.R.fid || !c) return null;
+    if (S.R.fidType === "cagnotte") {
+      var base = (S.R.fidBase && typeof S.R.fidBase[c.nom] === "number") ? S.R.fidBase[c.nom] : 0;
+      var cagnotte = Math.max(0, Math.round(((c.total || 0) - base) * S.R.fidPart / 100));
+      return { type:"cagnotte", atteint:cagnotte >= S.R.fidSeuil,
+               part:Math.min(100, Math.round(cagnotte / S.R.fidSeuil * 100)),
+               texte:cagnotte + " € de cagnotte",
+               detail:cagnotte >= S.R.fidSeuil
+                 ? "Utilisable dès maintenant sur une prestation."
+                 : "Utilisable à partir de " + S.R.fidSeuil + " €, il manque " + (S.R.fidSeuil - cagnotte) + " €." };
+    }
+    var n = S.R.fidToutes;
+    var faites = (c.visites || 0) % n;
+    var atteint = (c.visites || 0) > 0 && faites === 0;
+    var fait = atteint ? n : faites;
+    var reste = n - faites;
+    return { type:"visites", atteint:atteint, part:Math.round(fait / n * 100),
+             texte:fait + (fait > 1 ? " visites" : " visite") + " sur " + n,
+             detail:atteint ? S.R.fidCadeau + ", à offrir au prochain rendez-vous."
+                            : "Encore " + reste + (reste > 1 ? " visites" : " visite") +
+                              " avant « " + S.R.fidCadeau + " »." };
+  }
+  /* la cagnotte démarre à zéro le jour où on l'active */
+  function poserBaseCagnotte(){
+    var base = {};
+    D().clients.forEach(function(c){ base[c.nom] = c.total || 0; });
+    S.R.fidBase = base;
+  }
+
+  /* ═══════════ conflits : le garde-fou ═══════════ */
+
+  function conflits(r, sauf){
+    var salon = !!D().equipe, out = [];
+    jourDe(r.jour).forEach(function(x){
+      if (sauf && x.rid === sauf) return;
+      var d1 = r.h, f1 = r.h + r.min, d2 = x.h, f2 = x.h + x.min;
+      if (salon) {
+        if (x.qui !== r.qui) return;
+        if (d1 < f2 + NETTOYAGE && d2 < f1 + NETTOYAGE) {
+          out.push({ genre:(d1 < f2 && d2 < f1) ? "chevauche" : "nettoyage", x:x, min:NETTOYAGE });
+        }
+        return;
+      }
+      var t = route(x.ville || "Seclin", r.ville || "Seclin").min;
+      if (d1 < f2 + t && d2 < f1 + t) {
+        out.push({ genre:(d1 < f2 && d2 < f1) ? "chevauche" : "route", x:x, min:t });
+      }
+    });
+    return out;
+  }
+
+  function texteConflit(c){
+    if (c.genre === "chevauche") {
+      return "Ça tombe en même temps que " + c.x.nom + ", de " + hhmm(c.x.h) + " à " + hhmm(c.x.h + c.x.min) + ".";
+    }
+    if (c.genre === "route") {
+      return "Il faut " + c.min + " min de route avec " + c.x.nom + " (" + (c.x.ville || "") +
+             "), qui va de " + hhmm(c.x.h) + " à " + hhmm(c.x.h + c.x.min) + ".";
+    }
+    return "Il faut " + c.min + " min de remise en état autour de " + c.x.nom + ", qui finit à " +
+           hhmm(c.x.h + c.x.min) + ".";
+  }
+
+  function charge(qui){
+    return D().rdv.reduce(function(t, r){ return t + (r.qui === qui ? r.min : 0); }, 0);
+  }
+
+  function premiereLibre(jour, h, min, presta){
+    var e = D().equipe, dispo = [];
+    for (var i = 0; i < e.length; i++) {
+      if (conflits({ jour:jour, h:h, min:min, qui:e[i].id }).length === 0) dispo.push(e[i]);
+    }
+    if (!dispo.length) return null;
+    /* on préfère la spécialité, sinon la moins chargée de la semaine */
+    var mot = sansAccent((presta || "").split(" ")[0]);
+    var bonne = dispo.filter(function(m){ return sansAccent(m.fait).indexOf(mot) !== -1; });
+    var pool = bonne.length ? bonne : dispo;
+    pool.sort(function(a, b){ return charge(a.id) - charge(b.id); });
+    return pool[0].id;
   }
 
   /* ═══════════ vue : aujourd'hui ═══════════ */
 
   function rendreJour(){
-    var d = D(), liste = tries(), salon = !!d.equipe;
+    var d = D(), salon = !!d.equipe;
+    var tout = jourDe("ven");
+    var liste = (salon && S.filtre !== "tous")
+      ? tout.filter(function(r){ return r.qui === S.filtre; }) : tout;
     var ca = 0, minutesRoute = 0, kmTotal = 0, minutes = 0;
     liste.forEach(function(r){ ca += r.prix; minutes += r.min; });
 
@@ -731,7 +858,6 @@ button,input,select{font:inherit;color:inherit}
     var corps = "", prec = null, trouPose = false;
     liste.forEach(function(r){
       if (salon) {
-        if (S.filtre !== "tous" && r.qui !== S.filtre) return;
         if (!trouPose && r.h > d.trou.h && (S.filtre === "tous" || S.filtre === d.trou.qui)) {
           corps += blocTrou(); trouPose = true;
         }
@@ -748,23 +874,17 @@ button,input,select{font:inherit;color:inherit}
       corps += carteRdv(r, false);
       prec = r;
     });
-    if (!trouPose && (S.filtre === "tous" || !salon || S.filtre === d.trou.qui)) corps += blocTrou();
+    if (!trouPose && (!salon || S.filtre === "tous" || S.filtre === d.trou.qui)) corps += blocTrou();
 
-    var b2, b3;
-    if (salon) {
-      /* 7 h travaillées par coiffeuse sur la journée, pauses déduites */
-      b2 = Math.round(minutes / (d.equipe.length * 420) * 100) + " %";
-      b3 = d.equipe.length;
-    } else {
-      b2 = minutesRoute + " min";
-      b3 = "1";
-    }
+    var cols = salon ? (S.filtre === "tous" ? d.equipe.length : 1) : 1;
+    var b2 = salon ? Math.round(minutes / (cols * 420) * 100) + " %" : minutesRoute + " min";
     h += '<div class="bandeau">' +
-      '<div><b class="num">' + ca + ' €</b><span>encaissé aujourd’hui</span></div>' +
+      '<div><b class="num">' + ca + ' €</b><span>au programme' +
+        (salon && S.filtre !== "tous" ? ' pour ' + membre(S.filtre).nom : ' aujourd’hui') + '</span></div>' +
       '<div><b class="num">' + b2 + '</b><span>' +
-        (salon ? "de postes occupés" : "de route, " + kmTotal + " km") + '</span></div>' +
-      '<div><b class="num">' + b3 + '</b><span>' +
-        (salon ? "coiffeuses au travail" : "créneau à remplir") + '</span></div>' +
+        (salon ? "du temps rempli" : "de route, " + kmTotal + " km") + '</span></div>' +
+      '<div><b class="num">' + (salon ? cols : "1") + '</b><span>' +
+        (salon ? (cols > 1 ? "coiffeuses au travail" : "coiffeuse affichée") : "créneau à remplir") + '</span></div>' +
       '</div>';
 
     if (salon) {
@@ -780,40 +900,89 @@ button,input,select{font:inherit;color:inherit}
          '<div id="zone-ajout"></div>' +
          '<div class="fil">' + corps + '</div>' +
          '<div class="pied">' + (salon
-           ? "Chaque rendez-vous est affecté à une coiffeuse. Le salon voit tout, chacune voit sa journée."
-           : "Le temps de route est compté dans l’agenda. Une cliente ne peut pas réserver un créneau que tu n’as pas le temps d’atteindre.") +
+           ? "Chaque rendez-vous est affecté à une coiffeuse, avec " + NETTOYAGE +
+             " min de remise en état entre deux clientes."
+           : "Le temps de route est compté entre deux clientes. Un rendez-vous qui ne tient pas dans la tournée est refusé.") +
          '</div>';
 
     var vue = document.getElementById("v-jour");
     vue.innerHTML = h;
-
     Array.prototype.forEach.call(vue.querySelectorAll("[data-filtre]"), function(b){
       b.addEventListener("click", function(){ S.filtre = b.dataset.filtre; rendreJour(); });
     });
-    vue.querySelector("#ouvrir-ajout").addEventListener("click", formulaireAjout);
+    var oa = vue.querySelector("#ouvrir-ajout");
+    if (oa) oa.addEventListener("click", function(){ formulaireAjout(null); });
     var t = vue.querySelector("#aller-trou");
     if (t) t.addEventListener("click", function(){ montrer("trous"); });
+    brancherCartes(vue);
+  }
+
+  function brancherCartes(vue){
+    Array.prototype.forEach.call(vue.querySelectorAll("[data-ouvre]"), function(b){
+      b.addEventListener("click", function(){ ouvrirFiche(b.dataset.ouvre); });
+    });
+    Array.prototype.forEach.call(vue.querySelectorAll("[data-modif]"), function(b){
+      b.addEventListener("click", function(){ formulaireAjout(parId(b.dataset.modif)); });
+    });
+    Array.prototype.forEach.call(vue.querySelectorAll("[data-sup]"), function(b){
+      b.addEventListener("click", function(){
+        S.supprime = (S.supprime === b.dataset.sup) ? null : b.dataset.sup;
+        rendreJour();
+      });
+    });
+    Array.prototype.forEach.call(vue.querySelectorAll("[data-supok]"), function(b){
+      b.addEventListener("click", function(){
+        var rid = b.dataset.supok;
+        D().rdv = D().rdv.filter(function(x){ return x.rid !== rid; });
+        S.supprime = null;
+        garder();
+        rendreJour(); rendrePlanning();
+      });
+    });
   }
 
   function carteRdv(r, salon){
     var m = salon ? membre(r.qui) : null;
-    var ac = acompteDe(r.prix);
+    var rid = idRdv(r);
+    var ac = acompteRdv(r);
     var etiq = "";
     if (S.R.acompte && r.etat !== "sans") {
       etiq = r.etat === "attente"
-        ? '<div class="etiq att">Acompte ' + ac + ' € en attente</div>'
-        : '<div class="etiq">Acompte ' + ac + ' € payé</div>';
+        ? '<span class="etiq att">Acompte ' + ac + ' € en attente</span>'
+        : '<span class="etiq">Acompte ' + ac + ' € payé</span>';
     }
     if (r.neuf) etiq += ' <span class="etiq neuf">Ajouté à la main</span>';
+
+    var tel = telDe(r.nom);
+    var adresse = (r.detail ? r.detail.split(" · ")[0] + ", " : "") + (r.ville || "");
+    var outils;
+    if (S.supprime === rid) {
+      outils = '<div class="outils-rdv"><span style="flex:2;min-width:140px;align-self:center;font-size:13px">' +
+        'Supprimer ce rendez-vous ?</span>' +
+        '<button type="button" class="sup" data-supok="' + rid + '">Oui, supprimer</button>' +
+        '<button type="button" data-sup="' + rid + '">Annuler</button></div>';
+    } else {
+      outils = '<div class="outils-rdv">';
+      if (tel) outils += '<a href="tel:' + tel.replace(/\s/g, "") + '">Appeler</a>';
+      if (!salon && r.ville) {
+        outils += '<a href="https://www.google.com/maps/dir/?api=1&destination=' +
+          encodeURIComponent(adresse) + '" target="_blank" rel="noopener">Itinéraire</a>';
+      }
+      outils += '<button type="button" data-modif="' + rid + '">Modifier</button>' +
+                '<button type="button" class="sup" data-sup="' + rid + '">Supprimer</button></div>';
+    }
+
     return '<article class="rdv">' +
       (m ? '<span class="bande" style="background:' + m.couleur + '"></span>' : '') +
-      '<div class="heure">' + hhmm(r.h) + '<small>' + duree(r.min) + '</small></div>' +
-      '<div><span class="prix num">' + r.prix + ' €</span>' +
+      '<button class="haut" type="button" data-ouvre="' + echap(r.nom) + '">' +
+      '<span class="heure">' + hhmm(r.h) + '<small>' + duree(r.min) + '</small></span>' +
+      '<span><span class="prix num">' + r.prix + ' €</span>' +
       '<h3>' + echap(r.nom) + '</h3>' +
-      '<div class="presta">' + echap(r.presta) + '</div>' +
-      (m ? '<div class="etiq qui">Avec ' + m.nom + '</div>' : '') +
-      (r.detail ? '<span class="lieu">' + echap(r.detail) + '</span>' : '') +
-      etiq + '</div></article>';
+      '<span class="presta">' + echap(r.presta) + '</span>' +
+      (m ? '<span class="etiq qui">Avec ' + m.nom + '</span>' : '') +
+      (r.detail ? '<span class="lieu">' + echap(r.detail) + '</span>'
+                : (!salon && r.ville ? '<span class="lieu">' + echap(r.ville) + '</span>' : '')) +
+      etiq + '</span></button>' + outils + '</article>';
   }
 
   function blocTrou(){
@@ -824,60 +993,79 @@ button,input,select{font:inherit;color:inherit}
     }
     return '<article class="trou"><h3>' + hhmm(d.trou.h) + ' · créneau libre' +
       (salon ? ' chez ' + membre(d.trou.qui).nom : '') + '</h3>' +
-      '<p>' + echap(d.trou.texte) + ' ' +
-      (salon ? "Trois clientes de la liste d’attente peuvent le prendre."
-             : "Trois clientes de la liste d’attente sont sur ta route.") + '</p>' +
+      '<p>' + echap(d.trou.texte) + ' Trois personnes attendent une place, ' +
+      (salon ? "deux peuvent venir aujourd’hui." : "deux sont sur ta route.") + '</p>' +
       '<button class="btn plein large" type="button" id="aller-trou">Voir qui peut le prendre</button></article>';
   }
 
-  /* ═══════════ ajouter un rendez-vous à la main ═══════════ */
+  /* ═══════════ ajouter ou modifier un rendez-vous ═══════════ */
 
-  function formulaireAjout(){
+  function formulaireAjout(rdv){
     var d = D(), salon = !!d.equipe, zone = document.getElementById("zone-ajout");
-    if (zone.dataset.ouvert === "1") { fermerAjout(); return; }
+    if (!zone) { montrer("jour"); setTimeout(function(){ formulaireAjout(rdv); }, 40); return; }
+    if (zone.dataset.ouvert === "1" && !rdv) { fermerAjout(); return; }
     zone.dataset.ouvert = "1";
+    S.edite = rdv ? idRdv(rdv) : null;
 
     var heures = [];
-    for (var m = 480; m <= 1140; m += 15) heures.push(m);
+    for (var m = OUVRE; m <= FERME; m += 15) heures.push(m);
+    var iPresta = 0;
+    PRESTATIONS.forEach(function(p, i){ if (rdv && p.nom === rdv.presta) iPresta = i; });
 
     zone.innerHTML =
       '<div class="carte" style="margin-top:12px">' +
-        '<h3 style="font-size:17px;font-weight:800">Nouveau rendez-vous</h3>' +
-        '<div class="champ"><label for="f-nom">Cliente</label>' +
-          '<input id="f-nom" type="text" autocomplete="off" placeholder="Prénom et nom"></div>' +
+        '<h3 style="font-size:17px;font-weight:800">' +
+          (rdv ? "Modifier le rendez-vous" : "Nouveau rendez-vous") + '</h3>' +
+        '<div class="champ"><label for="f-nom">Nom</label>' +
+          '<input id="f-nom" type="text" autocomplete="off" placeholder="Prénom et nom" value="' +
+          (rdv ? echap(rdv.nom) : "") + '"></div>' +
         '<div class="champ"><label for="f-presta">Prestation</label><select id="f-presta">' +
           PRESTATIONS.map(function(p, i){
-            return '<option value="' + i + '">' + p.nom + ' · ' + duree(p.min) + ' · ' + p.prix + ' €</option>';
+            return '<option value="' + i + '"' + (i === iPresta ? " selected" : "") + '>' +
+              p.nom + ' · ' + duree(p.min) + ' · ' + p.prix + ' €</option>';
           }).join("") + '</select></div>' +
         '<div class="deux">' +
+          '<div class="champ"><label for="f-jour">Jour</label><select id="f-jour">' +
+            JOURS.map(function(j){
+              var sel = (rdv ? rdv.jour : "ven") === j.id;
+              return '<option value="' + j.id + '"' + (sel ? " selected" : "") + '>' +
+                j.nom + ' ' + j.date + '</option>';
+            }).join("") + '</select></div>' +
           '<div class="champ"><label for="f-heure">Heure</label><select id="f-heure">' +
             heures.map(function(x){
-              return '<option value="' + x + '"' + (x === 960 ? " selected" : "") + '>' + hhmm(x) + '</option>';
+              var sel = rdv ? rdv.h === x : x === 960;
+              return '<option value="' + x + '"' + (sel ? " selected" : "") + '>' + hhmm(x) + '</option>';
             }).join("") + '</select></div>' +
-          (salon
-            ? '<div class="champ"><label for="f-qui">Coiffeuse</label><select id="f-qui">' +
-                '<option value="auto">La première libre</option>' +
-                d.equipe.map(function(x){ return '<option value="' + x.id + '">' + x.nom + '</option>'; }).join("") +
-              '</select></div>'
-            : '<div class="champ"><label for="f-ville">Ville</label><select id="f-ville">' +
-                Object.keys(POS).map(function(v){ return '<option value="' + v + '">' + v + '</option>'; }).join("") +
-              '</select></div>') +
         '</div>' +
-        (salon ? '' :
-          '<div class="champ"><label for="f-detail">Adresse et accès</label>' +
-          '<input id="f-detail" type="text" autocomplete="off" placeholder="Rue, étage, code, où se garer"></div>') +
+        (salon
+          ? '<div class="champ"><label for="f-qui">Coiffeuse</label><select id="f-qui">' +
+              '<option value="auto">La mieux placée</option>' +
+              d.equipe.map(function(x){
+                return '<option value="' + x.id + '"' + (rdv && rdv.qui === x.id ? " selected" : "") + '>' +
+                  x.nom + ' · ' + x.fait + '</option>';
+              }).join("") + '</select></div>'
+          : '<div class="champ"><label for="f-ville">Ville</label><select id="f-ville">' +
+              Object.keys(POS).map(function(v){
+                return '<option value="' + v + '"' + (rdv && rdv.ville === v ? " selected" : "") + '>' + v + '</option>';
+              }).join("") + '</select></div>' +
+            '<div class="champ"><label for="f-detail">Adresse et accès</label>' +
+              '<input id="f-detail" type="text" autocomplete="off" placeholder="Rue, étage, code, où se garer" value="' +
+              (rdv && rdv.detail ? echap(rdv.detail) : "") + '"></div>') +
+        '<div class="champ"><label for="f-tel">Téléphone</label>' +
+          '<input id="f-tel" type="tel" autocomplete="off" placeholder="06 39 98 00 00" value="' +
+          (rdv ? echap(telDe(rdv.nom)) : "") + '"></div>' +
         '<div class="row" style="margin-top:6px"><div class="corps">' +
           '<h4>Demander l’acompte</h4><p id="f-ac-txt"></p></div>' +
           '<button class="inter" type="button" id="f-ac" role="switch" aria-checked="true" aria-label="Demander l’acompte"></button>' +
         '</div>' +
-        '<div id="f-erreur" class="avis" hidden></div>' +
-        '<button class="btn plein large" type="button" id="f-ok">Ajouter au planning</button>' +
+        '<div id="f-erreur" class="avis rouge" hidden></div>' +
+        '<button class="btn plein large" type="button" id="f-ok">' +
+          (rdv ? "Enregistrer" : "Ajouter au planning") + '</button>' +
         '<button class="btn creux large" type="button" id="f-annul">Annuler</button>' +
       '</div>';
 
     var inter = document.getElementById("f-ac");
-    var demande = S.R.acompte;
-
+    var demande = rdv ? (rdv.etat !== "sans") : S.R.acompte;
     function majAc(){
       inter.setAttribute("aria-checked", String(demande && S.R.acompte));
       inter.disabled = !S.R.acompte;
@@ -885,7 +1073,7 @@ button,input,select{font:inherit;color:inherit}
       document.getElementById("f-ac-txt").textContent = !S.R.acompte
         ? "L’acompte est éteint dans les réglages."
         : (demande ? "Un lien de paiement de " + acompteDe(prix) + " € part par SMS."
-                   : "Pas d’acompte pour cette cliente.");
+                   : "Pas d’acompte pour ce rendez-vous.");
     }
     inter.addEventListener("click", function(){ if (!S.R.acompte) return; demande = !demande; majAc(); });
     document.getElementById("f-presta").addEventListener("change", majAc);
@@ -893,86 +1081,109 @@ button,input,select{font:inherit;color:inherit}
 
     document.getElementById("f-annul").addEventListener("click", fermerAjout);
     document.getElementById("f-ok").addEventListener("click", function(){
-      var nom = document.getElementById("f-nom").value.trim();
-      var err = document.getElementById("f-erreur");
-      err.hidden = true;
-      if (nom.length < 2) {
-        err.textContent = "Il manque le nom de la cliente.";
+      enregistrerRdv(rdv, demande);
+    });
+    document.getElementById("f-nom").focus();
+  }
+
+  function enregistrerRdv(rdv, demande){
+    var d = D(), salon = !!d.equipe;
+    var err = document.getElementById("f-erreur");
+    err.hidden = true;
+    var nom = document.getElementById("f-nom").value.trim();
+    if (nom.length < 2) {
+      err.textContent = "Il manque le nom.";
+      err.hidden = false;
+      document.getElementById("f-nom").focus();
+      return;
+    }
+    var p = PRESTATIONS[Number(document.getElementById("f-presta").value)];
+    var jour = document.getElementById("f-jour").value;
+    var heure = Number(document.getElementById("f-heure").value);
+    var tel = document.getElementById("f-tel").value.trim();
+
+    if (heure + p.min > FERME) {
+      err.textContent = "Ça finirait à " + hhmm(heure + p.min) + ", après la fermeture de " + hhmm(FERME) + ".";
+      err.hidden = false;
+      return;
+    }
+
+    var n = { jour:jour, h:heure, min:p.min, nom:nom, presta:p.nom, prix:p.prix,
+              neuf:true, etat:(S.R.acompte && demande) ? "attente" : "sans",
+              ac:(S.R.acompte && demande) ? acompteDe(p.prix) : 0 };
+    if (salon) {
+      var q = document.getElementById("f-qui").value;
+      if (q === "auto") q = premiereLibre(jour, heure, p.min, p.nom);
+      if (!q) {
+        err.textContent = "Personne n’est libre à " + hhmm(heure) + " ce jour-là. Choisis une autre heure.";
         err.hidden = false;
-        document.getElementById("f-nom").focus();
         return;
       }
-      var p = PRESTATIONS[Number(document.getElementById("f-presta").value)];
-      var heure = Number(document.getElementById("f-heure").value);
-      var r = { h:heure, min:p.min, nom:nom, presta:p.nom, prix:p.prix, neuf:true,
-                etat:(S.R.acompte && demande) ? "attente" : "sans" };
-      if (salon) {
-        var q = document.getElementById("f-qui").value;
-        if (q === "auto") q = premiereLibre(heure, p.min);
-        if (!q) {
-          err.textContent = "Tout le monde est occupé à " + hhmm(heure) +
-            ". Choisis une autre heure, ou une coiffeuse précise.";
-          err.hidden = false;
-          return;
-        }
-        r.qui = q;
-      } else {
-        r.ville = document.getElementById("f-ville").value;
-        r.detail = document.getElementById("f-detail").value.trim() || r.ville;
-      }
-      D().rdv.push(r);
-      fermerAjout();
-      rendreJour();
-      window.scrollTo(0, 0);
-    });
+      n.qui = q;
+    } else {
+      n.ville = document.getElementById("f-ville").value;
+      n.detail = document.getElementById("f-detail").value.trim() || n.ville;
+    }
+
+    var c = conflits(n, S.edite);
+    if (c.length) {
+      err.textContent = texteConflit(c[0]) + " Choisis une autre heure ou un autre jour.";
+      err.hidden = false;
+      return;
+    }
+
+    if (rdv) {
+      ["jour","h","min","nom","presta","prix","etat","ac","qui","ville","detail"].forEach(function(k){
+        if (k in n) rdv[k] = n[k];
+      });
+    } else {
+      n.rid = "r" + (SEQ++);
+      d.rdv.push(n);
+    }
+    noterClient(nom, tel, n);
+    fermerAjout();
+    garder();
+    rendreJour(); rendrePlanning(); rendreClientes();
+    window.scrollTo(0, 0);
+  }
+
+  function noterClient(nom, tel, r){
+    var c = clientDe(nom);
+    if (c) { if (tel) c.tel = tel; return; }
+    D().clients.push({
+      nom:nom, ou:(r.ville || (r.qui && membre(r.qui) ? "suivie par " + membre(r.qui).nom : "")),
+      tel:tel || "", mail:"", depuis:"décembre 2026", visites:1, total:r.prix,
+      rythme:0, ecoule:0, favori:r.presta,
+      note:"Fiche créée en posant le rendez-vous, à compléter.", histo:[] });
   }
 
   function fermerAjout(){
     var zone = document.getElementById("zone-ajout");
     if (zone) { zone.dataset.ouvert = "0"; zone.innerHTML = ""; }
-  }
-
-  function premiereLibre(h, min){
-    var e = D().equipe, pris = D().rdv;
-    for (var i = 0; i < e.length; i++) {
-      var libre = true;
-      for (var j = 0; j < pris.length; j++) {
-        if (pris[j].qui !== e[i].id) continue;
-        if (h < pris[j].h + pris[j].min && pris[j].h < h + min) { libre = false; break; }
-      }
-      if (libre) return e[i].id;
-    }
-    return null;
+    S.edite = null;
   }
 
   /* ═══════════ vue : planning ═══════════ */
 
-  var JOURS = [
-    { id:"lun", nom:"Lun", date:"30" }, { id:"mar", nom:"Mar", date:"1" },
-    { id:"mer", nom:"Mer", date:"2" },  { id:"jeu", nom:"Jeu", date:"3" },
-    { id:"ven", nom:"Ven", date:"4" },  { id:"sam", nom:"Sam", date:"5" }
-  ];
-  var DEBUT = 480, FIN = 1200, ECH = 0.78;   /* 8 h à 20 h, 0,78 px la minute */
-
-  function jourDe(id){
-    return id === "ven" ? tries() : (D().semaine[id] || []).slice().sort(function(a,b){ return a.h - b.h; });
-  }
+  var DEBUT = 480, FIN = 1200, ECH = 0.78;
 
   function rendrePlanning(){
     var d = D(), salon = !!d.equipe;
     var cols = salon ? d.equipe : [{ id:"lea", nom:d.nom.split(" ")[0], couleur:"#5B46E5" }];
     var liste = jourDe(S.jour);
-    var ca = 0, mn = 0;
+    var ca = 0, mn = 0, routeJour = 0;
     liste.forEach(function(r){ ca += r.prix; mn += r.min; });
+    if (!salon) {
+      for (var i = 1; i < liste.length; i++) routeJour += route(liste[i-1].ville, liste[i].ville).min;
+    }
 
     var h = '<div class="titre-vue"><p class="sur">Semaine du 30 novembre</p>' +
       '<h2>Le planning</h2>' +
-      '<p>' + (salon ? "Une colonne par coiffeuse. Touche un rendez-vous pour ouvrir la fiche."
-                     : "La journée entière, trajets compris. Touche un rendez-vous pour ouvrir la fiche.") + '</p></div>';
+      '<p>' + (salon ? "Une colonne par coiffeuse. Touche un rendez-vous pour ouvrir sa fiche."
+                     : "La journée entière, trajets compris. Touche un rendez-vous pour ouvrir sa fiche.") + '</p></div>';
 
-    /* bande des jours */
     h += '<div class="semaine" role="group" aria-label="Choisir le jour">' + JOURS.map(function(j){
-      var l = jourDe(j.id), c = 0;
+      var l = d.rdv.filter(function(r){ return r.jour === j.id; }), c = 0;
       l.forEach(function(r){ c += r.prix; });
       var barres = l.slice(0, 6).map(function(r){
         var m = salon ? membre(r.qui) : null;
@@ -984,37 +1195,42 @@ button,input,select{font:inherit;color:inherit}
         '<span class="ca num">' + c + ' €</span></button>';
     }).join("") + '</div>';
 
+    var rempli = salon ? Math.round(mn / (cols.length * 420) * 100)
+                       : Math.round((mn + routeJour) / 600 * 100);
     h += '<div class="bandeau">' +
       '<div><b class="num">' + liste.length + '</b><span>rendez-vous ce jour</span></div>' +
       '<div><b class="num">' + ca + ' €</b><span>au programme</span></div>' +
-      '<div><b class="num">' + Math.round(mn / (cols.length * 420) * 100) + ' %</b><span>du temps rempli</span></div>' +
+      '<div><b class="num">' + rempli + ' %</b><span>' +
+        (salon ? "du temps des coiffeuses" : "de ta journée, route comprise") + '</span></div>' +
       '</div>';
 
-    /* grille horaire */
     var hauteur = Math.round((FIN - DEBUT) * ECH);
-    var axe = "";
+    var axe = "", trames = "";
     for (var t = DEBUT; t <= FIN; t += 60) {
       axe += '<span style="top:' + (Math.round((t - DEBUT) * ECH) + 33) + 'px">' + Math.floor(t / 60) + ' h</span>';
-    }
-    var trames = "";
-    for (var u = DEBUT; u <= FIN; u += 60) {
-      trames += '<div class="trame" style="top:' + (Math.round((u - DEBUT) * ECH) + 33) + 'px"></div>';
+      trames += '<div class="trame" style="top:' + (Math.round((t - DEBUT) * ECH) + 33) + 'px"></div>';
     }
 
     var colonnes = cols.map(function(c){
-      var dedans = liste.filter(function(r){ return salon ? r.qui === c.id : true; }).map(function(r){
-        return '<button class="bloc-rdv" type="button" data-fiche="' + echap(r.nom) + '"' +
+      var dedans = liste.filter(function(r){ return salon ? r.qui === c.id : true; });
+      var html = dedans.map(function(r, i){
+        /* deux rendez-vous qui se chevauchent se mettent côte à côte, pas l'un sur l'autre */
+        var cote = dedans.filter(function(o, j){
+          return j < i && o.h < r.h + r.min && r.h < o.h + o.min;
+        }).length;
+        return '<button class="bloc-rdv" type="button" data-ouvre="' + echap(r.nom) + '"' +
           ' style="top:' + (Math.round((r.h - DEBUT) * ECH) + 33) + 'px;height:' +
-          Math.max(26, Math.round(r.min * ECH) - 3) + 'px;background:' + c.couleur + '">' +
+          Math.max(26, Math.round(r.min * ECH) - 3) + 'px;left:' + (cote ? "50%" : "3px") +
+          ';width:calc(' + (cote ? 50 : 100) + '% - 6px);background:' + c.couleur + '">' +
           '<b>' + hhmm(r.h) + '</b>' + echap(r.nom.split(" ")[0]) + '</button>';
       }).join("");
       if (S.jour === "ven" && (!salon || c.id === d.trou.qui) && !S.faits["trou-" + S.mode]) {
-        dedans += '<div class="bloc-vide" style="top:' + (Math.round((d.trou.h - DEBUT) * ECH) + 33) +
+        html += '<div class="bloc-vide" style="top:' + (Math.round((d.trou.h - DEBUT) * ECH) + 33) +
           'px;height:' + Math.round(45 * ECH) + 'px">libre</div>';
       }
       return '<div class="colonne">' +
         '<div class="entete-col"><span class="puce" style="background:' + c.couleur + '"></span>' + c.nom + '</div>' +
-        dedans + '</div>';
+        html + '</div>';
     }).join("");
 
     h += '<div class="axe-jour">' +
@@ -1025,7 +1241,7 @@ button,input,select{font:inherit;color:inherit}
 
     h += '<button class="btn creux large" type="button" id="aller-jour">Voir la liste du jour</button>' +
       '<div class="pied">' + (salon
-        ? "Chaque colonne est l’agenda d’une coiffeuse. Le blanc entre deux blocs, c’est ce qui se vend encore."
+        ? "Le blanc entre deux blocs, c’est du temps encore vendable."
         : "Les blancs entre deux rendez-vous comptent le trajet, pas seulement la prestation.") + '</div>';
 
     var vue = document.getElementById("v-planning");
@@ -1033,26 +1249,17 @@ button,input,select{font:inherit;color:inherit}
     Array.prototype.forEach.call(vue.querySelectorAll("[data-jour]"), function(b){
       b.addEventListener("click", function(){ S.jour = b.dataset.jour; rendrePlanning(); });
     });
-    Array.prototype.forEach.call(vue.querySelectorAll("[data-fiche]"), function(b){
-      b.addEventListener("click", function(){ ouvrirFiche(b.dataset.fiche); });
-    });
     vue.querySelector("#aller-jour").addEventListener("click", function(){ montrer("jour"); });
+    brancherCartes(vue);
   }
 
-  /* ═══════════ fiche d'une cliente ═══════════ */
-
-  function clientDe(nom){
-    var l = D().clients;
-    for (var i = 0; i < l.length; i++) if (l[i].nom === nom) return l[i];
-    return null;
-  }
+  /* ═══════════ fiche d'une personne ═══════════ */
 
   function ouvrirFiche(nom){
     var c = clientDe(nom);
     if (!c) {
-      /* une cliente ajoutée à la main ou croisée dans le planning sans fiche complète */
-      c = { nom:nom, ou:"", tel:"", mail:"", depuis:"aujourd’hui", visites:1, total:0,
-            rythme:0, ecoule:0, favori:"", note:"Fiche créée à la volée, à compléter.", histo:[] };
+      c = { nom:nom, ou:"", tel:"", mail:"", depuis:"cette semaine", visites:1, total:0,
+            rythme:0, ecoule:0, favori:"", note:"Pas encore de fiche complète.", histo:[] };
     }
     S.fiche = c;
     rendreFiche();
@@ -1064,39 +1271,37 @@ button,input,select{font:inherit;color:inherit}
     if (!c) return;
     var retard = c.rythme ? c.ecoule - c.rythme : 0;
     var moyen = c.visites ? Math.round(c.total / c.visites) : 0;
+    var f = fidelite(c);
 
     document.getElementById("v-fiche").innerHTML =
-      '<button class="retour" type="button" id="f-retour">← Toutes les clientes</button>' +
+      '<button class="retour" type="button" id="f-retour">← Tout le fichier</button>' +
       '<div class="carte">' +
         '<div class="fiche-tete"><div class="ini">' + initiales(c.nom) + '</div>' +
           '<div style="min-width:0"><h2 style="font-size:21px;font-weight:800">' + echap(c.nom) + '</h2>' +
           '<p style="margin:2px 0 0;font-size:13px;color:var(--muted)">' +
-          (c.ou ? echap(c.ou) + ' · ' : '') + 'cliente depuis ' + c.depuis + '</p></div></div>' +
-        (retard > 0 ? '<div class="pastille-retard">' + retard + ' semaines de retard sur son rythme</div>' : '') +
+          (c.ou ? echap(c.ou) + ' · ' : '') + 'au fichier depuis ' + c.depuis + '</p></div></div>' +
+        (retard > 0 ? '<div class="pastille-retard">' + retard +
+          (retard > 1 ? ' semaines' : ' semaine') + ' de retard sur son rythme</div>' : '') +
         '<div class="coord">' +
-          (c.tel ? '<span>' + c.tel + '</span>' : '') +
+          (c.tel ? '<span><a href="tel:' + c.tel.replace(/\s/g, "") + '">' + c.tel + '</a></span>' : '') +
           (c.mail ? '<span>' + c.mail + '</span>' : '') +
         '</div>' +
       '</div>' +
 
       '<div class="bandeau">' +
-        '<div><b class="num">' + c.visites + '</b><span>visites</span></div>' +
+        '<div><b class="num">' + c.visites + '</b><span>' + (c.visites > 1 ? 'visites' : 'visite') + '</span></div>' +
         '<div><b class="num">' + c.total + ' €</b><span>dépensés en tout</span></div>' +
         '<div><b class="num">' + moyen + ' €</b><span>panier moyen</span></div>' +
       '</div>' +
 
-      (function(){
-        var f = fidelite(c);
-        if (!f) return "";
-        return '<div class="bloc"><h3>Fidélité</h3><div class="carte">' +
-          '<div style="display:flex;align-items:baseline;gap:10px">' +
-            '<b style="font-family:var(--titre);font-size:21px;font-weight:800">' + f.texte + '</b>' +
-            (f.atteint ? '<span class="etiq" style="margin:0">Récompense gagnée</span>' : '') +
-          '</div>' +
-          '<div class="jauge fid' + (f.atteint ? " ok" : "") + '"><i style="width:' + f.part + '%"></i></div>' +
-          '<p style="margin:9px 0 0;font-size:13px;color:var(--muted)">' + echap(f.detail) + '</p>' +
-        '</div></div>';
-      })() +
+      (f ? '<div class="bloc"><h3>Fidélité</h3><div class="carte">' +
+        '<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">' +
+          '<b style="font-family:var(--titre);font-size:21px;font-weight:800">' + f.texte + '</b>' +
+          (f.atteint ? '<span class="etiq" style="margin:0">Récompense gagnée</span>' : '') +
+        '</div>' +
+        '<div class="jauge fid' + (f.atteint ? " ok" : "") + '"><i style="width:' + f.part + '%"></i></div>' +
+        '<p style="margin:9px 0 0;font-size:13px;color:var(--muted)">' + echap(f.detail) + '</p>' +
+      '</div></div>' : "") +
 
       '<div class="bloc"><h3>Ce qu’il faut savoir</h3><div class="carte">' +
         '<div class="row"><div class="corps"><h4>Rythme</h4>' +
@@ -1114,6 +1319,7 @@ button,input,select{font:inherit;color:inherit}
         }).join("") + '</div></div>' : '') +
 
       '<button class="btn plein large" type="button" id="f-rdv">Lui poser un rendez-vous</button>' +
+      (c.tel ? '<a class="btn creux large" href="tel:' + c.tel.replace(/\s/g, "") + '">Appeler</a>' : "") +
       '<button class="btn creux large" type="button" id="f-msg"' + (S.R.sms ? "" : " disabled") + '>' +
         (S.R.sms ? (S.R.envoi === "moi" ? "Lui écrire depuis mon téléphone" : "Lui envoyer un message")
                  : "Messages éteints dans les réglages") + '</button>' +
@@ -1124,88 +1330,99 @@ button,input,select{font:inherit;color:inherit}
     document.getElementById("f-rdv").addEventListener("click", function(){
       montrer("jour");
       setTimeout(function(){
-        formulaireAjout();
+        formulaireAjout(null);
         var n = document.getElementById("f-nom");
         if (n) { n.value = c.nom; n.focus(); }
-      }, 30);
+        var t = document.getElementById("f-tel");
+        if (t && c.tel) t.value = c.tel;
+        var v = document.getElementById("f-ville");
+        if (v && c.ou && POS[c.ou]) v.value = c.ou;
+      }, 60);
     });
     var msg = document.getElementById("f-msg");
     if (msg && !msg.disabled) {
       msg.addEventListener("click", function(){
+        var tu = !D().equipe;
+        var texte = "Bonjour " + c.nom.split(" ")[0] + ", c’est " + D().nom + ". " +
+          (tu ? "Je pense à toi, on se revoit bientôt ?" : "Je pense à vous, on vous revoit bientôt ?");
         document.getElementById("f-sortie").innerHTML =
-          '<div class="bulle"><em>' + (S.R.envoi === "moi" ? "Ouvert dans tes SMS" : "Envoyé") + '</em>' +
-          "Bonjour " + echap(c.nom.split(" ")[0]) + ", c’est " + echap(D().nom.split(" ")[0]) +
-          ". Je pense à vous, on vous revoit bientôt ?</div>";
+          '<div class="bulle"><em>' + (S.R.envoi === "moi" ? "Prêt dans tes SMS" : "Envoyé") + '</em>' +
+          echap(texte) + '</div>' +
+          (c.tel && S.R.envoi === "moi"
+            ? '<a class="btn creux large" href="sms:' + c.tel.replace(/\s/g, "") + '">Ouvrir Messages</a>' : "");
         msg.disabled = true;
         msg.textContent = "Message préparé";
       });
     }
   }
 
-  /* ═══════════ vue : clientes ═══════════ */
+  /* ═══════════ vue : le fichier ═══════════ */
 
   function libelleEnvoi(){
     return S.R.envoi === "moi" ? "Ouvrir le message sur mon téléphone" : "Envoyer le rappel";
-  }
-
-  function sansAccent(t){
-    return t.normalize ? t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase() : t.toLowerCase();
   }
 
   function rendreClientes(){
     var d = D();
     var actif = S.R.sms && S.R.retour;
     var tous = d.clients;
-    var enRetard = tous.filter(function(c){ return c.ecoule > c.rythme; });
-    var enJeu = enRetard.reduce(function(t, c){ return t + Math.round(c.total / c.visites); }, 0);
-
-    var filtres = [
-      { id:"toutes",  nom:"Toutes (" + tous.length + ")" },
-      { id:"retard",  nom:"En retard (" + enRetard.length + ")" },
-      { id:"neuves",  nom:"Nouvelles" },
-      { id:"fideles", nom:"Fidèles" }
-    ];
+    var enRetard = tous.filter(function(c){ return c.rythme && c.ecoule > c.rythme; });
+    var enJeu = enRetard.reduce(function(t, c){ return t + Math.round(c.total / Math.max(1, c.visites)); }, 0);
+    var neuves = tous.filter(function(c){ return c.visites <= 6; });
+    var fideles = tous.filter(function(c){ return c.visites >= 15; });
 
     var vus = tous.filter(function(c){
-      if (S.filtreCli === "retard"  && c.ecoule <= c.rythme) return false;
+      if (S.filtreCli === "retard"  && !(c.rythme && c.ecoule > c.rythme)) return false;
       if (S.filtreCli === "neuves"  && c.visites > 6) return false;
       if (S.filtreCli === "fideles" && c.visites < 15) return false;
-      if (S.q && sansAccent(c.nom + " " + c.ou).indexOf(sansAccent(S.q)) === -1) return false;
+      if (S.q && sansAccent(c.nom + " " + c.ou + " " + (c.tel || "").replace(/\s/g, "") + " " + (c.mail || ""))
+            .indexOf(sansAccent(S.q.replace(/\s/g, ""))) === -1) return false;
       return true;
-    }).sort(function(a, b){ return (b.ecoule - b.rythme) - (a.ecoule - a.rythme); });
+    }).sort(function(a, b){
+      return ((b.ecoule - b.rythme) || 0) - ((a.ecoule - a.rythme) || 0);
+    });
 
-    var h = '<div class="titre-vue"><p class="sur">Fichier clientes</p>' +
-      '<h2>Toutes tes clientes</h2>' +
-      '<p>Qui est en retard sur son rythme, qui vient de commencer, qui tient la maison.</p></div>' +
+    var filtres = [
+      { id:"toutes",  nom:"Tout le fichier (" + tous.length + ")" },
+      { id:"retard",  nom:"En retard (" + enRetard.length + ")" },
+      { id:"neuves",  nom:"Nouvelles (" + neuves.length + ")" },
+      { id:"fideles", nom:"Fidèles (" + fideles.length + ")" }
+    ];
+
+    var h = '<div class="titre-vue"><p class="sur">Le fichier</p>' +
+      '<h2>Tout ton fichier</h2>' +
+      '<p>Qui est en retard sur son rythme, qui vient de commencer, qui revient depuis des années.</p></div>' +
       '<div class="bandeau">' +
-        '<div><b class="num">' + tous.length + '</b><span>clientes suivies</span></div>' +
+        '<div><b class="num">' + tous.length + '</b><span>personnes suivies</span></div>' +
         '<div><b class="num">' + enRetard.length + '</b><span>en retard</span></div>' +
         '<div><b class="num">' + enJeu + ' €</b><span>de chiffre en jeu</span></div>' +
       '</div>' +
-      '<input class="recherche" id="q" type="search" autocomplete="off" placeholder="Chercher une cliente" value="' +
-        echap(S.q || "") + '">' +
+      '<input class="recherche" id="q" type="search" autocomplete="off" ' +
+        'placeholder="Chercher un nom, une ville, un numéro" value="' + echap(S.q || "") + '">' +
       '<div class="filtres" role="group" aria-label="Filtrer">' + filtres.map(function(f){
         return '<button type="button" data-fcli="' + f.id + '" aria-pressed="' + (S.filtreCli === f.id) + '">' +
           f.nom + '</button>';
-      }).join("") + '</div>';
+      }).join("") + '</div>' +
+      '<p class="note">' + vus.length + ' sur ' + tous.length + ' affichées.</p>';
 
     if (!actif && enRetard.length) {
       h += '<div class="avis">Les rappels de retour sont éteints dans les réglages. ' +
-           'Les clientes en retard restent listées, mais rien ne part.</div>';
+           'Les personnes en retard restent listées, mais rien ne part.</div>';
     }
 
     h += '<div class="liste">' + (vus.length ? vus.map(function(c){
-      var retard = c.ecoule - c.rythme;
+      var retard = c.rythme ? c.ecoule - c.rythme : 0;
       var f = fidelite(c);
       return '<button class="ligne-cli' + (retard > 0 ? " retard" : "") + '" type="button" data-cli="' + echap(c.nom) + '">' +
         '<span class="ini">' + initiales(c.nom) + '</span>' +
         '<span class="corps"><h4>' + echap(c.nom) + '</h4>' +
-        '<span class="meta">' + echap(c.ou) + ' · ' + c.visites + ' visites</span>' +
+        '<span class="meta">' + echap(c.ou || "fiche à compléter") + ' · ' + c.visites +
+          (c.visites > 1 ? ' visites' : ' visite') + '</span>' +
         (retard > 0 ? '<span class="pastille-retard">' + retard + ' sem. de retard</span>' : '') +
         (f && f.atteint ? '<span class="pastille-fid">Récompense à donner</span>' : '') + '</span>' +
-        '<span class="droite"><b class="num">' + Math.round(c.total / c.visites) + ' €</b>' +
-        '<span>il y a ' + c.ecoule + ' sem.</span></span></button>';
-    }).join("") : '<div class="carte" style="text-align:center;color:var(--muted)">Aucune cliente ne correspond.</div>') +
+        '<span class="droite"><b class="num">' + Math.round(c.total / Math.max(1, c.visites)) + ' €</b>' +
+        '<span>' + (c.rythme ? 'il y a ' + c.ecoule + ' sem.' : 'nouvelle') + '</span></span></button>';
+    }).join("") : '<div class="carte" style="text-align:center;color:var(--muted)">Personne ne correspond.</div>') +
     '</div>';
 
     if (enRetard.length && (S.filtreCli === "toutes" || S.filtreCli === "retard")) {
@@ -1213,8 +1430,9 @@ button,input,select{font:inherit;color:inherit}
         var fait = S.faits["rel-" + S.mode + "-" + i];
         return '<article class="carte" style="margin-bottom:10px">' +
           '<h3 style="font-size:15.5px;font-weight:700">' + echap(r.nom) + '</h3>' +
-          '<div class="meta" style="font-size:12.5px;color:var(--muted);margin-top:2px">' +
-            r.ecoule + ' semaines sans venir, ' + (r.ecoule - r.rythme) + ' de retard · ' + r.panier + ' € en jeu</div>' +
+          '<div style="font-size:12.5px;color:var(--muted);margin-top:2px">' +
+            r.ecoule + ' semaines sans venir, soit ' + (r.ecoule - r.rythme) +
+            ' semaines de retard · ' + r.panier + ' € en jeu</div>' +
           '<div class="jauge"><i style="width:' + Math.min(100, Math.round(r.ecoule / r.rythme * 62)) + '%"></i></div>' +
           '<div class="bulle"><em>Message prêt</em>' + echap(r.sms) + '</div>' +
           '<button class="btn ' + (fait ? "creux" : "plein") + ' large" type="button" data-rel="' + i + '"' +
@@ -1272,7 +1490,7 @@ button,input,select{font:inherit;color:inherit}
       '<h2>Remplir le trou de ' + hhmm(d.trou.h) + '</h2>' +
       '<p>' + (salon
         ? "Classées selon la coiffeuse qu’elles suivent. Celle qui ne veut que Cléo se voit proposer un autre jour."
-        : "Classées par temps de route depuis ton rendez-vous précédent, à Wattignies.") + '</p></div>';
+        : "Classées par temps de route depuis le rendez-vous précédent, à Wattignies.") + '</p></div>';
 
     if (!actif) h += '<div class="avis">Les propositions de créneau sont éteintes dans les réglages.</div>';
 
@@ -1288,17 +1506,15 @@ button,input,select{font:inherit;color:inherit}
           (fait || !actif ? " disabled" : "") + '>' +
           (fait ? echap(fait) : (loin ? "Autre jour" : "Proposer")) + '</button></div>';
     }).join("") + '</div>' +
-      '<div class="bulle"><em>Message envoyé</em>' +
-        echap(S.faits["sms-" + S.mode] || "Choisis une cliente pour voir le message.") + '</div></div>';
+      '<div class="bulle"><em>' + (S.R.envoi === "moi" ? "Prêt dans tes SMS" : "Message envoyé") + '</em>' +
+        echap(S.faits["sms-" + S.mode] || "Choisis une personne pour voir le message.") + '</div></div>';
 
     h += '<div class="pitch"><h3>Pourquoi ça marche</h3><ul>' +
       (salon
         ? '<li>La liste d’attente sait qui suit quelle coiffeuse, donc elle ne propose pas n’importe qui à n’importe qui.</li>'
         : '<li>La liste d’attente connaît l’adresse de chacune, donc elle ne propose que ce qui tient dans la tournée.</li>') +
-      '<li>La première qui répond prend la place, les autres reçoivent un mot pour la prochaine fois.</li>' +
-      (salon
-        ? '<li>Le poste se remplit en quelques minutes, sans que personne décroche le téléphone.</li>'
-        : '<li>Le créneau se remplit en quelques minutes, sans story ni appels en série.</li>') +
+      '<li>La première qui répond prend la place.</li>' +
+      '<li>Le créneau se remplit souvent dans l’heure, sans décrocher le téléphone.</li>' +
       '</ul></div>';
 
     var vue = document.getElementById("v-trous");
@@ -1312,6 +1528,7 @@ button,input,select{font:inherit;color:inherit}
         if (!loin) S.faits["trou-" + S.mode] = c.nom.split(" ")[0];
         rendreTrous();
         rendreJour();
+        rendrePlanning();
       });
     });
   }
@@ -1324,7 +1541,7 @@ button,input,select{font:inherit;color:inherit}
     document.getElementById("v-chiffres").innerHTML =
       '<div class="titre-vue"><p class="sur">Novembre 2026</p>' +
       '<h2>Ce que ça t’a rapporté</h2>' +
-      '<p>Pas des statistiques, des euros que tu n’aurais pas eus.</p></div>' +
+      '<p>Ce que l’application a rapporté le mois dernier, poste par poste.</p></div>' +
       '<div class="chiffres">' +
         '<div class="kpi gros"><b class="num">' + c.ca + '</b><span>chiffre d’affaires du mois</span>' +
           '<div class="barres" aria-hidden="true">' +
@@ -1339,11 +1556,13 @@ button,input,select{font:inherit;color:inherit}
           (rappels ? c.retour : "0 €") + '</b><span>' +
           (rappels ? c.retourTxt : "rappels éteints : personne n’est relancé") + '</span></div>' +
         '<div class="kpi"><b class="num">' + c.kpi3 + '</b><span>' + c.kpi3Txt + '</span></div>' +
-        '<div class="kpi"><b class="num">0</b><span>rendez-vous non honoré ce mois-ci</span></div>' +
+        '<div class="kpi"><b class="num">' + c.kpi4 + '</b><span>' + c.kpi4Txt + '</span></div>' +
       '</div>' +
-      '<div class="pitch"><h3>L’argument de vente, en une phrase</h3><ul>' +
-        d.pitch.map(function(x){ return '<li>' + x + '</li>'; }).join("") + '</ul></div>' +
-      '<div class="pied">Chiffres d’exemple. Les deux cases vertes s’éteignent si tu coupes l’acompte ou les rappels.</div>';
+      '<div class="pitch"><h3>L’argument de vente</h3><ul>' +
+        d.pitch.map(function(x){ return '<li>' + x + '</li>'; }).join("") + '</ul>' +
+        '<p style="margin:11px 0 0;font-size:13px">Les SMS envoyés par le service sont facturés 0,05 € pièce, ' +
+        'en plus de l’abonnement. Envoyés depuis ton téléphone, ils ne coûtent rien.</p></div>' +
+      '<div class="pied">Chiffres d’exemple, cohérents avec le planning de la semaine affichée.</div>';
   }
 
   /* ═══════════ vue : réglages ═══════════ */
@@ -1373,7 +1592,7 @@ button,input,select{font:inherit;color:inherit}
     document.getElementById("v-reglages").innerHTML =
       '<div class="titre-vue"><p class="sur">Réglages</p>' +
       '<h2>Ce que tu allumes ou pas</h2>' +
-      '<p>Chaque interrupteur change tout de suite ce que voient la cliente et toi.</p></div>' +
+      '<p>Chaque interrupteur change aussitôt ce que tu vois et ce que voit la cliente.</p></div>' +
 
       '<div class="bloc"><h3>L’acompte à la réservation</h3><div class="carte">' +
         ligne("Demander un acompte",
@@ -1381,29 +1600,30 @@ button,input,select{font:inherit;color:inherit}
               inter("r-acompte", S.R.acompte)) +
         '<div class="' + (S.R.acompte ? "" : "eteint") + '">' +
           '<div class="row"><div class="corps"><h4>Part demandée</h4>' +
-            '<p>Sur une coupe à 32 €, cela fait ' + Math.max(5, Math.round(32 * S.R.part / 100)) + ' €.</p></div></div>' +
+            '<p>Sur une coupe à 32 €, cela fait ' + Math.max(5, Math.round(32 * S.R.part / 100)) + ' €. ' +
+            'Les acomptes déjà encaissés ne changent pas.</p></div></div>' +
           '<div class="segment">' +
             [20, 30, 50].map(function(p){
               return '<button type="button" data-part="' + p + '" aria-pressed="' + (S.R.part === p) + '"' +
                 (S.R.acompte ? "" : " disabled") + '>' + p + ' %</button>';
             }).join("") + '</div>' +
+          '<div class="row"><div class="corps"><h4>Annulation</h4>' +
+            '<p>Remboursé si la cliente annule plus de 24 h avant, acquis au-delà. ' +
+            'Cette règle figure dans les conditions qu’elle accepte avant de payer.</p></div></div>' +
         '</div>' +
-        ligne("Remboursé si annulation plus de 24 h avant", "Au-delà, l’acompte reste acquis.",
-              inter("r-rembours", true, true)) +
       '</div>' +
       (S.R.acompte ? "" :
-        '<div class="avis">Sans acompte, rien n’empêche un lapin. En novembre, l’acompte a évité ' +
-        (salon ? "6 rendez-vous non honorés, soit 420 €" : "2 annulations de dernière minute, soit 148 €") + '.</div>') +
+        '<div class="avis">Sans acompte, rien n’empêche un lapin. En novembre, l’acompte a couvert ' +
+        (salon ? "6 rendez-vous non honorés, soit 150 €" : "2 clientes absentes, soit 49 €") + '.</div>') +
       '</div>' +
 
       '<div class="bloc"><h3>Les rappels par SMS</h3><div class="carte">' +
-        ligne("Service de rappels", "Tout ce qui part automatiquement vers les clientes.",
-              inter("r-sms", S.R.sms)) +
+        ligne("Service de rappels", "Tout ce qui part vers les clientes.", inter("r-sms", S.R.sms)) +
         '<div class="' + (S.R.sms ? "" : "eteint") + '">' +
           '<div class="row"><div class="corps"><h4>Qui envoie</h4><p>' +
             (S.R.envoi === "moi"
-              ? "Le message s’ouvre dans tes SMS, tu appuies sur envoyer. Gratuit, et la cliente peut te répondre."
-              : "Le service envoie tout seul, même quand tu as les mains dans les cheveux. Environ 0,05 € le SMS.") +
+              ? "Le message s’ouvre dans tes SMS, tu appuies sur envoyer. Rien à payer en plus, et la cliente peut te répondre."
+              : "Le service envoie tout seul, même quand tu as les mains dans les cheveux. Environ 0,05 € le SMS, en plus de l’abonnement.") +
           '</p></div></div>' +
           '<div class="segment">' +
             '<button type="button" data-envoi="moi" aria-pressed="' + (S.R.envoi === "moi") + '"' +
@@ -1414,6 +1634,9 @@ button,input,select{font:inherit;color:inherit}
           ligneSous("Rappel la veille du rendez-vous", inter("r-veille", S.R.veille, !S.R.sms)) +
           ligneSous("Relance des clientes en retard", inter("r-retour", S.R.retour, !S.R.sms)) +
           ligneSous("Proposer un créneau qui se libère", inter("r-trou", S.R.trou, !S.R.sms)) +
+          '<div class="row"><div class="corps"><h4>Accord de la cliente</h4>' +
+            '<p>Elle accepte les rappels en cochant la case au moment de réserver. ' +
+            'Sans accord, aucun message ne part.</p></div></div>' +
         '</div>' +
       '</div></div>' +
 
@@ -1425,7 +1648,8 @@ button,input,select{font:inherit;color:inherit}
           '<div class="row"><div class="corps"><h4>Comment ça compte</h4><p>' +
             (S.R.fidType === "visites"
               ? "Une récompense toutes les " + S.R.fidToutes + " visites, quel que soit le montant."
-              : "Elle cumule " + S.R.fidPart + " % de ce qu’elle dépense, à utiliser dès " + S.R.fidSeuil + " €.") +
+              : "Elle cumule " + S.R.fidPart + " % de ce qu’elle dépense, à utiliser dès " + S.R.fidSeuil +
+                " €. La cagnotte démarre à zéro le jour où tu l’actives.") +
           '</p></div></div>' +
           '<div class="segment">' +
             '<button type="button" data-fidtype="visites" aria-pressed="' + (S.R.fidType === "visites") + '"' +
@@ -1435,7 +1659,8 @@ button,input,select{font:inherit;color:inherit}
           '</div>' +
           (S.R.fidType === "visites"
             ? '<div class="row"><div class="corps"><h4>Toutes les combien</h4>' +
-                '<p>Sur une cliente qui vient toutes les 6 semaines, cela fait une récompense par an environ.</p></div></div>' +
+                '<p>Sur une cliente qui vient toutes les 6 semaines, cela fait une récompense tous les ' +
+                Math.round(S.R.fidToutes * 6 / 4.3) + ' mois environ.</p></div></div>' +
               '<div class="segment">' + [5, 8, 10].map(function(n){
                 return '<button type="button" data-fidtoutes="' + n + '" aria-pressed="' + (S.R.fidToutes === n) + '"' +
                   (S.R.fid ? "" : " disabled") + '>' + n + ' visites</button>';
@@ -1451,6 +1676,11 @@ button,input,select{font:inherit;color:inherit}
               '<div class="segment">' + [3, 5, 10].map(function(p){
                 return '<button type="button" data-fidpart="' + p + '" aria-pressed="' + (S.R.fidPart === p) + '"' +
                   (S.R.fid ? "" : " disabled") + '>' + p + ' %</button>';
+              }).join("") + '</div>' +
+              '<div class="row"><div class="corps"><h4>Utilisable à partir de</h4></div></div>' +
+              '<div class="segment">' + [10, 20, 50].map(function(p){
+                return '<button type="button" data-fidseuil="' + p + '" aria-pressed="' + (S.R.fidSeuil === p) + '"' +
+                  (S.R.fid ? "" : " disabled") + '>' + p + ' €</button>';
               }).join("") + '</div>') +
           ligneSous("Prévenir la cliente quand c’est gagné",
                     inter("r-fidprev", S.R.fidPrevenir, !S.R.fid || !S.R.sms)) +
@@ -1467,11 +1697,14 @@ button,input,select{font:inherit;color:inherit}
               var n = d.rdv.filter(function(r){ return r.qui === m.id; }).length;
               return '<div class="row"><span class="puce" style="background:' + m.couleur +
                 ';width:12px;height:12px"></span><div class="corps"><h4>' + m.nom + '</h4>' +
-                '<p>' + m.fait + ' · ' + n + ' rendez-vous aujourd’hui</p></div>' +
-                '<span class="val">Agenda propre</span></div>';
+                '<p>' + m.fait + '</p></div>' +
+                '<span class="val">' + n + ' rdv cette semaine</span></div>';
             }).join("") +
+            '<div class="row"><div class="corps"><h4>Remise en état</h4>' +
+            '<p>Temps bloqué entre deux clientes sur le même fauteuil.</p></div>' +
+            '<span class="val">' + NETTOYAGE + ' min</span></div>' +
             '<div class="row"><div class="corps"><h4>Postes</h4>' +
-            '<p>Quatre fauteuils, trois occupés au maximum en même temps.</p></div><span class="val">4</span></div>' +
+            '<p>Quatre fauteuils, trois coiffeuses.</p></div><span class="val">4</span></div>' +
           '</div></div>'
         : '<div class="bloc"><h3>Zone et déplacement</h3><div class="carte">' +
             '<div class="row"><div class="corps"><h4>Zone de déplacement</h4>' +
@@ -1479,17 +1712,31 @@ button,input,select{font:inherit;color:inherit}
             '<div class="row"><div class="corps"><h4>Frais au-delà de la zone</h4>' +
             '<p>Ajoutés au prix de la prestation.</p></div><span class="val">0,50 €/km</span></div>' +
             '<div class="row"><div class="corps"><h4>Temps de route</h4>' +
-            '<p>Bloqué dans l’agenda entre deux clientes.</p></div><span class="val">Automatique</span></div>' +
+            '<p>Bloqué dans l’agenda entre deux clientes, et vérifié à chaque ajout.</p></div>' +
+            '<span class="val">Automatique</span></div>' +
           '</div></div>') +
 
-      '<div class="pied">Démo : les réglages sont gardés dans ce navigateur, rien n’est envoyé nulle part.</div>';
+      '<div class="bloc"><h3>Les données des clientes</h3><div class="carte">' +
+        '<div class="row"><div class="corps"><h4>Où elles sont</h4>' +
+        '<p>Hébergées en France. Dans cette démo, rien ne sort de ton navigateur.</p></div></div>' +
+        '<div class="row"><div class="corps"><h4>Combien de temps</h4>' +
+        '<p>Trois ans après le dernier rendez-vous, puis suppression.</p></div></div>' +
+        '<div class="row"><div class="corps"><h4>Droit de la cliente</h4>' +
+        '<p>Elle peut demander son dossier ou sa suppression, tu le fais depuis sa fiche.</p></div></div>' +
+      '</div></div>' +
+
+      '<div class="pied">Les réglages et les rendez-vous ajoutés sont gardés dans ce navigateur. ' +
+      '<button type="button" id="r-zero">Remettre la démo à zéro</button></div>';
 
     brancherInter("r-acompte", function(v){ S.R.acompte = v; });
     brancherInter("r-sms", function(v){ S.R.sms = v; });
     brancherInter("r-veille", function(v){ S.R.veille = v; });
     brancherInter("r-retour", function(v){ S.R.retour = v; });
     brancherInter("r-trou", function(v){ S.R.trou = v; });
-    brancherInter("r-fid", function(v){ S.R.fid = v; });
+    brancherInter("r-fid", function(v){
+      S.R.fid = v;
+      if (v && S.R.fidType === "cagnotte" && !S.R.fidBase) poserBaseCagnotte();
+    });
     brancherInter("r-fidprev", function(v){ S.R.fidPrevenir = v; });
 
     var vue = document.getElementById("v-reglages");
@@ -1500,7 +1747,11 @@ button,input,select{font:inherit;color:inherit}
       b.addEventListener("click", function(){ S.R.envoi = b.dataset.envoi; apres(); });
     });
     Array.prototype.forEach.call(vue.querySelectorAll("[data-fidtype]"), function(b){
-      b.addEventListener("click", function(){ S.R.fidType = b.dataset.fidtype; apres(); });
+      b.addEventListener("click", function(){
+        S.R.fidType = b.dataset.fidtype;
+        if (S.R.fidType === "cagnotte") poserBaseCagnotte();
+        apres();
+      });
     });
     Array.prototype.forEach.call(vue.querySelectorAll("[data-fidtoutes]"), function(b){
       b.addEventListener("click", function(){ S.R.fidToutes = Number(b.dataset.fidtoutes); apres(); });
@@ -1511,10 +1762,14 @@ button,input,select{font:inherit;color:inherit}
     Array.prototype.forEach.call(vue.querySelectorAll("[data-fidpart]"), function(b){
       b.addEventListener("click", function(){ S.R.fidPart = Number(b.dataset.fidpart); apres(); });
     });
+    Array.prototype.forEach.call(vue.querySelectorAll("[data-fidseuil]"), function(b){
+      b.addEventListener("click", function(){ S.R.fidSeuil = Number(b.dataset.fidseuil); apres(); });
+    });
+    vue.querySelector("#r-zero").addEventListener("click", remettreAZero);
   }
 
   function apres(){
-    garder();
+    garderReglages();
     rendreJour();
     rendrePlanning();
     rendreClientes();
@@ -1527,26 +1782,62 @@ button,input,select{font:inherit;color:inherit}
 
   /* ═══════════ côté cliente ═══════════ */
 
-  var choix = { presta:0, creneau:null, qui:"auto" };
+  var choix = { presta:0, creneau:null, qui:"auto", nom:"", tel:"", adresse:"", ville:"Seclin", ok:false };
+
+  /* les créneaux proposés sont calculés sur le planning réel */
+  function creneauxLibres(min, qui, ville){
+    var salon = !!D().equipe, out = [];
+    PROCHAINS.forEach(function(j){
+      var pose = 0;
+      for (var h = OUVRE; h + min <= FERME && pose < 2; h += 15) {
+        var libre;
+        if (salon) {
+          if (qui === "auto") {
+            libre = D().equipe.some(function(m){
+              return conflits({ jour:j.id, h:h, min:min, qui:m.id }).length === 0;
+            });
+          } else {
+            libre = conflits({ jour:j.id, h:h, min:min, qui:qui }).length === 0;
+          }
+        } else {
+          libre = conflits({ jour:j.id, h:h, min:min, ville:ville }).length === 0;
+        }
+        if (libre) { out.push({ j:j, h:h }); pose += 1; h += 150; }
+      }
+    });
+    return out.slice(0, 8);
+  }
+  function cleCreneau(c){ return c.j.id + "-" + c.h; }
+  function nomCreneau(c){ return c.j.nom + " " + c.j.date + " · " + hhmm(c.h); }
+
+  function pretAPayer(){
+    var salon = !!D().equipe;
+    return !!choix.creneau && choix.nom.trim().length > 2 &&
+           choix.tel.replace(/\D/g, "").length >= 10 &&
+           (salon || choix.adresse.trim().length > 4);
+  }
 
   function rendreCliente(){
-    var d = D(), salon = !!d.equipe;
+    var d = D(), salon = !!d.equipe, vous = salon;
     var p = PRESTATIONS[choix.presta];
     var ac = acompteDe(p.prix);
     var zone = document.getElementById("cli");
+    var libres = creneauxLibres(p.min, choix.qui, choix.ville);
+    if (!libres.some(function(c){ return cleCreneau(c) === choix.creneau; })) choix.creneau = null;
+    var f = fidelite(clientDe(d.moi));
+    var etape = 0;
+    function num(){ etape += 1; return etape; }
 
     zone.innerHTML =
       '<div class="entete"><h2>' + echap(d.nom) + '</h2><p>' + echap(d.sous) + '</p>' +
-        (function(){
-          var f = fidelite(clientDe(d.moi));
-          if (!f) return "";
-          return '<div class="jauge fid' + (f.atteint ? " ok" : "") + '" style="margin-top:14px">' +
+        (f ? '<div class="jauge fid' + (f.atteint ? " ok" : "") + '" style="margin-top:14px">' +
             '<i style="width:' + f.part + '%"></i></div>' +
-            '<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">' +
-            echap(d.moi.split(" ")[0]) + ', ' + f.texte + '. ' + echap(f.detail) + '</p>';
-        })() + '</div>' +
+            '<p style="margin:8px 0 0;font-size:13px;color:var(--muted)"><strong>Fidélité</strong> · ' +
+            echap(d.moi.split(" ")[0]) + ', ' + f.texte + '. ' + echap(f.detail) + '</p>' : "") +
+      '</div>' +
 
-      '<div class="titre-vue"><p class="sur">Étape 1</p><h2 style="font-size:20px">Ta prestation</h2></div>' +
+      '<div class="titre-vue"><p class="sur">Étape ' + num() + '</p>' +
+      '<h2 style="font-size:20px">' + (vous ? "Votre prestation" : "Ta prestation") + '</h2></div>' +
       '<div class="choix">' + PRESTATIONS.map(function(x, i){
         return '<button class="opt" type="button" data-presta="' + i + '" aria-pressed="' + (choix.presta === i) + '">' +
           '<div class="corps"><h4>' + x.nom + '</h4><div class="meta">' + duree(x.min) + '</div></div>' +
@@ -1554,7 +1845,7 @@ button,input,select{font:inherit;color:inherit}
       }).join("") + '</div>' +
 
       (salon
-        ? '<div class="titre-vue"><p class="sur">Étape 2</p><h2 style="font-size:20px">Avec qui ?</h2></div>' +
+        ? '<div class="titre-vue"><p class="sur">Étape ' + num() + '</p><h2 style="font-size:20px">Avec qui ?</h2></div>' +
           '<div class="choix">' +
             '<button class="opt" type="button" data-qui="auto" aria-pressed="' + (choix.qui === "auto") + '">' +
               '<div class="corps"><h4>Peu importe</h4>' +
@@ -1564,43 +1855,70 @@ button,input,select{font:inherit;color:inherit}
                 '<div class="corps"><h4>' + m.nom + '</h4><div class="meta">' + m.fait + '</div></div>' +
                 '<span class="puce" style="background:' + m.couleur + ';width:12px;height:12px"></span></button>';
             }).join("") + '</div>'
-        : '') +
+        : '<div class="titre-vue"><p class="sur">Étape ' + num() + '</p><h2 style="font-size:20px">Où ?</h2></div>' +
+          '<div class="champ"><label for="c-ville">Ta commune</label><select id="c-ville">' +
+            Object.keys(POS).map(function(v){
+              return '<option value="' + v + '"' + (choix.ville === v ? " selected" : "") + '>' + v + '</option>';
+            }).join("") + '</select></div>') +
 
-      '<div class="titre-vue"><p class="sur">Étape ' + (salon ? 3 : 2) + '</p>' +
-      '<h2 style="font-size:20px">Ton créneau</h2></div>' +
+      '<div class="titre-vue"><p class="sur">Étape ' + num() + '</p>' +
+      '<h2 style="font-size:20px">' + (vous ? "Votre créneau" : "Ton créneau") + '</h2></div>' +
       '<p class="note" style="margin-top:6px">' + (salon
-        ? "Les créneaux affichés sont ceux où la coiffeuse choisie est libre."
-        : "Seuls les créneaux que Léa peut atteindre depuis son rendez-vous précédent sont proposés.") + '</p>' +
-      '<div class="creneaux">' +
-        ["Ven. 15h30","Lun. 9h00","Lun. 14h15","Mar. 10h30","Mer. 16h00","Jeu. 11h00"].map(function(c){
-          return '<button class="cr" type="button" data-cr="' + c + '" aria-pressed="' + (choix.creneau === c) + '">' + c + '</button>';
-        }).join("") + '</div>' +
+        ? "Seuls les créneaux où la coiffeuse choisie est libre sont proposés."
+        : "Seuls les créneaux que Léa peut atteindre depuis son rendez-vous précédent sont proposés.") +
+        ' Durée de la prestation : ' + duree(p.min) + '.</p>' +
+      (libres.length
+        ? '<div class="creneaux">' + libres.map(function(c){
+            return '<button class="cr" type="button" data-cr="' + cleCreneau(c) + '" aria-pressed="' +
+              (choix.creneau === cleCreneau(c)) + '">' + c.j.nom + ' ' + c.j.date +
+              '<small>' + hhmm(c.h) + '</small></button>';
+          }).join("") + '</div>'
+        : '<div class="avis">Aucun créneau libre pour cette durée. Choisis une autre prestation' +
+          (salon ? ", ou « peu importe » pour la coiffeuse." : ", ou une autre commune.") + '</div>') +
 
-      '<div class="titre-vue"><p class="sur">Étape ' + (salon ? 4 : 3) + '</p>' +
+      '<div class="titre-vue"><p class="sur">Étape ' + num() + '</p>' +
+      '<h2 style="font-size:20px">' + (vous ? "Vos coordonnées" : "Tes coordonnées") + '</h2></div>' +
+      '<div class="champ"><label for="c-nom">Prénom et nom</label>' +
+        '<input id="c-nom" type="text" autocomplete="name" value="' + echap(choix.nom) + '"></div>' +
+      '<div class="champ"><label for="c-tel">Téléphone</label>' +
+        '<input id="c-tel" type="tel" autocomplete="tel" placeholder="06 39 98 00 00" value="' + echap(choix.tel) + '"></div>' +
+      (salon ? '' :
+        '<div class="champ"><label for="c-adr">Adresse et accès</label>' +
+        '<input id="c-adr" type="text" autocomplete="street-address" placeholder="Rue, étage, code, où se garer" value="' +
+        echap(choix.adresse) + '"></div>') +
+
+      '<div class="titre-vue"><p class="sur">Étape ' + num() + '</p>' +
       '<h2 style="font-size:20px">' + (S.R.acompte ? "L’acompte" : "On confirme") + '</h2></div>' +
       '<div class="recap">' +
         '<div class="ligne"><span>' + p.nom + '</span><span class="num">' + duree(p.min) + '</span></div>' +
         (salon ? '<div class="ligne"><span>Avec</span><span>' +
           (choix.qui === "auto" ? "la première libre" : membre(choix.qui).nom) + '</span></div>' : '') +
-        '<div class="ligne"><span>' + (choix.creneau || "Créneau à choisir") + '</span>' +
-          '<span class="num">' + p.prix + ' €</span></div>' +
-        (function(){
-          var f = fidelite(clientDe(d.moi));
-          if (!f) return "";
-          return '<div class="ligne"><span>Fidélité</span><span>' + f.texte +
-            (f.atteint ? " · " + echap(S.R.fidType === "cagnotte" ? "à utiliser" : S.R.fidCadeau) : "") + '</span></div>';
-        })() +
+        '<div class="ligne"><span>Rendez-vous</span><span>' +
+          (choix.creneau
+            ? nomCreneau(libres.filter(function(c){ return cleCreneau(c) === choix.creneau; })[0])
+            : "à choisir") + '</span></div>' +
+        '<div class="ligne"><span>Prix de la prestation</span><span class="num">' + p.prix + ' €</span></div>' +
         (S.R.acompte
           ? '<div class="ligne fort"><span>À régler maintenant</span><span class="num">' + ac + ' €</span></div>' +
-            '<p class="note">Le reste se règle sur place. L’acompte est déduit du prix final et remboursé si tu annules plus de 24 h avant.</p>'
+            '<div class="ligne"><span>Reste à régler sur place</span><span class="num">' + (p.prix - ac) + ' €</span></div>' +
+            '<p class="note">L’acompte représente ' + S.R.part + ' % du prix et vient en déduction. ' +
+            'Remboursé si ' + (vous ? "vous annulez" : "tu annules") + ' plus de 24 h avant, acquis au-delà.</p>'
           : '<div class="ligne fort"><span>À régler sur place</span><span class="num">' + p.prix + ' €</span></div>' +
             '<p class="note">Aucun acompte demandé. Le créneau est bloqué sur parole.</p>') +
+        '<label class="coche"><input type="checkbox" id="c-ok"' + (choix.ok ? " checked" : "") + '>' +
+        '<span>J’accepte les conditions d’annulation et de recevoir les rappels par SMS.</span></label>' +
       '</div>' +
-      '<button class="btn plein large" type="button" id="payer"' + (choix.creneau ? "" : " disabled") + '>' +
-        (!choix.creneau ? "Choisis un créneau"
+      '<button class="btn plein large" type="button" id="payer"' +
+        (pretAPayer() && choix.ok ? "" : " disabled") + '>' +
+        (!choix.creneau ? "Choisir un créneau"
+          : !pretAPayer() ? "Compléter les coordonnées"
+          : !choix.ok ? "Accepter les conditions"
           : (S.R.acompte ? "Payer l’acompte de " + ac + " € et réserver" : "Réserver le rendez-vous")) +
       '</button>' +
-      '<div class="pied">Démo : aucun paiement réel, aucune donnée enregistrée.</div>';
+      '<div class="pied">Démo : aucun paiement réel. Le rendez-vous est quand même posé du côté pro, ' +
+      'pour que tu voies les deux côtés.<br>Conditions, données personnelles et contact : ' +
+      (salon ? "Studio Cléo, 14 rue des Tisserands, Seclin" : "Léa Marchand, Seclin") +
+      ', 06 39 98 00 00.</div>';
 
     Array.prototype.forEach.call(zone.querySelectorAll("[data-presta]"), function(b){
       b.addEventListener("click", function(){ choix.presta = Number(b.dataset.presta); rendreCliente(); });
@@ -1611,36 +1929,68 @@ button,input,select{font:inherit;color:inherit}
     Array.prototype.forEach.call(zone.querySelectorAll("[data-cr]"), function(b){
       b.addEventListener("click", function(){ choix.creneau = b.dataset.cr; rendreCliente(); });
     });
+    var ville = document.getElementById("c-ville");
+    if (ville) ville.addEventListener("change", function(){ choix.ville = ville.value; rendreCliente(); });
+    [["c-nom","nom"],["c-tel","tel"],["c-adr","adresse"]].forEach(function(paire){
+      var el = document.getElementById(paire[0]);
+      if (!el) return;
+      el.addEventListener("input", function(){
+        choix[paire[1]] = el.value;
+        var bouton = document.getElementById("payer");
+        var ok = pretAPayer() && choix.ok;
+        bouton.disabled = !ok;
+        bouton.textContent = ok
+          ? (S.R.acompte ? "Payer l’acompte de " + acompteDe(PRESTATIONS[choix.presta].prix) + " € et réserver"
+                         : "Réserver le rendez-vous")
+          : (!choix.creneau ? "Choisir un créneau"
+             : !pretAPayer() ? "Compléter les coordonnées" : "Accepter les conditions");
+      });
+    });
+    var coche = document.getElementById("c-ok");
+    if (coche) coche.addEventListener("change", function(){ choix.ok = coche.checked; rendreCliente(); });
     var pay = document.getElementById("payer");
-    if (pay) pay.addEventListener("click", confirmer);
+    if (pay) pay.addEventListener("click", function(){ confirmer(libres); });
   }
 
-  function confirmer(){
-    if (!choix.creneau) return;
+  function confirmer(libres){
     var d = D(), salon = !!d.equipe, p = PRESTATIONS[choix.presta], ac = acompteDe(p.prix);
-    var avec = salon ? (choix.qui === "auto" ? "Inès, la première libre" : membre(choix.qui).nom)
-                     : d.nom.split(" ")[0];
+    var c = libres.filter(function(x){ return cleCreneau(x) === choix.creneau; })[0];
+    if (!c) return;
+
+    var qui = choix.qui;
+    if (salon && qui === "auto") qui = premiereLibre(c.j.id, c.h, p.min, p.nom);
+    var avec = salon ? (membre(qui) ? membre(qui).nom : "le salon") : d.nom.split(" ")[0];
+
+    var n = { rid:"r" + (SEQ++), jour:c.j.id, h:c.h, min:p.min, nom:choix.nom.trim(), presta:p.nom,
+              prix:p.prix, neuf:true, etat:S.R.acompte ? "paye" : "sans", ac:S.R.acompte ? ac : 0 };
+    if (salon) n.qui = qui; else { n.ville = choix.ville; n.detail = choix.adresse.trim(); }
+    d.rdv.push(n);
+    noterClient(n.nom, choix.tel, n);
+    garder();
+    rendreJour(); rendrePlanning(); rendreClientes();
+
     document.getElementById("cli").innerHTML =
       '<div class="carte ok-ecran" style="margin-top:20px">' +
         '<div class="ok-rond"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></div>' +
         '<h2 style="font-size:22px;font-weight:800">C’est réservé</h2>' +
         '<p style="color:var(--muted);margin:8px 0 0;font-size:14.5px">' +
-          p.nom + ' · ' + choix.creneau + ' · avec ' + avec + '. ' +
+          echap(p.nom) + ' · ' + echap(nomCreneau(c)) + ' · avec ' + echap(avec) + '. ' +
           (S.R.acompte ? "Acompte de " + ac + " € réglé, il restera " + (p.prix - ac) + " € sur place."
                        : "Rien à régler maintenant, " + p.prix + " € sur place.") + '</p>' +
         '<div class="bulle" style="text-align:left"><em>SMS reçu</em>' +
           (salon
-            ? "Studio Cléo : c’est noté pour " + choix.creneau.toLowerCase() + " avec " + avec + ". À très vite au salon !"
-            : "Léa : c’est noté pour " + choix.creneau.toLowerCase() +
+            ? "Studio Cléo : c’est noté pour " + echap(nomCreneau(c)) + " avec " + echap(avec) +
+              ". À très vite au salon, 14 rue des Tisserands à Seclin."
+            : "Léa : c’est noté pour " + echap(nomCreneau(c)) +
               ". Je serai chez toi à l’heure, pense à me laisser une prise près d’un miroir. À très vite !") +
         '</div>' +
         '<button class="btn creux large" type="button" id="recommencer">Refaire une réservation</button>' +
       '</div>' +
-      '<div class="pied">' + (salon
-        ? "Côté salon, le rendez-vous est déjà posé dans l’agenda de " + avec + "."
-        : "Côté Léa, le rendez-vous est déjà dans la tournée, avec le temps de route avant et après.") + '</div>';
+      '<div class="pied">Va voir le côté pro : le rendez-vous est maintenant dans le planning de ' +
+      echap(avec) + ', ' + echap(c.j.nom + " " + c.j.date) + '.</div>';
+
     document.getElementById("recommencer").addEventListener("click", function(){
-      choix.creneau = null;
+      choix.creneau = null; choix.ok = false;
       rendreCliente();
       window.scrollTo(0, 0);
     });
@@ -1651,7 +2001,7 @@ button,input,select{font:inherit;color:inherit}
 
   var VUES = { jour:"v-jour", planning:"v-planning", clientes:"v-clientes", fiche:"v-fiche",
                trous:"v-trous", chiffres:"v-chiffres", reglages:"v-reglages" };
-  var SOUS = { fiche:"clientes", trous:"jour" };   /* écrans sans onglet, rattachés à un onglet */
+  var SOUS = { fiche:"clientes", trous:"jour" };
 
   function montrer(nom){
     S.vue = nom;
@@ -1681,19 +2031,23 @@ button,input,select{font:inherit;color:inherit}
 
   function poserMode(m){
     S.mode = m;
-    S.filtre = "tous";
-    choix.qui = "auto";
-    choix.creneau = null;
+    S.filtre = "tous"; S.filtreCli = "toutes"; S.q = ""; S.supprime = null;
+    choix.qui = "auto"; choix.creneau = null; choix.ok = false;
+    charger(m);
+    D().rdv.forEach(idRdv);
     document.getElementById("m-domicile").setAttribute("aria-pressed", String(m === "domicile"));
     document.getElementById("m-salon").setAttribute("aria-pressed", String(m === "salon"));
     document.getElementById("demo-texte").textContent = D().demo;
     apres();
+    montrer("jour");
     window.scrollTo(0, 0);
   }
   document.getElementById("m-domicile").addEventListener("click", function(){ poserMode("domicile"); });
   document.getElementById("m-salon").addEventListener("click", function(){ poserMode("salon"); });
 
   /* ═══════════ départ ═══════════ */
+  charger("domicile");
+  DATA.domicile.rdv.forEach(idRdv);
   document.getElementById("demo-texte").textContent = DATA.domicile.demo;
   apres();
   montrer("jour");
