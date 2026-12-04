@@ -311,6 +311,7 @@ button,input,select{font:inherit;color:inherit}
   border-radius:999px;padding:3px 8px;display:inline-block;margin-top:4px}
 .pastille-fid{font-size:11px;font-weight:700;color:var(--good);background:var(--good-soft);
   border-radius:999px;padding:3px 8px;display:inline-block;margin-top:4px;margin-left:5px}
+.jauge.fid i{background:var(--accent)}
 .jauge.ok i{background:var(--good)}
 .retour{display:inline-flex;align-items:center;gap:6px;background:none;border:0;cursor:pointer;
   color:var(--accent);font-size:13.5px;font-weight:600;padding:8px 0;margin-top:14px}
@@ -1076,7 +1077,7 @@ button,input,select{font:inherit;color:inherit}
             '<b style="font-family:var(--titre);font-size:21px;font-weight:800">' + f.texte + '</b>' +
             (f.atteint ? '<span class="etiq" style="margin:0">Récompense gagnée</span>' : '') +
           '</div>' +
-          '<div class="jauge' + (f.atteint ? " ok" : "") + '"><i style="width:' + f.part + '%"></i></div>' +
+          '<div class="jauge fid' + (f.atteint ? " ok" : "") + '"><i style="width:' + f.part + '%"></i></div>' +
           '<p style="margin:9px 0 0;font-size:13px;color:var(--muted)">' + echap(f.detail) + '</p>' +
         '</div></div>';
       })() +
@@ -1523,7 +1524,7 @@ button,input,select{font:inherit;color:inherit}
         (function(){
           var f = fidelite(clientDe(d.moi));
           if (!f) return "";
-          return '<div class="jauge' + (f.atteint ? " ok" : "") + '" style="margin-top:14px">' +
+          return '<div class="jauge fid' + (f.atteint ? " ok" : "") + '" style="margin-top:14px">' +
             '<i style="width:' + f.part + '%"></i></div>' +
             '<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">' +
             echap(d.moi.split(" ")[0]) + ', ' + f.texte + '. ' + echap(f.detail) + '</p>';
