@@ -309,6 +309,9 @@ button,input,select{font:inherit;color:inherit}
 .ligne-cli.retard{border-color:var(--bad)}
 .pastille-retard{font-size:11px;font-weight:700;color:var(--bad);background:var(--bad-soft);
   border-radius:999px;padding:3px 8px;display:inline-block;margin-top:4px}
+.pastille-fid{font-size:11px;font-weight:700;color:var(--good);background:var(--good-soft);
+  border-radius:999px;padding:3px 8px;display:inline-block;margin-top:4px;margin-left:5px}
+.jauge.ok i{background:var(--good)}
 .retour{display:inline-flex;align-items:center;gap:6px;background:none;border:0;cursor:pointer;
   color:var(--accent);font-size:13.5px;font-weight:600;padding:8px 0;margin-top:14px}
 .fiche-tete{display:flex;align-items:center;gap:14px}
@@ -410,6 +413,7 @@ button,input,select{font:inherit;color:inherit}
       nom:"Léa Marchand",
       sous:"Coiffeuse à domicile · Seclin, Templemars, Wattignies, Vendeville, Houplin-Ancoisne",
       demo:" · Léa Marchand, coiffeuse à domicile, secteur Seclin. Données fictives.",
+      moi:"Aurélie Flament",
       equipe:null,
       rdv:[
         { h:540, min:90, nom:"Nathalie Caron", presta:"Couleur racines + brushing", prix:68,
@@ -506,6 +510,7 @@ button,input,select{font:inherit;color:inherit}
       nom:"Studio Cléo",
       sous:"Salon · 3 coiffeuses, 4 postes · Seclin",
       demo:" · Studio Cléo, salon de 3 coiffeuses à Seclin. Données fictives.",
+      moi:"Julie Mahieu",
       equipe:[
         { id:"cleo",  nom:"Cléo",  couleur:"#5B46E5", fait:"Couleur et balayage" },
         { id:"ines",  nom:"Inès",  couleur:"#0D7A63", fait:"Balayage et soins" },
@@ -617,7 +622,9 @@ button,input,select{font:inherit;color:inherit}
     filtreCli:"toutes",
     q:"",
     fiche:null,
-    R:{ acompte:true, part:30, sms:true, envoi:"moi", veille:true, retour:true, trou:true },
+    R:{ acompte:true, part:30, sms:true, envoi:"moi", veille:true, retour:true, trou:true,
+        fid:true, fidType:"visites", fidToutes:10, fidCadeau:"Brushing offert",
+        fidPart:5, fidSeuil:20, fidPrevenir:true },
     faits:{}
   };
 
@@ -653,6 +660,28 @@ button,input,select{font:inherit;color:inherit}
   }
   function acompteDe(prix){
     return S.R.acompte ? Math.max(5, Math.round(prix * S.R.part / 100)) : 0;
+  }
+
+  /* fidélité : où en est une cliente, selon le programme réglé par la pro */
+  function fidelite(c){
+    if (!S.R.fid || !c) return null;
+    if (S.R.fidType === "cagnotte") {
+      var cagnotte = Math.round((c.total || 0) * S.R.fidPart / 100);
+      return { type:"cagnotte", valeur:cagnotte, atteint:cagnotte >= S.R.fidSeuil,
+               part:Math.min(100, Math.round(cagnotte / S.R.fidSeuil * 100)),
+               texte:cagnotte + " € de cagnotte",
+               detail:cagnotte >= S.R.fidSeuil
+                 ? "Utilisable dès maintenant sur une prestation."
+                 : "Utilisable à partir de " + S.R.fidSeuil + " €, il manque " + (S.R.fidSeuil - cagnotte) + " €." };
+    }
+    var n = S.R.fidToutes;
+    var faites = (c.visites || 0) % n;
+    var atteint = (c.visites || 0) > 0 && faites === 0;
+    return { type:"visites", valeur:atteint ? n : faites, atteint:atteint,
+             part:Math.round((atteint ? n : faites) / n * 100),
+             texte:(atteint ? n : faites) + " visites sur " + n,
+             detail:atteint ? S.R.fidCadeau + ", à offrir au prochain rendez-vous."
+                            : "Encore " + (n - faites) + " visites avant « " + S.R.fidCadeau + " »." };
   }
   function route(a, b){
     var p = POS[a], q = POS[b];
@@ -1039,6 +1068,19 @@ button,input,select{font:inherit;color:inherit}
         '<div><b class="num">' + moyen + ' €</b><span>panier moyen</span></div>' +
       '</div>' +
 
+      (function(){
+        var f = fidelite(c);
+        if (!f) return "";
+        return '<div class="bloc"><h3>Fidélité</h3><div class="carte">' +
+          '<div style="display:flex;align-items:baseline;gap:10px">' +
+            '<b style="font-family:var(--titre);font-size:21px;font-weight:800">' + f.texte + '</b>' +
+            (f.atteint ? '<span class="etiq" style="margin:0">Récompense gagnée</span>' : '') +
+          '</div>' +
+          '<div class="jauge' + (f.atteint ? " ok" : "") + '"><i style="width:' + f.part + '%"></i></div>' +
+          '<p style="margin:9px 0 0;font-size:13px;color:var(--muted)">' + echap(f.detail) + '</p>' +
+        '</div></div>';
+      })() +
+
       '<div class="bloc"><h3>Ce qu’il faut savoir</h3><div class="carte">' +
         '<div class="row"><div class="corps"><h4>Rythme</h4>' +
           '<p>' + (c.rythme ? "Vient toutes les " + c.rythme + " semaines. Dernière venue il y a " + c.ecoule + " semaines."
@@ -1137,11 +1179,13 @@ button,input,select{font:inherit;color:inherit}
 
     h += '<div class="liste">' + (vus.length ? vus.map(function(c){
       var retard = c.ecoule - c.rythme;
+      var f = fidelite(c);
       return '<button class="ligne-cli' + (retard > 0 ? " retard" : "") + '" type="button" data-cli="' + echap(c.nom) + '">' +
         '<span class="ini">' + initiales(c.nom) + '</span>' +
         '<span class="corps"><h4>' + echap(c.nom) + '</h4>' +
         '<span class="meta">' + echap(c.ou) + ' · ' + c.visites + ' visites</span>' +
-        (retard > 0 ? '<span class="pastille-retard">' + retard + ' sem. de retard</span>' : '') + '</span>' +
+        (retard > 0 ? '<span class="pastille-retard">' + retard + ' sem. de retard</span>' : '') +
+        (f && f.atteint ? '<span class="pastille-fid">Récompense à donner</span>' : '') + '</span>' +
         '<span class="droite"><b class="num">' + Math.round(c.total / c.visites) + ' €</b>' +
         '<span>il y a ' + c.ecoule + ' sem.</span></span></button>';
     }).join("") : '<div class="carte" style="text-align:center;color:var(--muted)">Aucune cliente ne correspond.</div>') +
@@ -1356,6 +1400,49 @@ button,input,select{font:inherit;color:inherit}
         '</div>' +
       '</div></div>' +
 
+      '<div class="bloc"><h3>Le programme de fidélité</h3><div class="carte">' +
+        ligne("Programme de fidélité",
+              "Visible par la cliente au moment de réserver et sur sa fiche.",
+              inter("r-fid", S.R.fid)) +
+        '<div class="' + (S.R.fid ? "" : "eteint") + '">' +
+          '<div class="row"><div class="corps"><h4>Comment ça compte</h4><p>' +
+            (S.R.fidType === "visites"
+              ? "Une récompense toutes les " + S.R.fidToutes + " visites, quel que soit le montant."
+              : "Elle cumule " + S.R.fidPart + " % de ce qu’elle dépense, à utiliser dès " + S.R.fidSeuil + " €.") +
+          '</p></div></div>' +
+          '<div class="segment">' +
+            '<button type="button" data-fidtype="visites" aria-pressed="' + (S.R.fidType === "visites") + '"' +
+              (S.R.fid ? "" : " disabled") + '>Par visite</button>' +
+            '<button type="button" data-fidtype="cagnotte" aria-pressed="' + (S.R.fidType === "cagnotte") + '"' +
+              (S.R.fid ? "" : " disabled") + '>Cagnotte en euros</button>' +
+          '</div>' +
+          (S.R.fidType === "visites"
+            ? '<div class="row"><div class="corps"><h4>Toutes les combien</h4>' +
+                '<p>Sur une cliente qui vient toutes les 6 semaines, cela fait une récompense par an environ.</p></div></div>' +
+              '<div class="segment">' + [5, 8, 10].map(function(n){
+                return '<button type="button" data-fidtoutes="' + n + '" aria-pressed="' + (S.R.fidToutes === n) + '"' +
+                  (S.R.fid ? "" : " disabled") + '>' + n + ' visites</button>';
+              }).join("") + '</div>' +
+              '<div class="row"><div class="corps"><h4>La récompense</h4><p>' + echap(S.R.fidCadeau) + '</p></div></div>' +
+              '<div class="segment">' + ["Brushing offert", "Soin offert", "10 € de remise"].map(function(x){
+                return '<button type="button" data-fidcadeau="' + echap(x) + '" aria-pressed="' +
+                  (S.R.fidCadeau === x) + '"' + (S.R.fid ? "" : " disabled") + '>' + x.split(" ")[0] + '</button>';
+              }).join("") + '</div>'
+            : '<div class="row"><div class="corps"><h4>Part cumulée</h4>' +
+                '<p>Sur un balayage à 95 €, elle met ' + Math.round(95 * S.R.fidPart / 100) + ' € de côté.</p></div></div>' +
+              '<div class="segment">' + [3, 5, 10].map(function(p){
+                return '<button type="button" data-fidpart="' + p + '" aria-pressed="' + (S.R.fidPart === p) + '"' +
+                  (S.R.fid ? "" : " disabled") + '>' + p + ' %</button>';
+              }).join("") + '</div>') +
+          ligneSous("Prévenir la cliente quand c’est gagné",
+                    inter("r-fidprev", S.R.fidPrevenir, !S.R.fid || !S.R.sms)) +
+        '</div>' +
+      '</div>' +
+      (S.R.fid && S.R.fidPrevenir && !S.R.sms
+        ? '<div class="avis">Les messages sont éteints : la cliente ne sera pas prévenue, tu le verras seulement sur sa fiche.</div>'
+        : "") +
+      '</div>' +
+
       (salon
         ? '<div class="bloc"><h3>L’équipe</h3><div class="carte">' +
             d.equipe.map(function(m){
@@ -1384,6 +1471,8 @@ button,input,select{font:inherit;color:inherit}
     brancherInter("r-veille", function(v){ S.R.veille = v; });
     brancherInter("r-retour", function(v){ S.R.retour = v; });
     brancherInter("r-trou", function(v){ S.R.trou = v; });
+    brancherInter("r-fid", function(v){ S.R.fid = v; });
+    brancherInter("r-fidprev", function(v){ S.R.fidPrevenir = v; });
 
     var vue = document.getElementById("v-reglages");
     Array.prototype.forEach.call(vue.querySelectorAll("[data-part]"), function(b){
@@ -1391,6 +1480,18 @@ button,input,select{font:inherit;color:inherit}
     });
     Array.prototype.forEach.call(vue.querySelectorAll("[data-envoi]"), function(b){
       b.addEventListener("click", function(){ S.R.envoi = b.dataset.envoi; apres(); });
+    });
+    Array.prototype.forEach.call(vue.querySelectorAll("[data-fidtype]"), function(b){
+      b.addEventListener("click", function(){ S.R.fidType = b.dataset.fidtype; apres(); });
+    });
+    Array.prototype.forEach.call(vue.querySelectorAll("[data-fidtoutes]"), function(b){
+      b.addEventListener("click", function(){ S.R.fidToutes = Number(b.dataset.fidtoutes); apres(); });
+    });
+    Array.prototype.forEach.call(vue.querySelectorAll("[data-fidcadeau]"), function(b){
+      b.addEventListener("click", function(){ S.R.fidCadeau = b.dataset.fidcadeau; apres(); });
+    });
+    Array.prototype.forEach.call(vue.querySelectorAll("[data-fidpart]"), function(b){
+      b.addEventListener("click", function(){ S.R.fidPart = Number(b.dataset.fidpart); apres(); });
     });
   }
 
@@ -1417,7 +1518,15 @@ button,input,select{font:inherit;color:inherit}
     var zone = document.getElementById("cli");
 
     zone.innerHTML =
-      '<div class="entete"><h2>' + echap(d.nom) + '</h2><p>' + echap(d.sous) + '</p></div>' +
+      '<div class="entete"><h2>' + echap(d.nom) + '</h2><p>' + echap(d.sous) + '</p>' +
+        (function(){
+          var f = fidelite(clientDe(d.moi));
+          if (!f) return "";
+          return '<div class="jauge' + (f.atteint ? " ok" : "") + '" style="margin-top:14px">' +
+            '<i style="width:' + f.part + '%"></i></div>' +
+            '<p style="margin:8px 0 0;font-size:13px;color:var(--muted)">' +
+            echap(d.moi.split(" ")[0]) + ', ' + f.texte + '. ' + echap(f.detail) + '</p>';
+        })() + '</div>' +
 
       '<div class="titre-vue"><p class="sur">Étape 1</p><h2 style="font-size:20px">Ta prestation</h2></div>' +
       '<div class="choix">' + PRESTATIONS.map(function(x, i){
@@ -1457,6 +1566,12 @@ button,input,select{font:inherit;color:inherit}
           (choix.qui === "auto" ? "la première libre" : membre(choix.qui).nom) + '</span></div>' : '') +
         '<div class="ligne"><span>' + (choix.creneau || "Créneau à choisir") + '</span>' +
           '<span class="num">' + p.prix + ' €</span></div>' +
+        (function(){
+          var f = fidelite(clientDe(d.moi));
+          if (!f) return "";
+          return '<div class="ligne"><span>Fidélité</span><span>' + f.texte +
+            (f.atteint ? " · " + echap(S.R.fidType === "cagnotte" ? "à utiliser" : S.R.fidCadeau) : "") + '</span></div>';
+        })() +
         (S.R.acompte
           ? '<div class="ligne fort"><span>À régler maintenant</span><span class="num">' + ac + ' €</span></div>' +
             '<p class="note">Le reste se règle sur place. L’acompte est déduit du prix final et remboursé si tu annules plus de 24 h avant.</p>'
