@@ -268,6 +268,57 @@ button,input,select{font:inherit;color:inherit}
   display:grid;place-items:center;margin:0 auto 14px}
 .ok-rond svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 
+/* planning */
+.axe-jour{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0;margin-top:14px;
+  background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.heures{position:relative;border-right:1px solid var(--line)}
+.heures span{position:absolute;right:7px;font-size:10.5px;color:var(--muted);transform:translateY(-6px)}
+.colonnes{display:grid;position:relative;overflow-x:auto}
+.colonne{position:relative;border-left:1px solid var(--line);min-width:0}
+.colonne:first-child{border-left:0}
+.entete-col{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line);
+  padding:8px 6px;text-align:center;font-size:12px;font-weight:700;display:flex;align-items:center;
+  justify-content:center;gap:5px}
+.trame{position:absolute;left:0;right:0;border-top:1px solid var(--line);opacity:.5}
+.bloc-rdv{position:absolute;left:3px;right:3px;border-radius:9px;padding:5px 7px;overflow:hidden;
+  color:#fff;font-size:11px;line-height:1.25;cursor:pointer;text-align:left;border:0}
+.bloc-rdv b{display:block;font-weight:700;font-size:11.5px}
+.bloc-vide{position:absolute;left:3px;right:3px;border-radius:9px;border:1.5px dashed var(--accent);
+  color:var(--accent);font-size:10.5px;font-weight:700;display:grid;place-items:center}
+.semaine{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:14px}
+.jour-col{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 4px;
+  cursor:pointer;text-align:center}
+.jour-col[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.jour-col b{display:block;font-size:12px;font-weight:700}
+.jour-col em{font-style:normal;display:block;font-size:10.5px;color:var(--muted)}
+.mini-barres{display:flex;flex-direction:column;gap:2px;margin-top:6px;min-height:34px;justify-content:flex-end}
+.mini-barres i{height:4px;border-radius:2px;display:block}
+.jour-col .ca{font-size:10.5px;color:var(--muted);margin-top:5px;display:block}
+
+/* fiche cliente */
+.recherche{width:100%;background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:12px 16px;font-size:15px;min-height:46px;margin-top:14px}
+.ligne-cli{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:62px}
+.ligne-cli .corps{flex:1;min-width:0}
+.ligne-cli h4{font-size:15px;font-weight:700}
+.ligne-cli .meta{font-size:12.5px;color:var(--muted)}
+.ligne-cli .droite{text-align:right;flex:none}
+.ligne-cli .droite b{display:block;font-family:var(--titre);font-size:14px;font-weight:700}
+.ligne-cli .droite span{font-size:11px;color:var(--muted)}
+.ligne-cli.retard{border-color:var(--bad)}
+.pastille-retard{font-size:11px;font-weight:700;color:var(--bad);background:var(--bad-soft);
+  border-radius:999px;padding:3px 8px;display:inline-block;margin-top:4px}
+.retour{display:inline-flex;align-items:center;gap:6px;background:none;border:0;cursor:pointer;
+  color:var(--accent);font-size:13.5px;font-weight:600;padding:8px 0;margin-top:14px}
+.fiche-tete{display:flex;align-items:center;gap:14px}
+.fiche-tete .ini{width:52px;height:52px;font-size:18px}
+.coord{display:flex;flex-direction:column;gap:2px;margin-top:12px;font-size:13.5px;color:var(--muted)}
+.histo{margin-top:4px}
+.histo .l{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
+.histo .l:first-child{border-top:0}
+.histo .d{color:var(--muted);font-size:12.5px}
+
 .pied{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
@@ -296,7 +347,9 @@ button,input,select{font:inherit;color:inherit}
 
   <div id="pro">
     <section id="v-jour"></section>
+    <section id="v-planning" hidden></section>
     <section id="v-clientes" hidden></section>
+    <section id="v-fiche" hidden></section>
     <section id="v-trous" hidden></section>
     <section id="v-chiffres" hidden></section>
     <section id="v-reglages" hidden></section>
@@ -307,14 +360,14 @@ button,input,select{font:inherit;color:inherit}
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
           Aujourd’hui
         </button>
+        <button class="onglet" type="button" role="tab" aria-selected="false" data-vue="planning">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M9 9v12M15 9v12"/></svg>
+          Planning
+        </button>
         <button class="onglet" type="button" role="tab" aria-selected="false" data-vue="clientes">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/><path d="M12 8v4l3 2"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
           <span class="point" id="pastille"></span>
           Clientes
-        </button>
-        <button class="onglet" type="button" role="tab" aria-selected="false" data-vue="trous">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg>
-          Trous
         </button>
         <button class="onglet" type="button" role="tab" aria-selected="false" data-vue="chiffres">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-6M22 19H2"/></svg>
@@ -385,6 +438,60 @@ button,input,select{font:inherit;color:inherit}
         { nom:"Inès Roussel", ou:"Lille", route:22, veut:"Couleur",
           sms:"Inès, j’ai vendredi 15 h 30 mais Lille me fait 22 min de route depuis mon rendez-vous. Je préfère te proposer lundi matin." }
       ],
+      semaine:{
+        lun:[{h:540,min:45,nom:"Aurélie Flament",presta:"Coupe femme",prix:32,ville:"Seclin"},
+             {h:630,min:90,nom:"Martine Top",presta:"Couleur racines + brushing",prix:68,ville:"Seclin"},
+             {h:870,min:120,nom:"Julie Delplanque",presta:"Balayage + soin",prix:95,ville:"Vendeville"}],
+        mar:[{h:555,min:120,nom:"Nadia Belkacem",presta:"Balayage + soin",prix:95,ville:"Vendeville"},
+             {h:720,min:45,nom:"Claire Dassonville",presta:"Coupe femme",prix:32,ville:"Templemars"},
+             {h:960,min:90,nom:"Hélène Six",presta:"Couleur racines + brushing",prix:68,ville:"Templemars"}],
+        mer:[{h:540,min:30,nom:"Thomas Caron",presta:"Coupe homme",prix:22,ville:"Seclin"},
+             {h:600,min:45,nom:"Manon Dubus",presta:"Coupe femme",prix:32,ville:"Wattignies"}],
+        jeu:[{h:570,min:90,nom:"Christelle Verdière",presta:"Couleur racines + brushing",prix:68,ville:"Houplin-Ancoisne"},
+             {h:720,min:120,nom:"Sabine Leroy",presta:"Balayage + soin",prix:95,ville:"Seclin"},
+             {h:930,min:45,nom:"Léna Caruso",presta:"Coupe femme",prix:32,ville:"Wattignies"},
+             {h:1020,min:30,nom:"Paul Flament",presta:"Coupe homme",prix:22,ville:"Seclin"}],
+        sam:[{h:510,min:45,nom:"Inès Delva",presta:"Coupe femme",prix:32,ville:"Templemars"},
+             {h:600,min:90,nom:"Fanny Dhaussy",presta:"Couleur racines + brushing",prix:68,ville:"Templemars"}]
+      },
+      clients:[
+        { nom:"Christelle Verdière", ou:"Houplin-Ancoisne", tel:"06 39 98 14 02", mail:"c.verdiere@example.com",
+          depuis:"mars 2024", visites:19, total:1216, rythme:7, ecoule:11, favori:"Couleur racines + brushing",
+          note:"Coloration 7.3. Chien qui aboie, sonner deux fois. Préfère le jeudi en fin d’après-midi.",
+          histo:[["18 sept.","Couleur racines + brushing",68],["31 juil.","Couleur racines + brushing",68],["12 juin","Coupe + couleur",72]] },
+        { nom:"Nadia Belkacem", ou:"Vendeville", tel:"06 39 98 27 55", mail:"n.belkacem@example.com",
+          depuis:"janvier 2025", visites:11, total:935, rythme:6, ecoule:9, favori:"Balayage + soin",
+          note:"Cheveux épais, prévoir 20 min de plus. Immeuble sans ascenseur, 3e étage.",
+          histo:[["2 oct.","Balayage + soin",95],["21 août","Balayage + soin",95],["3 juil.","Coupe femme",32]] },
+        { nom:"Aurélie Flament", ou:"Seclin", tel:"06 39 98 41 73", mail:"a.flament@example.com",
+          depuis:"septembre 2023", visites:28, total:1344, rythme:5, ecoule:8, favori:"Coupe femme",
+          note:"Vient avec sa fille une fois sur deux, prévoir deux coupes.",
+          histo:[["9 oct.","Coupe femme",32],["4 sept.","Coupe femme",32],["28 juil.","Coupe + couleur",72]] },
+        { nom:"Nathalie Caron", ou:"Seclin", tel:"06 39 98 55 18", mail:"n.caron@example.com",
+          depuis:"mai 2022", visites:41, total:2788, rythme:8, ecoule:8, favori:"Couleur racines + brushing",
+          note:"Code 4417B. Allergie au produit ammoniaqué, gamme sans ammoniaque uniquement.",
+          histo:[["4 déc.","Couleur racines + brushing",68],["9 oct.","Couleur racines + brushing",68],["14 août","Coupe + couleur",72]] },
+        { nom:"Karine Dubus", ou:"Wattignies", tel:"06 39 98 60 94", mail:"k.dubus@example.com",
+          depuis:"février 2025", visites:9, total:855, rythme:10, ecoule:10, favori:"Balayage + soin",
+          note:"Se gare dans la cour. Aime le café pendant la pose.",
+          histo:[["4 déc.","Balayage + soin",95],["25 sept.","Balayage + soin",95],["17 juil.","Balayage + soin",95]] },
+        { nom:"Sophie Lemaire", ou:"Templemars", tel:"06 39 98 72 36", mail:"s.lemaire@example.com",
+          depuis:"novembre 2024", visites:14, total:518, rythme:6, ecoule:6, favori:"Coupe femme",
+          note:"Portail bleu. Toujours pressée, prévoir juste la coupe.",
+          histo:[["4 déc.","Coupe femme",32],["23 oct.","Coupe femme",32],["11 sept.","Coupe femme",32]] },
+        { nom:"Émilie Vasseur", ou:"Seclin", tel:"06 39 98 83 41", mail:"e.vasseur@example.com",
+          depuis:"juin 2024", visites:16, total:1104, rythme:7, ecoule:7, favori:"Coupe + couleur",
+          note:"Sonner chez Vasseur-Delbeke. Acompte toujours réglé en retard, relancer la veille.",
+          histo:[["4 déc.","Coupe + couleur",72],["16 oct.","Coupe + couleur",72],["28 août","Coupe femme",32]] },
+        { nom:"Léna Caruso", ou:"Wattignies", tel:"06 39 98 90 27", mail:"l.caruso@example.com",
+          depuis:"août 2026", visites:3, total:96, rythme:6, ecoule:4, favori:"Coupe femme",
+          note:"Nouvelle. Venue par le bouche à oreille de Karine Dubus.",
+          histo:[["6 nov.","Coupe femme",32],["24 sept.","Coupe femme",32],["12 août","Coupe femme",32]] },
+        { nom:"Fanny Dhaussy", ou:"Templemars", tel:"06 39 98 11 68", mail:"f.dhaussy@example.com",
+          depuis:"avril 2025", visites:8, total:520, rythme:9, ecoule:5, favori:"Couleur racines + brushing",
+          note:"Travaille de nuit, ne pas proposer avant 11 h.",
+          histo:[["30 oct.","Couleur racines + brushing",68],["22 août","Couleur racines + brushing",68],["13 juin","Coupe femme",32]] }
+      ],
       chiffres:{ ca:"3 180 €", acompte:"148 €",
         acompteTxt:"sauvés par l’acompte : 2 lapins qui ne sont pas arrivés",
         retour:"310 €", retourTxt:"5 clientes récupérées par le rappel de retour",
@@ -432,6 +539,63 @@ button,input,select{font:inherit;color:inherit}
         { nom:"Hélène Cailliau", ou:"attend chez Cléo seulement", route:99, veut:"Balayage",
           sms:"Hélène, la place d’aujourd’hui est chez Inès et vous préférez Cléo. On vous propose jeudi avec elle." }
       ],
+      semaine:{
+        lun:[{h:540,min:45,nom:"Camille Six",presta:"Coupe femme",prix:32,qui:"manon"},
+             {h:600,min:120,nom:"Sandra Dewulf",presta:"Balayage + soin",prix:95,qui:"ines"},
+             {h:630,min:90,nom:"Patricia Lenglet",presta:"Couleur racines + brushing",prix:68,qui:"cleo"},
+             {h:870,min:45,nom:"Léa Pruvost",presta:"Coupe femme",prix:32,qui:"manon"}],
+        mar:[{h:555,min:90,nom:"Agnès Bultez",presta:"Couleur racines + brushing",prix:68,qui:"cleo"},
+             {h:600,min:30,nom:"Yanis Khelifa",presta:"Coupe homme",prix:22,qui:"manon"},
+             {h:780,min:120,nom:"Noémie Carlier",presta:"Balayage + soin",prix:95,qui:"ines"},
+             {h:960,min:45,nom:"Sonia Bruno",presta:"Coupe femme",prix:32,qui:"cleo"}],
+        mer:[{h:540,min:45,nom:"Lucie Fache",presta:"Coupe femme",prix:32,qui:"manon"},
+             {h:645,min:120,nom:"Myriam Alloun",presta:"Balayage + soin",prix:95,qui:"ines"},
+             {h:900,min:90,nom:"Delphine Wyart",presta:"Couleur racines + brushing",prix:68,qui:"cleo"}],
+        jeu:[{h:540,min:90,nom:"Hélène Cailliau",presta:"Couleur racines + brushing",prix:68,qui:"cleo"},
+             {h:570,min:45,nom:"Rachida Benali",presta:"Coupe femme",prix:32,qui:"manon"},
+             {h:720,min:120,nom:"Océane Druart",presta:"Balayage + soin",prix:95,qui:"ines"},
+             {h:960,min:30,nom:"Victor Leroy",presta:"Coupe homme",prix:22,qui:"manon"},
+             {h:990,min:90,nom:"Isabelle Prévost",presta:"Couleur racines + brushing",prix:68,qui:"cleo"}],
+        sam:[{h:510,min:45,nom:"Anne Dhalluin",presta:"Coupe femme",prix:32,qui:"manon"},
+             {h:540,min:120,nom:"Julie Top",presta:"Balayage + soin",prix:95,qui:"ines"},
+             {h:600,min:90,nom:"Céline Maillard",presta:"Couleur racines + brushing",prix:68,qui:"cleo"},
+             {h:720,min:30,nom:"Samir Haddad",presta:"Coupe homme",prix:22,qui:"manon"},
+             {h:780,min:45,nom:"Elsa Vanhove",presta:"Coupe femme",prix:32,qui:"cleo"}]
+      },
+      clients:[
+        { nom:"Patricia Lenglet", ou:"suivie par Cléo", tel:"06 39 98 20 44", mail:"p.lenglet@example.com",
+          depuis:"octobre 2021", visites:47, total:3196, rythme:6, ecoule:10, favori:"Couleur racines + brushing",
+          note:"Coloration 6.1, pose 35 min. Ne veut que Cléo.",
+          histo:[["25 sept.","Couleur racines + brushing",68],["14 août","Couleur racines + brushing",68],["3 juil.","Coupe + couleur",72]] },
+        { nom:"Sandra Dewulf", ou:"suivie par Inès", tel:"06 39 98 33 91", mail:"s.dewulf@example.com",
+          depuis:"mai 2023", visites:22, total:2090, rythme:8, ecoule:13, favori:"Balayage + soin",
+          note:"Cheveux fins, balayage très léger. A annulé deux fois en 2026.",
+          histo:[["5 sept.","Balayage + soin",95],["11 juil.","Balayage + soin",95],["20 mai","Coupe femme",32]] },
+        { nom:"Camille Six", ou:"suivie par Manon", tel:"06 39 98 46 17", mail:"c.six@example.com",
+          depuis:"février 2026", visites:7, total:224, rythme:5, ecoule:9, favori:"Coupe femme",
+          note:"Étudiante, tarif réduit le mardi.",
+          histo:[["2 oct.","Coupe femme",32],["28 août","Coupe femme",32],["24 juil.","Coupe femme",32]] },
+        { nom:"Julie Mahieu", ou:"suivie par Cléo", tel:"06 39 98 51 73", mail:"j.mahieu@example.com",
+          depuis:"janvier 2024", visites:26, total:1248, rythme:6, ecoule:6, favori:"Coupe femme",
+          note:"Vient sur sa pause déjeuner, ne pas dépasser 45 min.",
+          histo:[["4 déc.","Coupe femme",32],["21 oct.","Coupe femme",32],["9 sept.","Coupe femme",32]] },
+        { nom:"Sarah Top", ou:"suivie par Inès", tel:"06 39 98 64 28", mail:"s.top@example.com",
+          depuis:"septembre 2022", visites:33, total:3135, rythme:9, ecoule:9, favori:"Balayage + soin",
+          note:"Toujours un café noisette. Paye en plusieurs fois sur les gros balayages.",
+          histo:[["4 déc.","Balayage + soin",95],["1er oct.","Balayage + soin",95],["30 juil.","Balayage + soin",95]] },
+        { nom:"Marc Delaby", ou:"suivi par Manon", tel:"06 39 98 70 05", mail:"m.delaby@example.com",
+          depuis:"mars 2025", visites:18, total:396, rythme:4, ecoule:4, favori:"Coupe homme",
+          note:"Dégradé court, tondeuse 2 sur les côtés.",
+          histo:[["4 déc.","Coupe homme",22],["6 nov.","Coupe homme",22],["9 oct.","Coupe homme",22]] },
+        { nom:"Myriam Alloun", ou:"suivie par Inès", tel:"06 39 98 82 59", mail:"m.alloun@example.com",
+          depuis:"juillet 2026", visites:4, total:380, rythme:8, ecoule:3, favori:"Balayage + soin",
+          note:"Nouvelle, venue par la vitrine. À fidéliser.",
+          histo:[["13 nov.","Balayage + soin",95],["18 sept.","Balayage + soin",95],["24 juil.","Coupe femme",32]] },
+        { nom:"Hélène Cailliau", ou:"suivie par Cléo", tel:"06 39 98 95 36", mail:"h.cailliau@example.com",
+          depuis:"avril 2024", visites:15, total:1140, rythme:7, ecoule:5, favori:"Balayage + soin",
+          note:"N’accepte que Cléo, refuse les remplacements.",
+          histo:[["30 oct.","Balayage + soin",95],["12 sept.","Coupe + couleur",72],["25 juil.","Balayage + soin",95]] }
+      ],
       chiffres:{ ca:"14 600 €", acompte:"420 €",
         acompteTxt:"sauvés par l’acompte : 6 rendez-vous non honorés évités",
         retour:"890 €", retourTxt:"12 clientes récupérées par le rappel de retour",
@@ -449,6 +613,10 @@ button,input,select{font:inherit;color:inherit}
     mode:"domicile",
     vue:"jour",
     filtre:"tous",
+    jour:"ven",
+    filtreCli:"toutes",
+    q:"",
+    fiche:null,
     R:{ acompte:true, part:30, sms:true, envoi:"moi", veille:true, retour:true, trou:true },
     faits:{}
   };
@@ -731,58 +899,294 @@ button,input,select{font:inherit;color:inherit}
     return null;
   }
 
+  /* ═══════════ vue : planning ═══════════ */
+
+  var JOURS = [
+    { id:"lun", nom:"Lun", date:"30" }, { id:"mar", nom:"Mar", date:"1" },
+    { id:"mer", nom:"Mer", date:"2" },  { id:"jeu", nom:"Jeu", date:"3" },
+    { id:"ven", nom:"Ven", date:"4" },  { id:"sam", nom:"Sam", date:"5" }
+  ];
+  var DEBUT = 480, FIN = 1200, ECH = 0.78;   /* 8 h à 20 h, 0,78 px la minute */
+
+  function jourDe(id){
+    return id === "ven" ? tries() : (D().semaine[id] || []).slice().sort(function(a,b){ return a.h - b.h; });
+  }
+
+  function rendrePlanning(){
+    var d = D(), salon = !!d.equipe;
+    var cols = salon ? d.equipe : [{ id:"lea", nom:d.nom.split(" ")[0], couleur:"#5B46E5" }];
+    var liste = jourDe(S.jour);
+    var ca = 0, mn = 0;
+    liste.forEach(function(r){ ca += r.prix; mn += r.min; });
+
+    var h = '<div class="titre-vue"><p class="sur">Semaine du 30 novembre</p>' +
+      '<h2>Le planning</h2>' +
+      '<p>' + (salon ? "Une colonne par coiffeuse. Touche un rendez-vous pour ouvrir la fiche."
+                     : "La journée entière, trajets compris. Touche un rendez-vous pour ouvrir la fiche.") + '</p></div>';
+
+    /* bande des jours */
+    h += '<div class="semaine" role="group" aria-label="Choisir le jour">' + JOURS.map(function(j){
+      var l = jourDe(j.id), c = 0;
+      l.forEach(function(r){ c += r.prix; });
+      var barres = l.slice(0, 6).map(function(r){
+        var m = salon ? membre(r.qui) : null;
+        return '<i style="background:' + (m ? m.couleur : "#5B46E5") + '"></i>';
+      }).join("");
+      return '<button class="jour-col" type="button" data-jour="' + j.id + '" aria-pressed="' + (S.jour === j.id) + '">' +
+        '<b>' + j.nom + '</b><em>' + j.date + '</em>' +
+        '<span class="mini-barres">' + barres + '</span>' +
+        '<span class="ca num">' + c + ' €</span></button>';
+    }).join("") + '</div>';
+
+    h += '<div class="bandeau">' +
+      '<div><b class="num">' + liste.length + '</b><span>rendez-vous ce jour</span></div>' +
+      '<div><b class="num">' + ca + ' €</b><span>au programme</span></div>' +
+      '<div><b class="num">' + Math.round(mn / (cols.length * 420) * 100) + ' %</b><span>du temps rempli</span></div>' +
+      '</div>';
+
+    /* grille horaire */
+    var hauteur = Math.round((FIN - DEBUT) * ECH);
+    var axe = "";
+    for (var t = DEBUT; t <= FIN; t += 60) {
+      axe += '<span style="top:' + Math.round((t - DEBUT) * ECH) + 'px">' + Math.floor(t / 60) + ' h</span>';
+    }
+    var trames = "";
+    for (var u = DEBUT; u <= FIN; u += 60) {
+      trames += '<div class="trame" style="top:' + (Math.round((u - DEBUT) * ECH) + 33) + 'px"></div>';
+    }
+
+    var colonnes = cols.map(function(c){
+      var dedans = liste.filter(function(r){ return salon ? r.qui === c.id : true; }).map(function(r){
+        return '<button class="bloc-rdv" type="button" data-fiche="' + echap(r.nom) + '"' +
+          ' style="top:' + (Math.round((r.h - DEBUT) * ECH) + 33) + 'px;height:' +
+          Math.max(26, Math.round(r.min * ECH) - 3) + 'px;background:' + c.couleur + '">' +
+          '<b>' + hhmm(r.h) + '</b>' + echap(r.nom.split(" ")[0]) + '</button>';
+      }).join("");
+      if (S.jour === "ven" && (!salon || c.id === d.trou.qui) && !S.faits["trou-" + S.mode]) {
+        dedans += '<div class="bloc-vide" style="top:' + (Math.round((d.trou.h - DEBUT) * ECH) + 33) +
+          'px;height:' + Math.round(45 * ECH) + 'px">libre</div>';
+      }
+      return '<div class="colonne">' +
+        '<div class="entete-col"><span class="puce" style="background:' + c.couleur + '"></span>' + c.nom + '</div>' +
+        dedans + '</div>';
+    }).join("");
+
+    h += '<div class="axe-jour">' +
+      '<div class="heures" style="height:' + (hauteur + 33) + 'px">' + axe + '</div>' +
+      '<div class="colonnes" style="grid-template-columns:repeat(' + cols.length +
+        ',minmax(' + (cols.length > 2 ? "96px" : "1fr") + ',1fr));height:' + (hauteur + 33) + 'px">' +
+        trames + colonnes + '</div></div>';
+
+    h += '<button class="btn creux large" type="button" id="aller-jour">Voir la liste du jour</button>' +
+      '<div class="pied">' + (salon
+        ? "Chaque colonne est l’agenda d’une coiffeuse. Le blanc entre deux blocs, c’est ce qui se vend encore."
+        : "Les blancs entre deux rendez-vous comptent le trajet, pas seulement la prestation.") + '</div>';
+
+    var vue = document.getElementById("v-planning");
+    vue.innerHTML = h;
+    Array.prototype.forEach.call(vue.querySelectorAll("[data-jour]"), function(b){
+      b.addEventListener("click", function(){ S.jour = b.dataset.jour; rendrePlanning(); });
+    });
+    Array.prototype.forEach.call(vue.querySelectorAll("[data-fiche]"), function(b){
+      b.addEventListener("click", function(){ ouvrirFiche(b.dataset.fiche); });
+    });
+    vue.querySelector("#aller-jour").addEventListener("click", function(){ montrer("jour"); });
+  }
+
+  /* ═══════════ fiche d'une cliente ═══════════ */
+
+  function clientDe(nom){
+    var l = D().clients;
+    for (var i = 0; i < l.length; i++) if (l[i].nom === nom) return l[i];
+    return null;
+  }
+
+  function ouvrirFiche(nom){
+    var c = clientDe(nom);
+    if (!c) {
+      /* une cliente ajoutée à la main ou croisée dans le planning sans fiche complète */
+      c = { nom:nom, ou:"", tel:"", mail:"", depuis:"aujourd’hui", visites:1, total:0,
+            rythme:0, ecoule:0, favori:"", note:"Fiche créée à la volée, à compléter.", histo:[] };
+    }
+    S.fiche = c;
+    rendreFiche();
+    montrer("fiche");
+  }
+
+  function rendreFiche(){
+    var c = S.fiche;
+    if (!c) return;
+    var retard = c.rythme ? c.ecoule - c.rythme : 0;
+    var moyen = c.visites ? Math.round(c.total / c.visites) : 0;
+
+    document.getElementById("v-fiche").innerHTML =
+      '<button class="retour" type="button" id="f-retour">← Toutes les clientes</button>' +
+      '<div class="carte">' +
+        '<div class="fiche-tete"><div class="ini">' + initiales(c.nom) + '</div>' +
+          '<div style="min-width:0"><h2 style="font-size:21px;font-weight:800">' + echap(c.nom) + '</h2>' +
+          '<p style="margin:2px 0 0;font-size:13px;color:var(--muted)">' +
+          (c.ou ? echap(c.ou) + ' · ' : '') + 'cliente depuis ' + c.depuis + '</p></div></div>' +
+        (retard > 0 ? '<div class="pastille-retard">' + retard + ' semaines de retard sur son rythme</div>' : '') +
+        '<div class="coord">' +
+          (c.tel ? '<span>' + c.tel + '</span>' : '') +
+          (c.mail ? '<span>' + c.mail + '</span>' : '') +
+        '</div>' +
+      '</div>' +
+
+      '<div class="bandeau">' +
+        '<div><b class="num">' + c.visites + '</b><span>visites</span></div>' +
+        '<div><b class="num">' + c.total + ' €</b><span>dépensés en tout</span></div>' +
+        '<div><b class="num">' + moyen + ' €</b><span>panier moyen</span></div>' +
+      '</div>' +
+
+      '<div class="bloc"><h3>Ce qu’il faut savoir</h3><div class="carte">' +
+        '<div class="row"><div class="corps"><h4>Rythme</h4>' +
+          '<p>' + (c.rythme ? "Vient toutes les " + c.rythme + " semaines. Dernière venue il y a " + c.ecoule + " semaines."
+                            : "Pas encore de rythme connu.") + '</p></div></div>' +
+        (c.favori ? '<div class="row"><div class="corps"><h4>Prestation habituelle</h4><p>' +
+          echap(c.favori) + '</p></div></div>' : '') +
+        '<div class="row"><div class="corps"><h4>Notes</h4><p>' + echap(c.note) + '</p></div></div>' +
+      '</div></div>' +
+
+      (c.histo.length ? '<div class="bloc"><h3>Derniers rendez-vous</h3><div class="carte histo">' +
+        c.histo.map(function(x){
+          return '<div class="l"><div><div>' + echap(x[1]) + '</div><div class="d">' + echap(x[0]) + '</div></div>' +
+            '<div class="num" style="font-weight:700">' + x[2] + ' €</div></div>';
+        }).join("") + '</div></div>' : '') +
+
+      '<button class="btn plein large" type="button" id="f-rdv">Lui poser un rendez-vous</button>' +
+      '<button class="btn creux large" type="button" id="f-msg"' + (S.R.sms ? "" : " disabled") + '>' +
+        (S.R.sms ? (S.R.envoi === "moi" ? "Lui écrire depuis mon téléphone" : "Lui envoyer un message")
+                 : "Messages éteints dans les réglages") + '</button>' +
+      '<div id="f-sortie"></div>' +
+      '<div class="pied">Démo : coordonnées fictives, numéros de la plage réservée à la fiction.</div>';
+
+    document.getElementById("f-retour").addEventListener("click", function(){ montrer("clientes"); });
+    document.getElementById("f-rdv").addEventListener("click", function(){
+      montrer("jour");
+      setTimeout(function(){
+        formulaireAjout();
+        var n = document.getElementById("f-nom");
+        if (n) { n.value = c.nom; n.focus(); }
+      }, 30);
+    });
+    var msg = document.getElementById("f-msg");
+    if (msg && !msg.disabled) {
+      msg.addEventListener("click", function(){
+        document.getElementById("f-sortie").innerHTML =
+          '<div class="bulle"><em>' + (S.R.envoi === "moi" ? "Ouvert dans tes SMS" : "Envoyé") + '</em>' +
+          "Bonjour " + echap(c.nom.split(" ")[0]) + ", c’est " + echap(D().nom.split(" ")[0]) +
+          ". Je pense à vous, on vous revoit bientôt ?</div>";
+        msg.disabled = true;
+        msg.textContent = "Message préparé";
+      });
+    }
+  }
+
   /* ═══════════ vue : clientes ═══════════ */
 
   function libelleEnvoi(){
     return S.R.envoi === "moi" ? "Ouvrir le message sur mon téléphone" : "Envoyer le rappel";
   }
 
+  function sansAccent(t){
+    return t.normalize ? t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase() : t.toLowerCase();
+  }
+
   function rendreClientes(){
     var d = D();
     var actif = S.R.sms && S.R.retour;
-    var somme = d.relances.reduce(function(t, r){ return t + r.panier; }, 0);
+    var tous = d.clients;
+    var enRetard = tous.filter(function(c){ return c.ecoule > c.rythme; });
+    var enJeu = enRetard.reduce(function(t, c){ return t + Math.round(c.total / c.visites); }, 0);
 
-    var h = '<div class="titre-vue"><p class="sur">Moteur de retour</p>' +
-      '<h2>Elles devraient être revenues</h2>' +
-      '<p>Chaque cliente a son propre rythme. Quand elle le dépasse, elle apparaît ici.</p></div>' +
+    var filtres = [
+      { id:"toutes",  nom:"Toutes (" + tous.length + ")" },
+      { id:"retard",  nom:"En retard (" + enRetard.length + ")" },
+      { id:"neuves",  nom:"Nouvelles" },
+      { id:"fideles", nom:"Fidèles" }
+    ];
+
+    var vus = tous.filter(function(c){
+      if (S.filtreCli === "retard"  && c.ecoule <= c.rythme) return false;
+      if (S.filtreCli === "neuves"  && c.visites > 6) return false;
+      if (S.filtreCli === "fideles" && c.visites < 15) return false;
+      if (S.q && sansAccent(c.nom + " " + c.ou).indexOf(sansAccent(S.q)) === -1) return false;
+      return true;
+    }).sort(function(a, b){ return (b.ecoule - b.rythme) - (a.ecoule - a.rythme); });
+
+    var h = '<div class="titre-vue"><p class="sur">Fichier clientes</p>' +
+      '<h2>Toutes tes clientes</h2>' +
+      '<p>Qui est en retard sur son rythme, qui vient de commencer, qui tient la maison.</p></div>' +
       '<div class="bandeau">' +
-        '<div><b class="num">' + d.relances.length + '</b><span>en retard</span></div>' +
-        '<div><b class="num">' + somme + ' €</b><span>de chiffre en jeu</span></div>' +
-        '<div><b class="num">68 %</b><span>taux de retour</span></div>' +
-      '</div>';
+        '<div><b class="num">' + tous.length + '</b><span>clientes suivies</span></div>' +
+        '<div><b class="num">' + enRetard.length + '</b><span>en retard</span></div>' +
+        '<div><b class="num">' + enJeu + ' €</b><span>de chiffre en jeu</span></div>' +
+      '</div>' +
+      '<input class="recherche" id="q" type="search" autocomplete="off" placeholder="Chercher une cliente" value="' +
+        echap(S.q || "") + '">' +
+      '<div class="filtres" role="group" aria-label="Filtrer">' + filtres.map(function(f){
+        return '<button type="button" data-fcli="' + f.id + '" aria-pressed="' + (S.filtreCli === f.id) + '">' +
+          f.nom + '</button>';
+      }).join("") + '</div>';
 
-    if (!actif) {
+    if (!actif && enRetard.length) {
       h += '<div class="avis">Les rappels de retour sont éteints dans les réglages. ' +
            'Les clientes en retard restent listées, mais rien ne part.</div>';
     }
 
-    h += '<div class="liste">' + d.relances.map(function(r, i){
-      var fait = S.faits["rel-" + S.mode + "-" + i];
-      return '<article class="carte">' +
-        '<div class="cli"><div class="ini">' + initiales(r.nom) + '</div><div style="min-width:0">' +
-          '<span class="prix num">' + r.panier + ' €</span>' +
-          '<h3>' + echap(r.nom) + '</h3>' +
-          '<div class="meta">' + echap(r.ou) + ' · vient toutes les ' + r.rythme + ' semaines</div>' +
+    h += '<div class="liste">' + (vus.length ? vus.map(function(c){
+      var retard = c.ecoule - c.rythme;
+      return '<button class="ligne-cli' + (retard > 0 ? " retard" : "") + '" type="button" data-cli="' + echap(c.nom) + '">' +
+        '<span class="ini">' + initiales(c.nom) + '</span>' +
+        '<span class="corps"><h4>' + echap(c.nom) + '</h4>' +
+        '<span class="meta">' + echap(c.ou) + ' · ' + c.visites + ' visites</span>' +
+        (retard > 0 ? '<span class="pastille-retard">' + retard + ' sem. de retard</span>' : '') + '</span>' +
+        '<span class="droite"><b class="num">' + Math.round(c.total / c.visites) + ' €</b>' +
+        '<span>il y a ' + c.ecoule + ' sem.</span></span></button>';
+    }).join("") : '<div class="carte" style="text-align:center;color:var(--muted)">Aucune cliente ne correspond.</div>') +
+    '</div>';
+
+    if (enRetard.length && (S.filtreCli === "toutes" || S.filtreCli === "retard")) {
+      h += '<div class="bloc"><h3>Le moteur de retour</h3>' + d.relances.map(function(r, i){
+        var fait = S.faits["rel-" + S.mode + "-" + i];
+        return '<article class="carte" style="margin-bottom:10px">' +
+          '<h3 style="font-size:15.5px;font-weight:700">' + echap(r.nom) + '</h3>' +
+          '<div class="meta" style="font-size:12.5px;color:var(--muted);margin-top:2px">' +
+            r.ecoule + ' semaines sans venir, ' + (r.ecoule - r.rythme) + ' de retard · ' + r.panier + ' € en jeu</div>' +
           '<div class="jauge"><i style="width:' + Math.min(100, Math.round(r.ecoule / r.rythme * 62)) + '%"></i></div>' +
-          '<div class="meta" style="margin-top:6px">' + r.ecoule + ' semaines sans venir · <strong>' +
-            (r.ecoule - r.rythme) + ' semaines de retard</strong></div>' +
-        '</div></div>' +
-        '<div class="bulle"><em>Message prêt</em>' + echap(r.sms) + '</div>' +
-        '<button class="btn ' + (fait ? "creux" : "plein") + ' large" type="button" data-rel="' + i + '"' +
-          (fait || !actif ? " disabled" : "") + '>' +
-          (fait ? echap(fait) : (actif ? libelleEnvoi() : "Rappels éteints")) + '</button>' +
-        '</article>';
-    }).join("") + '</div>' +
-    '<div class="pied">Un seul message, au bon moment, à la bonne personne. Pas de campagne envoyée à tout le fichier.</div>';
+          '<div class="bulle"><em>Message prêt</em>' + echap(r.sms) + '</div>' +
+          '<button class="btn ' + (fait ? "creux" : "plein") + ' large" type="button" data-rel="' + i + '"' +
+            (fait || !actif ? " disabled" : "") + '>' +
+            (fait ? echap(fait) : (actif ? libelleEnvoi() : "Rappels éteints")) + '</button>' +
+          '</article>';
+      }).join("") + '</div>';
+    }
+
+    h += '<div class="pied">Un seul message, au bon moment, à la bonne personne. Pas de campagne envoyée à tout le fichier.</div>';
 
     var vue = document.getElementById("v-clientes");
     vue.innerHTML = h;
+
+    var champ = document.getElementById("q");
+    champ.addEventListener("input", function(){
+      S.q = champ.value;
+      rendreClientes();
+      var n = document.getElementById("q");
+      n.focus();
+      n.setSelectionRange(n.value.length, n.value.length);
+    });
+    Array.prototype.forEach.call(vue.querySelectorAll("[data-fcli]"), function(b){
+      b.addEventListener("click", function(){ S.filtreCli = b.dataset.fcli; rendreClientes(); });
+    });
+    Array.prototype.forEach.call(vue.querySelectorAll("[data-cli]"), function(b){
+      b.addEventListener("click", function(){ ouvrirFiche(b.dataset.cli); });
+    });
     Array.prototype.forEach.call(vue.querySelectorAll("[data-rel]"), function(b){
       b.addEventListener("click", function(){
         var i = Number(b.dataset.rel);
-        var prenom = d.relances[i].nom.split(" ")[0];
         S.faits["rel-" + S.mode + "-" + i] =
-          (S.R.envoi === "moi" ? "Message ouvert pour " : "Rappel envoyé à ") + prenom;
+          (S.R.envoi === "moi" ? "Message ouvert pour " : "Rappel envoyé à ") + d.relances[i].nom.split(" ")[0];
         rendreClientes();
         majPastille();
       });
@@ -802,7 +1206,8 @@ button,input,select{font:inherit;color:inherit}
   function rendreTrous(){
     var d = D(), salon = !!d.equipe, actif = S.R.sms && S.R.trou;
 
-    var h = '<div class="titre-vue"><p class="sur">Liste d’attente</p>' +
+    var h = '<button class="retour" type="button" id="t-retour">← Retour à la journée</button>' +
+      '<div class="titre-vue"><p class="sur">Liste d’attente</p>' +
       '<h2>Remplir le trou de ' + hhmm(d.trou.h) + '</h2>' +
       '<p>' + (salon
         ? "Classées selon la coiffeuse qu’elles suivent. Celle qui ne veut que Cléo se voit proposer un autre jour."
@@ -837,6 +1242,7 @@ button,input,select{font:inherit;color:inherit}
 
     var vue = document.getElementById("v-trous");
     vue.innerHTML = h;
+    vue.querySelector("#t-retour").addEventListener("click", function(){ montrer("jour"); });
     Array.prototype.forEach.call(vue.querySelectorAll("[data-cand]"), function(b){
       b.addEventListener("click", function(){
         var i = Number(b.dataset.cand), c = d.candidates[i], loin = c.route > 15;
@@ -991,6 +1397,7 @@ button,input,select{font:inherit;color:inherit}
   function apres(){
     garder();
     rendreJour();
+    rendrePlanning();
     rendreClientes();
     rendreTrous();
     rendreChiffres();
@@ -1109,13 +1516,16 @@ button,input,select{font:inherit;color:inherit}
 
   /* ═══════════ navigation ═══════════ */
 
-  var VUES = { jour:"v-jour", clientes:"v-clientes", trous:"v-trous", chiffres:"v-chiffres", reglages:"v-reglages" };
+  var VUES = { jour:"v-jour", planning:"v-planning", clientes:"v-clientes", fiche:"v-fiche",
+               trous:"v-trous", chiffres:"v-chiffres", reglages:"v-reglages" };
+  var SOUS = { fiche:"clientes", trous:"jour" };   /* écrans sans onglet, rattachés à un onglet */
 
   function montrer(nom){
     S.vue = nom;
     Object.keys(VUES).forEach(function(k){ document.getElementById(VUES[k]).hidden = (k !== nom); });
+    var marque = SOUS[nom] || nom;
     Array.prototype.forEach.call(document.querySelectorAll(".onglet"), function(o){
-      o.setAttribute("aria-selected", String(o.dataset.vue === nom));
+      o.setAttribute("aria-selected", String(o.dataset.vue === marque));
     });
     window.scrollTo(0, 0);
   }
