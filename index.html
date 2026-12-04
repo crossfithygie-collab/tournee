@@ -678,11 +678,14 @@ button,input,select{font:inherit;color:inherit}
     var n = S.R.fidToutes;
     var faites = (c.visites || 0) % n;
     var atteint = (c.visites || 0) > 0 && faites === 0;
-    return { type:"visites", valeur:atteint ? n : faites, atteint:atteint,
-             part:Math.round((atteint ? n : faites) / n * 100),
-             texte:(atteint ? n : faites) + " visites sur " + n,
+    var fait = atteint ? n : faites;
+    var reste = n - faites;
+    return { type:"visites", valeur:fait, atteint:atteint,
+             part:Math.round(fait / n * 100),
+             texte:fait + (fait > 1 ? " visites" : " visite") + " sur " + n,
              detail:atteint ? S.R.fidCadeau + ", à offrir au prochain rendez-vous."
-                            : "Encore " + (n - faites) + " visites avant « " + S.R.fidCadeau + " »." };
+                            : "Encore " + reste + (reste > 1 ? " visites" : " visite") +
+                              " avant « " + S.R.fidCadeau + " »." };
   }
   function route(a, b){
     var p = POS[a], q = POS[b];
