@@ -1424,9 +1424,10 @@ button,input,select{font:inherit;color:inherit}
                   (S.R.fid ? "" : " disabled") + '>' + n + ' visites</button>';
               }).join("") + '</div>' +
               '<div class="row"><div class="corps"><h4>La récompense</h4><p>' + echap(S.R.fidCadeau) + '</p></div></div>' +
-              '<div class="segment">' + ["Brushing offert", "Soin offert", "10 € de remise"].map(function(x){
-                return '<button type="button" data-fidcadeau="' + echap(x) + '" aria-pressed="' +
-                  (S.R.fidCadeau === x) + '"' + (S.R.fid ? "" : " disabled") + '>' + x.split(" ")[0] + '</button>';
+              '<div class="segment">' + [["Brushing offert","Brushing"], ["Soin offert","Soin"],
+                                         ["10 € de remise","Remise 10 €"]].map(function(x){
+                return '<button type="button" data-fidcadeau="' + echap(x[0]) + '" aria-pressed="' +
+                  (S.R.fidCadeau === x[0]) + '"' + (S.R.fid ? "" : " disabled") + '>' + x[1] + '</button>';
               }).join("") + '</div>'
             : '<div class="row"><div class="corps"><h4>Part cumulée</h4>' +
                 '<p>Sur un balayage à 95 €, elle met ' + Math.round(95 * S.R.fidPart / 100) + ' € de côté.</p></div></div>' +
