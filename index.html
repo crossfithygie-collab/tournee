@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
 <style>
 /* Colonne unique façon application mobile, centrée sur grand écran.
-   Le fil conducteur est la route : les trajets relient les rendez-vous par un trait pointillé. */
+   Fil conducteur : la route à domicile, la colonne de chaque coiffeuse en salon. */
 :root{
   --bg:#F6F4FA;
   --wash:radial-gradient(120% 70% at 12% 0%, #E7E1FF 0%, rgba(231,225,255,0) 58%),
@@ -47,67 +47,39 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0D0C12;
+    --bg:#0D0C12; --card:#17151F; --card-2:#1F1C2A; --ink:#F4F2F8; --muted:#A09AB0;
+    --line:rgba(255,255,255,.10); --accent:#A392FF; --accent-ink:#17122B; --accent-soft:#241F3C;
+    --route:#E8B07A; --route-soft:#2A2018; --good:#5CCFB4; --good-soft:#15261F;
+    --bad:#FF8DA0; --bad-soft:#2A161C; --shadow:0 20px 44px -34px rgba(0,0,0,.9);
     --wash:radial-gradient(120% 70% at 12% 0%, #221C3F 0%, rgba(34,28,63,0) 58%),
            radial-gradient(90% 55% at 95% 4%, #33211C 0%, rgba(51,33,28,0) 60%);
-    --card:#17151F;
-    --card-2:#1F1C2A;
-    --ink:#F4F2F8;
-    --muted:#A09AB0;
-    --line:rgba(255,255,255,.10);
-    --accent:#A392FF;
-    --accent-ink:#17122B;
-    --accent-soft:#241F3C;
-    --route:#E8B07A;
-    --route-soft:#2A2018;
-    --good:#5CCFB4;
-    --good-soft:#15261F;
-    --bad:#FF8DA0;
-    --bad-soft:#2A161C;
-    --shadow:0 20px 44px -34px rgba(0,0,0,.9);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0D0C12;
+  --bg:#0D0C12; --card:#17151F; --card-2:#1F1C2A; --ink:#F4F2F8; --muted:#A09AB0;
+  --line:rgba(255,255,255,.10); --accent:#A392FF; --accent-ink:#17122B; --accent-soft:#241F3C;
+  --route:#E8B07A; --route-soft:#2A2018; --good:#5CCFB4; --good-soft:#15261F;
+  --bad:#FF8DA0; --bad-soft:#2A161C; --shadow:0 20px 44px -34px rgba(0,0,0,.9);
   --wash:radial-gradient(120% 70% at 12% 0%, #221C3F 0%, rgba(34,28,63,0) 58%),
          radial-gradient(90% 55% at 95% 4%, #33211C 0%, rgba(51,33,28,0) 60%);
-  --card:#17151F;
-  --card-2:#1F1C2A;
-  --ink:#F4F2F8;
-  --muted:#A09AB0;
-  --line:rgba(255,255,255,.10);
-  --accent:#A392FF;
-  --accent-ink:#17122B;
-  --accent-soft:#241F3C;
-  --route:#E8B07A;
-  --route-soft:#2A2018;
-  --good:#5CCFB4;
-  --good-soft:#15261F;
-  --bad:#FF8DA0;
-  --bad-soft:#2A161C;
-  --shadow:0 20px 44px -34px rgba(0,0,0,.9);
   color-scheme:dark;
 }
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--texte);font-size:15px;line-height:1.55;margin:0}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
-h1,h2,h3{font-family:var(--titre);letter-spacing:-.025em;text-wrap:balance;margin:0}
-button{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--titre);letter-spacing:-.025em;text-wrap:balance;margin:0}
+button,input,select{font:inherit;color:inherit}
 .num{font-variant-numeric:tabular-nums}
 
 .fond{background-image:var(--wash);background-repeat:no-repeat;min-height:100%}
 .app{max-width:540px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));
-  padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 128px}
-
-.demo{display:flex;align-items:center;gap:8px;margin-top:14px;padding:9px 14px;border-radius:999px;
-  background:var(--card);border:1px solid var(--line);font-size:12.5px;color:var(--muted)}
-.demo b{color:var(--ink);font-weight:600}
+  padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 132px}
 
 .tete{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:var(--bg);
-  padding-block:12px 10px;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)))
-  calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:12px 10px;
+  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px))) calc(-1 * max(16px,env(safe-area-inset-right,0px)));
   padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));
   display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
 .marque{font-family:var(--titre);font-weight:800;font-size:19px;letter-spacing:-.04em;display:flex;align-items:center;gap:7px}
@@ -117,35 +89,56 @@ button{font:inherit;color:inherit}
   font-weight:600;cursor:pointer;color:var(--muted);white-space:nowrap}
 .bascule button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 
+.demo{display:flex;align-items:center;gap:8px;margin-top:14px;padding:9px 14px;border-radius:999px;
+  background:var(--card);border:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.demo b{color:var(--ink);font-weight:600}
+
+.modes{display:flex;gap:7px;margin-top:12px}
+.modes button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:11px 10px;
+  cursor:pointer;text-align:left;min-height:56px}
+.modes button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.modes b{display:block;font-family:var(--titre);font-size:14px;font-weight:700}
+.modes span{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+
 .titre-vue{margin-top:22px}
 .titre-vue .sur{font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
-.titre-vue h2{font-size:28px;line-height:1.1;font-weight:800}
+.titre-vue h2{font-size:27px;line-height:1.12;font-weight:800}
 .titre-vue p{color:var(--muted);margin:7px 0 0;font-size:14.5px}
 
 .bandeau{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
 .bandeau div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px}
-.bandeau b{display:block;font-family:var(--titre);font-size:21px;font-weight:800;letter-spacing:-.03em}
+.bandeau b{display:block;font-family:var(--titre);font-size:20px;font-weight:800;letter-spacing:-.03em}
 .bandeau span{font-size:11.5px;color:var(--muted);line-height:1.3;display:block;margin-top:2px}
 
-.fil{margin-top:18px;position:relative}
+.filtres{display:flex;gap:7px;margin-top:14px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
+.filtres::-webkit-scrollbar{display:none}
+.filtres button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;
+  padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:38px}
+.filtres button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.puce{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+
+.fil{margin-top:16px}
 .rdv{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 16px;box-shadow:var(--shadow);
-  display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:start}
+  display:grid;grid-template-columns:54px minmax(0,1fr);gap:14px;align-items:start;position:relative;overflow:hidden}
+.rdv .bande{position:absolute;left:0;top:0;bottom:0;width:4px}
 .heure{font-family:var(--titre);font-weight:800;font-size:16px;letter-spacing:-.03em;padding-top:1px}
 .heure small{display:block;font-weight:600;font-size:11.5px;color:var(--muted);letter-spacing:0}
 .rdv h3{font-size:16px;font-weight:700}
 .presta{color:var(--muted);font-size:13.5px;margin-top:1px}
-.lieu{display:inline-flex;align-items:center;gap:5px;margin-top:9px;font-size:12.5px;color:var(--muted)}
+.lieu{display:block;margin-top:9px;font-size:12.5px;color:var(--muted)}
 .prix{float:right;font-family:var(--titre);font-weight:700;font-size:15px}
 .etiq{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;
   padding:4px 9px;border-radius:999px;background:var(--good-soft);color:var(--good);margin-top:9px}
 .etiq.att{background:var(--route-soft);color:var(--route)}
+.etiq.qui{background:var(--accent-soft);color:var(--accent)}
+.etiq.neuf{background:var(--accent);color:var(--accent-ink)}
 
 .trajet{display:flex;align-items:center;gap:10px;padding:9px 0 9px 24px;position:relative;
   font-size:12.5px;color:var(--route);font-weight:600}
 .trajet::before{content:"";position:absolute;left:30px;top:0;bottom:0;border-left:2px dashed var(--route);opacity:.45}
 .trajet span{background:var(--bg);padding:2px 0 2px 10px;position:relative;z-index:1}
 
-.trou{background:var(--card);border:1.5px dashed var(--accent);border-radius:18px;padding:16px}
+.trou{background:var(--card);border:1.5px dashed var(--accent);border-radius:18px;padding:16px;margin:9px 0}
 .trou h3{font-size:16px;font-weight:700;color:var(--accent)}
 .trou p{margin:5px 0 0;font-size:13.5px;color:var(--muted)}
 
@@ -154,78 +147,112 @@ button{font:inherit;color:inherit}
 
 .cli{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:start}
 .ini{width:38px;height:38px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
-  display:grid;place-items:center;font-family:var(--titre);font-weight:800;font-size:14px}
+  display:grid;place-items:center;font-family:var(--titre);font-weight:800;font-size:14px;flex:none}
 .cli h3{font-size:15.5px;font-weight:700}
 .cli .meta{font-size:12.5px;color:var(--muted);margin-top:2px}
 .jauge{height:5px;border-radius:999px;background:var(--card-2);margin-top:9px;overflow:hidden}
 .jauge i{display:block;height:100%;border-radius:999px;background:var(--bad)}
-.jauge.ok i{background:var(--good)}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;cursor:pointer;
   background:var(--ink);color:var(--bg);border-radius:999px;padding:11px 18px;font-size:14px;font-weight:600;
-  min-height:42px;transition:transform .15s ease,opacity .15s ease}
+  min-height:44px;transition:transform .15s ease,opacity .15s ease}
 .btn:hover{transform:translateY(-1px)}
 .btn:active{transform:translateY(0)}
 .btn.plein{background:var(--accent);color:var(--accent-ink)}
 .btn.creux{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.large{width:100%;margin-top:12px}
 .btn[disabled]{opacity:.5;cursor:default;transform:none}
-.btn:focus-visible,.bascule button:focus-visible,.onglet:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn:focus-visible,.bascule button:focus-visible,.onglet:focus-visible,.modes button:focus-visible,
+.filtres button:focus-visible,.mini:focus-visible,.inter:focus-visible,.opt:focus-visible,.cr:focus-visible,
+.segment button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 .cand{display:flex;align-items:center;gap:11px;padding:11px 0;border-top:1px solid var(--line)}
-.cand:first-of-type{border-top:0}
+.cand:first-child{border-top:0}
 .cand .corps{min-width:0;flex:1}
-.cand h4{margin:0;font-size:14.5px;font-weight:600}
+.cand h4{font-size:14.5px;font-weight:600}
 .cand .meta{font-size:12px;color:var(--muted)}
 .cand .meta.loin{color:var(--bad)}
 .mini{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 13px;
   font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;min-height:38px}
 .mini.fait{background:var(--good-soft);color:var(--good);border-color:transparent}
+.mini[disabled]{opacity:.45;cursor:default}
 
 .bulle{background:var(--card-2);border-radius:14px;border-top-left-radius:4px;padding:12px 14px;
   font-size:13.5px;margin-top:12px;color:var(--ink)}
 .bulle em{font-style:normal;color:var(--muted);font-size:11.5px;display:block;margin-bottom:5px;
   text-transform:uppercase;letter-spacing:.1em;font-weight:600}
 
+.avis{margin-top:12px;background:var(--route-soft);color:var(--route);border-radius:12px;padding:11px 13px;
+  font-size:13px;font-weight:600}
+
 .chiffres{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
-.kpi b{display:block;font-family:var(--titre);font-size:27px;font-weight:800;letter-spacing:-.035em;line-height:1.1}
+.kpi b{display:block;font-family:var(--titre);font-size:26px;font-weight:800;letter-spacing:-.035em;line-height:1.1}
 .kpi span{font-size:12.5px;color:var(--muted);display:block;margin-top:3px}
 .kpi.vert b{color:var(--good)}
 .kpi.gros{grid-column:1 / -1}
-.barres{display:flex;align-items:flex-end;gap:7px;height:76px;margin-top:14px}
-.barres i{flex:1;background:var(--accent-soft);border-radius:6px 6px 3px 3px;position:relative}
+.kpi.eteint{opacity:.45}
+.barres{display:flex;align-items:flex-end;gap:7px;height:72px;margin-top:14px}
+.barres i{flex:1;background:var(--accent-soft);border-radius:6px 6px 3px 3px}
 .barres i:last-child{background:var(--accent)}
 .legende{display:flex;gap:7px;margin-top:7px}
 .legende span{flex:1;text-align:center;font-size:10.5px;color:var(--muted)}
 
 .pitch{margin-top:18px;background:var(--accent-soft);border-radius:18px;padding:18px}
 .pitch h3{font-size:16px;font-weight:800;color:var(--accent)}
-.pitch ul{margin:11px 0 0;padding-left:18px;color:var(--ink);font-size:14px}
+.pitch ul{margin:11px 0 0;padding-left:18px;font-size:14px}
 .pitch li{margin-bottom:7px}
 .pitch li:last-child{margin-bottom:0}
+
+.bloc{margin-top:14px}
+.bloc > h3{font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);
+  margin:0 0 8px;padding-left:4px}
+.row{display:flex;align-items:center;gap:13px;padding:13px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .corps{flex:1;min-width:0}
+.row h4{font-size:14.5px;font-weight:600}
+.row p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.row .val{font-size:13.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.row.sous{padding-left:12px}
+.row.sous h4{font-weight:500;font-size:14px}
+.inter{position:relative;width:48px;height:29px;border-radius:999px;background:var(--card-2);
+  border:1px solid var(--line);cursor:pointer;flex:none;transition:background .2s}
+.inter::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s}
+.inter[aria-checked="true"]{background:var(--accent);border-color:var(--accent)}
+.inter[aria-checked="true"]::after{transform:translateX(19px)}
+.inter[disabled]{opacity:.4;cursor:default}
+.segment{display:flex;gap:6px;margin:4px 0 12px}
+.segment button{flex:1;border:1px solid var(--line);background:transparent;border-radius:11px;padding:9px 4px;
+  font-size:13px;font-weight:600;cursor:pointer;min-height:42px}
+.segment button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.eteint{opacity:.45}
+
+.champ{margin-top:12px}
+.champ label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.champ input,.champ select{width:100%;background:var(--card-2);border:1px solid var(--line);border-radius:12px;
+  padding:12px 13px;font-size:15px;min-height:46px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 
 .onglets{position:fixed;left:0;right:0;bottom:0;z-index:18;background:var(--card);border-top:1px solid var(--line);
   padding-bottom:env(safe-area-inset-bottom,0px);
   padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
-.onglets .dedans{max-width:540px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
-.onglet{border:0;background:transparent;cursor:pointer;padding:11px 4px 13px;display:flex;flex-direction:column;
-  align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--muted)}
-.onglet svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.onglets .dedans{max-width:540px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.onglet{border:0;background:transparent;cursor:pointer;padding:10px 2px 12px;display:flex;flex-direction:column;
+  align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:var(--muted);position:relative}
+.onglet svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .onglet[aria-selected="true"]{color:var(--accent)}
-.point{position:absolute;transform:translate(13px,-3px);width:7px;height:7px;border-radius:50%;background:var(--bad)}
+.point{position:absolute;top:8px;left:calc(50% + 9px);width:7px;height:7px;border-radius:50%;background:var(--bad)}
 
-/* côté cliente */
-.resa .entete{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px;
-  box-shadow:var(--shadow)}
-.resa .entete h2{font-size:23px;font-weight:800}
-.resa .entete p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.entete{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:16px;box-shadow:var(--shadow)}
+.entete h2{font-size:23px;font-weight:800}
+.entete p{margin:6px 0 0;color:var(--muted);font-size:14px}
 .choix{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);
   border:1px solid var(--line);border-radius:14px;padding:13px 15px;cursor:pointer;min-height:54px}
 .opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
 .opt .corps{flex:1;min-width:0}
-.opt h4{margin:0;font-size:14.5px;font-weight:600}
+.opt h4{font-size:14.5px;font-weight:600}
 .opt .meta{font-size:12.5px;color:var(--muted)}
 .opt .p{font-family:var(--titre);font-weight:700;font-size:15px}
 .creneaux{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:12px}
@@ -241,9 +268,8 @@ button{font:inherit;color:inherit}
   display:grid;place-items:center;margin:0 auto 14px}
 .ok-rond svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 
-.pied{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
-
-@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.pied{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 
 <div class="fond">
@@ -257,174 +283,28 @@ button{font:inherit;color:inherit}
     </div>
   </div>
 
-  <div class="demo"><b>Démo</b> · Léa Marchand, coiffeuse à domicile, secteur Seclin. Données fictives.</div>
+  <div class="demo"><b>Démo</b><span id="demo-texte"></span></div>
 
-  <!-- ══════════ CÔTÉ PRO ══════════ -->
+  <div class="modes" role="group" aria-label="Type d’activité">
+    <button type="button" id="m-domicile" aria-pressed="true">
+      <b>À domicile</b><span>Léa, seule, en tournée</span>
+    </button>
+    <button type="button" id="m-salon" aria-pressed="false">
+      <b>En salon</b><span>Studio Cléo, 3 coiffeuses</span>
+    </button>
+  </div>
+
   <div id="pro">
-
-    <!-- Aujourd'hui -->
-    <section id="v-jour">
-      <div class="titre-vue">
-        <p class="sur">Vendredi 4 décembre</p>
-        <h2>Ta tournée du jour</h2>
-        <p>4 rendez-vous, un trou à 15 h 30 depuis l’annulation de Manon.</p>
-      </div>
-
-      <div class="bandeau">
-        <div><b class="num">267 €</b><span>encaissé aujourd’hui</span></div>
-        <div><b class="num">48 min</b><span>de route, 23 km</span></div>
-        <div><b class="num">1</b><span>créneau à remplir</span></div>
-      </div>
-
-      <div class="fil">
-        <article class="rdv">
-          <div class="heure">9h00<small>1 h 30</small></div>
-          <div>
-            <span class="prix num">68 €</span>
-            <h3>Nathalie Caron</h3>
-            <div class="presta">Couleur racines + brushing</div>
-            <div class="lieu">12 rue Marx Dormoy, Seclin · 2e étage, code 4417B</div>
-            <div class="etiq">Acompte 20 € payé</div>
-          </div>
-        </article>
-
-        <div class="trajet"><span>12 min de route · 6 km vers Templemars</span></div>
-
-        <article class="rdv">
-          <div class="heure">10h45<small>45 min</small></div>
-          <div>
-            <span class="prix num">32 €</span>
-            <h3>Sophie Lemaire</h3>
-            <div class="presta">Coupe femme</div>
-            <div class="lieu">4 allée des Tilleuls, Templemars · maison, portail bleu</div>
-            <div class="etiq">Acompte 10 € payé</div>
-          </div>
-        </article>
-
-        <div class="trajet"><span>9 min de route · 4 km vers Wattignies</span></div>
-
-        <article class="rdv">
-          <div class="heure">11h45<small>2 h</small></div>
-          <div>
-            <span class="prix num">95 €</span>
-            <h3>Karine Dubus</h3>
-            <div class="presta">Balayage + soin</div>
-            <div class="lieu">7 rue du Maréchal Leclerc, Wattignies · se garer dans la cour</div>
-            <div class="etiq">Acompte 30 € payé</div>
-          </div>
-        </article>
-
-        <div class="trajet"><span>pause déjeuner · 13 h 45 à 15 h 00</span></div>
-
-        <article class="trou" id="bloc-trou">
-          <h3>15 h 30 · créneau libre</h3>
-          <p>Manon a annulé hier soir. Trois clientes de la liste d’attente sont sur ta route entre Wattignies et Seclin.</p>
-          <button class="btn plein large" type="button" id="aller-trou">Voir qui peut le prendre</button>
-        </article>
-
-        <div class="trajet"><span>14 min de route · 7 km vers Seclin</span></div>
-
-        <article class="rdv">
-          <div class="heure">17h00<small>1 h 45</small></div>
-          <div>
-            <span class="prix num">72 €</span>
-            <h3>Émilie Vasseur</h3>
-            <div class="presta">Coupe + couleur</div>
-            <div class="lieu">22 rue Jean Jaurès, Seclin · sonner chez Vasseur-Delbeke</div>
-            <div class="etiq att">Acompte en attente · relancé hier</div>
-          </div>
-        </article>
-      </div>
-
-      <div class="pied">Le temps de route est compté dans l’agenda. Une cliente ne peut pas réserver un créneau que tu n’as pas le temps d’atteindre.</div>
-    </section>
-
-    <!-- Clientes -->
-    <section id="v-clientes" hidden>
-      <div class="titre-vue">
-        <p class="sur">Moteur de retour</p>
-        <h2>Elles devraient être revenues</h2>
-        <p>Chaque cliente a son propre rythme. Quand elle le dépasse, elle apparaît ici.</p>
-      </div>
-
-      <div class="bandeau">
-        <div><b class="num">3</b><span>en retard</span></div>
-        <div><b class="num">197 €</b><span>de chiffre en jeu</span></div>
-        <div><b class="num">68 %</b><span>taux de retour</span></div>
-      </div>
-
-      <div class="liste" id="liste-relances"></div>
-
-      <div class="pied">Un seul message, au bon moment, à la bonne personne. Pas de campagne envoyée à tout le fichier.</div>
-    </section>
-
-    <!-- Trous -->
-    <section id="v-trous" hidden>
-      <div class="titre-vue">
-        <p class="sur">Liste d’attente</p>
-        <h2>Remplir le trou de 15 h 30</h2>
-        <p>Classées par temps de route depuis ton rendez-vous précédent, à Wattignies.</p>
-      </div>
-
-      <div class="carte" style="margin-top:16px">
-        <div id="liste-cand"></div>
-        <div class="bulle" id="apercu-sms">
-          <em>Message envoyé</em>
-          <span id="texte-sms">Choisis une cliente pour voir le message.</span>
-        </div>
-      </div>
-
-      <div class="pitch">
-        <h3>Pourquoi ça marche</h3>
-        <ul>
-          <li>La liste d’attente connaît l’adresse de chacune, donc elle ne propose que ce qui tient dans la tournée.</li>
-          <li>La première qui répond prend la place, les autres reçoivent un mot pour la prochaine fois.</li>
-          <li>Le créneau se remplit en quelques minutes, sans story Instagram ni appels en série.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Chiffres -->
-    <section id="v-chiffres" hidden>
-      <div class="titre-vue">
-        <p class="sur">Novembre 2026</p>
-        <h2>Ce que ça t’a rapporté</h2>
-        <p>Pas des statistiques, des euros que tu n’aurais pas eus.</p>
-      </div>
-
-      <div class="chiffres">
-        <div class="kpi gros">
-          <b class="num">3 180 €</b><span>chiffre d’affaires du mois</span>
-          <div class="barres" aria-hidden="true">
-            <i style="height:52%"></i><i style="height:61%"></i><i style="height:48%"></i>
-            <i style="height:72%"></i><i style="height:66%"></i><i style="height:88%"></i>
-          </div>
-          <div class="legende" aria-hidden="true">
-            <span>juin</span><span>juil</span><span>août</span><span>sept</span><span>oct</span><span>nov</span>
-          </div>
-        </div>
-        <div class="kpi vert"><b class="num">148 €</b><span>sauvés par l’acompte : 2 lapins qui ne sont pas arrivés</span></div>
-        <div class="kpi vert"><b class="num">310 €</b><span>5 clientes récupérées par le rappel de retour</span></div>
-        <div class="kpi"><b class="num">11 h</b><span>de route, 142 km, contre 16 h en septembre</span></div>
-        <div class="kpi"><b class="num">0</b><span>rendez-vous non honoré ce mois-ci</span></div>
-      </div>
-
-      <div class="pitch">
-        <h3>L’argument de vente, en une phrase</h3>
-        <ul>
-          <li>458 € récupérés en un mois sur un abonnement à 29 €.</li>
-          <li>Cinq heures de route en moins, soit trois rendez-vous de plus par semaine si tu veux.</li>
-          <li>Le fichier clientes reste chez toi. Aucune place de marché, aucune commission.</li>
-        </ul>
-      </div>
-
-      <div class="pied">Chiffres d’exemple, calculés sur une activité fictive de 3 180 € par mois.</div>
-    </section>
+    <section id="v-jour"></section>
+    <section id="v-clientes" hidden></section>
+    <section id="v-trous" hidden></section>
+    <section id="v-chiffres" hidden></section>
+    <section id="v-reglages" hidden></section>
 
     <nav class="onglets" aria-label="Sections">
       <div class="dedans" role="tablist">
         <button class="onglet" type="button" role="tab" aria-selected="true" data-vue="jour">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20s5-7 8-7 8 7 8 7"/><circle cx="12" cy="6" r="3"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
           Aujourd’hui
         </button>
         <button class="onglet" type="button" role="tab" aria-selected="false" data-vue="clientes">
@@ -433,74 +313,22 @@ button{font:inherit;color:inherit}
           Clientes
         </button>
         <button class="onglet" type="button" role="tab" aria-selected="false" data-vue="trous">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/><path d="M12 15v3M10.5 16.5h3"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg>
           Trous
         </button>
         <button class="onglet" type="button" role="tab" aria-selected="false" data-vue="chiffres">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-6M22 19H2"/></svg>
           Chiffres
         </button>
+        <button class="onglet" type="button" role="tab" aria-selected="false" data-vue="reglages">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4L5.3 5.3"/></svg>
+          Réglages
+        </button>
       </div>
     </nav>
   </div>
 
-  <!-- ══════════ CÔTÉ CLIENTE ══════════ -->
-  <div id="cli" class="resa" hidden>
-    <div id="resa-form">
-      <div class="entete">
-        <h2>Léa Marchand</h2>
-        <p>Coiffeuse à domicile · Seclin, Templemars, Wattignies, Vendeville, Houplin-Ancoisne</p>
-      </div>
-
-      <div class="titre-vue"><p class="sur">Étape 1</p><h2 style="font-size:20px">Ta prestation</h2></div>
-      <div class="choix" id="prestations">
-        <button class="opt" type="button" aria-pressed="true" data-nom="Coupe femme" data-duree="45 min" data-prix="32" data-ac="10">
-          <div class="corps"><h4>Coupe femme</h4><div class="meta">45 min</div></div><div class="p num">32 €</div>
-        </button>
-        <button class="opt" type="button" aria-pressed="false" data-nom="Couleur racines + brushing" data-duree="1 h 30" data-prix="68" data-ac="20">
-          <div class="corps"><h4>Couleur racines + brushing</h4><div class="meta">1 h 30</div></div><div class="p num">68 €</div>
-        </button>
-        <button class="opt" type="button" aria-pressed="false" data-nom="Balayage + soin" data-duree="2 h" data-prix="95" data-ac="30">
-          <div class="corps"><h4>Balayage + soin</h4><div class="meta">2 h</div></div><div class="p num">95 €</div>
-        </button>
-      </div>
-
-      <div class="titre-vue"><p class="sur">Étape 2</p><h2 style="font-size:20px">Ton créneau</h2></div>
-      <p class="note" style="margin-top:6px">Seuls les créneaux que Léa peut atteindre depuis son rendez-vous précédent sont proposés.</p>
-      <div class="creneaux" id="creneaux">
-        <button class="cr" type="button" aria-pressed="false">Ven. 15h30</button>
-        <button class="cr" type="button" aria-pressed="false">Lun. 9h00</button>
-        <button class="cr" type="button" aria-pressed="false">Lun. 14h15</button>
-        <button class="cr" type="button" aria-pressed="false">Mar. 10h30</button>
-        <button class="cr" type="button" aria-pressed="false">Mer. 16h00</button>
-        <button class="cr" type="button" aria-pressed="false">Jeu. 11h00</button>
-      </div>
-
-      <div class="titre-vue"><p class="sur">Étape 3</p><h2 style="font-size:20px">L’acompte</h2></div>
-      <div class="recap">
-        <div class="ligne"><span id="r-nom">Coupe femme</span><span class="num" id="r-duree">45 min</span></div>
-        <div class="ligne"><span id="r-creneau">Créneau à choisir</span><span class="num" id="r-prix">32 €</span></div>
-        <div class="ligne fort"><span>À régler maintenant</span><span class="num" id="r-ac">10 €</span></div>
-        <p class="note">Le reste se règle sur place. L’acompte est déduit du prix final et remboursé si tu annules plus de 24 h avant.</p>
-      </div>
-      <button class="btn plein large" type="button" id="payer" disabled>Choisis un créneau</button>
-      <div class="pied">Démo : aucun paiement réel, aucune donnée enregistrée.</div>
-    </div>
-
-    <div id="resa-ok" hidden>
-      <div class="carte ok-ecran" style="margin-top:20px">
-        <div class="ok-rond"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></div>
-        <h2 style="font-size:22px;font-weight:800">C’est réservé</h2>
-        <p style="color:var(--muted);margin:8px 0 0;font-size:14.5px" id="ok-detail"></p>
-        <div class="bulle" style="text-align:left">
-          <em>SMS reçu</em>
-          <span id="ok-sms"></span>
-        </div>
-        <button class="btn creux large" type="button" id="recommencer">Refaire une réservation</button>
-      </div>
-      <div class="pied">Côté Léa, le rendez-vous est déjà dans la tournée, avec le temps de route avant et après.</div>
-    </div>
-  </div>
+  <div id="cli" hidden></div>
 
 </div>
 </div>
@@ -509,193 +337,819 @@ button{font:inherit;color:inherit}
 (function(){
   "use strict";
 
-  /* ---------- bascule pro / cliente ---------- */
-  var bPro = document.getElementById("b-pro"),
-      bCli = document.getElementById("b-cli"),
-      pro  = document.getElementById("pro"),
-      cli  = document.getElementById("cli");
+  /* ═══════════ données de démonstration ═══════════ */
 
+  var PRESTATIONS = [
+    { nom:"Coupe femme",                 min:45,  prix:32 },
+    { nom:"Coupe homme",                 min:30,  prix:22 },
+    { nom:"Couleur racines + brushing",  min:90,  prix:68 },
+    { nom:"Balayage + soin",             min:120, prix:95 }
+  ];
+
+  /* positions approximatives, pour recalculer la route quand on ajoute un rendez-vous */
+  var POS = {
+    "Seclin":[0,0], "Vendeville":[2,2], "Templemars":[3,4], "Wattignies":[1,7],
+    "Houplin-Ancoisne":[-3,2], "Lille":[6,12]
+  };
+
+  var DATA = {
+    domicile: {
+      nom:"Léa Marchand",
+      sous:"Coiffeuse à domicile · Seclin, Templemars, Wattignies, Vendeville, Houplin-Ancoisne",
+      demo:" · Léa Marchand, coiffeuse à domicile, secteur Seclin. Données fictives.",
+      equipe:null,
+      rdv:[
+        { h:540, min:90, nom:"Nathalie Caron", presta:"Couleur racines + brushing", prix:68,
+          ville:"Seclin", detail:"12 rue Marx Dormoy · 2e étage, code 4417B", etat:"paye" },
+        { h:645, min:45, nom:"Sophie Lemaire", presta:"Coupe femme", prix:32,
+          ville:"Templemars", detail:"4 allée des Tilleuls · maison, portail bleu", etat:"paye" },
+        { h:705, min:120, nom:"Karine Dubus", presta:"Balayage + soin", prix:95,
+          ville:"Wattignies", detail:"7 rue du Maréchal Leclerc · se garer dans la cour", etat:"paye" },
+        { h:1020, min:105, nom:"Émilie Vasseur", presta:"Coupe + couleur", prix:72,
+          ville:"Seclin", detail:"22 rue Jean Jaurès · sonner chez Vasseur-Delbeke", etat:"attente" }
+      ],
+      trou:{ h:930, ville:"Wattignies", texte:"Manon a annulé hier soir." },
+      relances:[
+        { nom:"Christelle Verdière", ou:"Houplin-Ancoisne", rythme:7, ecoule:11, panier:64,
+          sms:"Coucou Christelle, c’est Léa. Ça fait 11 semaines, tu veux que je passe cette semaine ? J’ai jeudi 14 h ou vendredi 10 h." },
+        { nom:"Nadia Belkacem", ou:"Vendeville", rythme:6, ecoule:9, panier:85,
+          sms:"Bonjour Nadia, c’est Léa. Ton balayage date de 9 semaines, je serai à Vendeville mardi matin si tu veux que je passe." },
+        { nom:"Aurélie Flament", ou:"Seclin", rythme:5, ecoule:8, panier:48,
+          sms:"Coucou Aurélie, c’est Léa. Je passe sur Seclin lundi après-midi, je te garde un créneau ?" }
+      ],
+      candidates:[
+        { nom:"Léna Caruso", ou:"Wattignies", route:4, veut:"Coupe + brushing",
+          sms:"Léna, j’ai une place qui se libère vendredi à 15 h 30, je suis juste à côté avant. Ça t’irait ?" },
+        { nom:"Fanny Dhaussy", ou:"Templemars", route:7, veut:"Coupe femme",
+          sms:"Fanny, un créneau se libère vendredi 15 h 30 sur Templemars. Je te le garde une heure, tu me dis ?" },
+        { nom:"Inès Roussel", ou:"Lille", route:22, veut:"Couleur",
+          sms:"Inès, j’ai vendredi 15 h 30 mais Lille me fait 22 min de route depuis mon rendez-vous. Je préfère te proposer lundi matin." }
+      ],
+      chiffres:{ ca:"3 180 €", acompte:"148 €",
+        acompteTxt:"sauvés par l’acompte : 2 lapins qui ne sont pas arrivés",
+        retour:"310 €", retourTxt:"5 clientes récupérées par le rappel de retour",
+        kpi3:"11 h", kpi3Txt:"de route, 142 km, contre 16 h en septembre",
+        barres:[52,61,48,72,66,88] },
+      pitch:["458 € récupérés en un mois pour 29 € d’abonnement.",
+             "Cinq heures de route en moins, soit trois rendez-vous de plus par semaine si tu veux.",
+             "Le fichier clientes reste chez toi. Aucune place de marché, aucune commission."]
+    },
+
+    salon: {
+      nom:"Studio Cléo",
+      sous:"Salon · 3 coiffeuses, 4 postes · Seclin",
+      demo:" · Studio Cléo, salon de 3 coiffeuses à Seclin. Données fictives.",
+      equipe:[
+        { id:"cleo",  nom:"Cléo",  couleur:"#5B46E5", fait:"Couleur et balayage" },
+        { id:"ines",  nom:"Inès",  couleur:"#0D7A63", fait:"Balayage et soins" },
+        { id:"manon", nom:"Manon", couleur:"#A45A12", fait:"Coupe et barbe" }
+      ],
+      rdv:[
+        { h:540, min:45,  nom:"Julie Mahieu",   presta:"Coupe femme",                prix:32, qui:"cleo",  etat:"paye" },
+        { h:555, min:120, nom:"Sarah Top",      presta:"Balayage + soin",            prix:95, qui:"ines",  etat:"paye" },
+        { h:600, min:30,  nom:"Marc Delaby",    presta:"Coupe homme",                prix:22, qui:"manon", etat:"sans" },
+        { h:645, min:90,  nom:"Laure Fontaine", presta:"Couleur racines + brushing", prix:68, qui:"cleo",  etat:"paye" },
+        { h:870, min:45,  nom:"Alice Bodart",   presta:"Coupe femme",                prix:32, qui:"manon", etat:"attente" },
+        { h:900, min:120, nom:"Chloé Renard",   presta:"Balayage + soin",            prix:95, qui:"ines",  etat:"paye" }
+      ],
+      trou:{ h:780, qui:"ines", texte:"Désistement de 13 h 00 chez Inès." },
+      relances:[
+        { nom:"Patricia Lenglet", ou:"suivie par Cléo", rythme:6, ecoule:10, panier:68,
+          sms:"Bonjour Patricia, c’est le Studio Cléo. Votre couleur date de 10 semaines, Cléo a de la place jeudi à 14 h." },
+        { nom:"Sandra Dewulf", ou:"suivie par Inès", rythme:8, ecoule:13, panier:95,
+          sms:"Bonjour Sandra, c’est le Studio Cléo. Inès peut vous reprendre pour votre balayage mardi ou mercredi matin." },
+        { nom:"Camille Six", ou:"suivie par Manon", rythme:5, ecoule:9, panier:32,
+          sms:"Bonjour Camille, c’est le Studio Cléo. Manon a un créneau samedi matin si vous voulez votre coupe." }
+      ],
+      candidates:[
+        { nom:"Myriam Alloun", ou:"attend chez Inès", route:0, veut:"Couleur",
+          sms:"Myriam, une place se libère aujourd’hui à 13 h chez Inès, on vous la garde une heure ?" },
+        { nom:"Julie Top", ou:"attend, peu importe qui", route:0, veut:"Coupe femme",
+          sms:"Julie, on a une place aujourd’hui à 13 h au salon, Inès est disponible. Ça vous va ?" },
+        { nom:"Hélène Cailliau", ou:"attend chez Cléo seulement", route:99, veut:"Balayage",
+          sms:"Hélène, la place d’aujourd’hui est chez Inès et vous préférez Cléo. On vous propose jeudi avec elle." }
+      ],
+      chiffres:{ ca:"14 600 €", acompte:"420 €",
+        acompteTxt:"sauvés par l’acompte : 6 rendez-vous non honorés évités",
+        retour:"890 €", retourTxt:"12 clientes récupérées par le rappel de retour",
+        kpi3:"71 %", kpi3Txt:"de postes occupés, contre 63 % en septembre",
+        barres:[58,64,51,70,68,85] },
+      pitch:["1 310 € récupérés en un mois pour 69 € d’abonnement.",
+             "Chaque coiffeuse voit sa journée, le salon voit l’ensemble.",
+             "Le fichier clientes reste au salon. Aucune place de marché, aucune commission."]
+    }
+  };
+
+  /* ═══════════ état ═══════════ */
+
+  var S = {
+    mode:"domicile",
+    vue:"jour",
+    filtre:"tous",
+    R:{ acompte:true, part:30, sms:true, envoi:"moi", veille:true, retour:true, trou:true },
+    faits:{}
+  };
+
+  try {
+    var sauve = localStorage.getItem("tournee.reglages");
+    if (sauve) {
+      var o = JSON.parse(sauve);
+      Object.keys(S.R).forEach(function(k){ if (o && k in o) S.R[k] = o[k]; });
+    }
+  } catch (e) { /* navigation privée : on garde les valeurs par défaut */ }
+
+  function garder(){
+    try { localStorage.setItem("tournee.reglages", JSON.stringify(S.R)); } catch (e) {}
+  }
+
+  function D(){ return DATA[S.mode]; }
+
+  /* ═══════════ outils ═══════════ */
+
+  function hhmm(m){
+    var h = Math.floor(m / 60), r = m % 60;
+    return h + "h" + (r < 10 ? "0" + r : r);
+  }
+  function duree(m){
+    var h = Math.floor(m / 60), r = m % 60;
+    return (h ? h + " h" : "") + (h && r ? " " : "") + (r ? r + " min" : "");
+  }
+  function initiales(nom){
+    return nom.split(" ").map(function(x){ return x.charAt(0); }).join("").slice(0,2).toUpperCase();
+  }
+  function echap(t){
+    return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function acompteDe(prix){
+    return S.R.acompte ? Math.max(5, Math.round(prix * S.R.part / 100)) : 0;
+  }
+  function route(a, b){
+    var p = POS[a], q = POS[b];
+    if (!p || !q || a === b) return { min:5, km:2 };
+    var d = Math.sqrt(Math.pow(p[0]-q[0],2) + Math.pow(p[1]-q[1],2));
+    return { min: Math.round(d * 2.2) + 4, km: Math.max(1, Math.round(d * 1.4)) };
+  }
+  function membre(id){
+    var e = D().equipe || [];
+    for (var i = 0; i < e.length; i++) if (e[i].id === id) return e[i];
+    return null;
+  }
+  function tries(){
+    return D().rdv.slice().sort(function(a, b){ return a.h - b.h; });
+  }
+
+  /* ═══════════ vue : aujourd'hui ═══════════ */
+
+  function rendreJour(){
+    var d = D(), liste = tries(), salon = !!d.equipe;
+    var ca = 0, minutesRoute = 0, kmTotal = 0, minutes = 0;
+    liste.forEach(function(r){ ca += r.prix; minutes += r.min; });
+
+    var h = '<div class="titre-vue">' +
+      '<p class="sur">Vendredi 4 décembre</p>' +
+      '<h2>' + (salon ? "Le planning du salon" : "Ta tournée du jour") + '</h2>' +
+      '<p>' + liste.length + ' rendez-vous, un trou à ' + hhmm(d.trou.h) +
+      (salon ? ' chez ' + membre(d.trou.qui).nom : '') + '.</p></div>';
+
+    var corps = "", prec = null, trouPose = false;
+    liste.forEach(function(r){
+      if (salon) {
+        if (S.filtre !== "tous" && r.qui !== S.filtre) return;
+        if (!trouPose && r.h > d.trou.h && (S.filtre === "tous" || S.filtre === d.trou.qui)) {
+          corps += blocTrou(); trouPose = true;
+        }
+        corps += carteRdv(r, true);
+        return;
+      }
+      if (prec) {
+        var t = route(prec.ville, r.ville);
+        minutesRoute += t.min; kmTotal += t.km;
+        corps += '<div class="trajet"><span>' + t.min + ' min de route · ' + t.km +
+                 ' km vers ' + echap(r.ville) + '</span></div>';
+      }
+      if (!trouPose && prec && prec.h < d.trou.h && r.h > d.trou.h) { corps += blocTrou(); trouPose = true; }
+      corps += carteRdv(r, false);
+      prec = r;
+    });
+    if (!trouPose && (S.filtre === "tous" || !salon || S.filtre === d.trou.qui)) corps += blocTrou();
+
+    var b2, b3;
+    if (salon) {
+      b2 = Math.round(minutes / (d.equipe.length * 8 * 60) * 100) + " %";
+      b3 = d.equipe.length;
+    } else {
+      b2 = minutesRoute + " min";
+      b3 = "1";
+    }
+    h += '<div class="bandeau">' +
+      '<div><b class="num">' + ca + ' €</b><span>encaissé aujourd’hui</span></div>' +
+      '<div><b class="num">' + b2 + '</b><span>' +
+        (salon ? "de postes occupés" : "de route, " + kmTotal + " km") + '</span></div>' +
+      '<div><b class="num">' + b3 + '</b><span>' +
+        (salon ? "coiffeuses au travail" : "créneau à remplir") + '</span></div>' +
+      '</div>';
+
+    if (salon) {
+      h += '<div class="filtres" role="group" aria-label="Filtrer par coiffeuse">' +
+        '<button type="button" data-filtre="tous" aria-pressed="' + (S.filtre === "tous") + '">Tout le salon</button>' +
+        d.equipe.map(function(m){
+          return '<button type="button" data-filtre="' + m.id + '" aria-pressed="' + (S.filtre === m.id) + '">' +
+            '<span class="puce" style="background:' + m.couleur + '"></span>' + m.nom + '</button>';
+        }).join("") + '</div>';
+    }
+
+    h += '<button class="btn creux large" type="button" id="ouvrir-ajout">+ Ajouter un rendez-vous</button>' +
+         '<div id="zone-ajout"></div>' +
+         '<div class="fil">' + corps + '</div>' +
+         '<div class="pied">' + (salon
+           ? "Chaque rendez-vous est affecté à une coiffeuse. Le salon voit tout, chacune voit sa journée."
+           : "Le temps de route est compté dans l’agenda. Une cliente ne peut pas réserver un créneau que tu n’as pas le temps d’atteindre.") +
+         '</div>';
+
+    var vue = document.getElementById("v-jour");
+    vue.innerHTML = h;
+
+    Array.prototype.forEach.call(vue.querySelectorAll("[data-filtre]"), function(b){
+      b.addEventListener("click", function(){ S.filtre = b.dataset.filtre; rendreJour(); });
+    });
+    vue.querySelector("#ouvrir-ajout").addEventListener("click", formulaireAjout);
+    var t = vue.querySelector("#aller-trou");
+    if (t) t.addEventListener("click", function(){ montrer("trous"); });
+  }
+
+  function carteRdv(r, salon){
+    var m = salon ? membre(r.qui) : null;
+    var ac = acompteDe(r.prix);
+    var etiq = "";
+    if (S.R.acompte && r.etat !== "sans") {
+      etiq = r.etat === "attente"
+        ? '<div class="etiq att">Acompte ' + ac + ' € en attente</div>'
+        : '<div class="etiq">Acompte ' + ac + ' € payé</div>';
+    }
+    if (r.neuf) etiq += ' <span class="etiq neuf">Ajouté à la main</span>';
+    return '<article class="rdv">' +
+      (m ? '<span class="bande" style="background:' + m.couleur + '"></span>' : '') +
+      '<div class="heure">' + hhmm(r.h) + '<small>' + duree(r.min) + '</small></div>' +
+      '<div><span class="prix num">' + r.prix + ' €</span>' +
+      '<h3>' + echap(r.nom) + '</h3>' +
+      '<div class="presta">' + echap(r.presta) + '</div>' +
+      (m ? '<div class="etiq qui">Avec ' + m.nom + '</div>' : '') +
+      (r.detail ? '<span class="lieu">' + echap(r.detail) + '</span>' : '') +
+      etiq + '</div></article>';
+  }
+
+  function blocTrou(){
+    var d = D(), salon = !!d.equipe, pris = S.faits["trou-" + S.mode];
+    if (pris) {
+      return '<article class="trou"><h3>' + hhmm(d.trou.h) + ' · proposé à ' + echap(pris) + '</h3>' +
+        '<p>Message parti. La place est bloquée une heure, le temps qu’elle réponde.</p></article>';
+    }
+    return '<article class="trou"><h3>' + hhmm(d.trou.h) + ' · créneau libre' +
+      (salon ? ' chez ' + membre(d.trou.qui).nom : '') + '</h3>' +
+      '<p>' + echap(d.trou.texte) + ' ' +
+      (salon ? "Trois clientes de la liste d’attente peuvent le prendre."
+             : "Trois clientes de la liste d’attente sont sur ta route.") + '</p>' +
+      '<button class="btn plein large" type="button" id="aller-trou">Voir qui peut le prendre</button></article>';
+  }
+
+  /* ═══════════ ajouter un rendez-vous à la main ═══════════ */
+
+  function formulaireAjout(){
+    var d = D(), salon = !!d.equipe, zone = document.getElementById("zone-ajout");
+    if (zone.dataset.ouvert === "1") { fermerAjout(); return; }
+    zone.dataset.ouvert = "1";
+
+    var heures = [];
+    for (var m = 480; m <= 1140; m += 15) heures.push(m);
+
+    zone.innerHTML =
+      '<div class="carte" style="margin-top:12px">' +
+        '<h3 style="font-size:17px;font-weight:800">Nouveau rendez-vous</h3>' +
+        '<div class="champ"><label for="f-nom">Cliente</label>' +
+          '<input id="f-nom" type="text" autocomplete="off" placeholder="Prénom et nom"></div>' +
+        '<div class="champ"><label for="f-presta">Prestation</label><select id="f-presta">' +
+          PRESTATIONS.map(function(p, i){
+            return '<option value="' + i + '">' + p.nom + ' · ' + duree(p.min) + ' · ' + p.prix + ' €</option>';
+          }).join("") + '</select></div>' +
+        '<div class="deux">' +
+          '<div class="champ"><label for="f-heure">Heure</label><select id="f-heure">' +
+            heures.map(function(x){
+              return '<option value="' + x + '"' + (x === 960 ? " selected" : "") + '>' + hhmm(x) + '</option>';
+            }).join("") + '</select></div>' +
+          (salon
+            ? '<div class="champ"><label for="f-qui">Coiffeuse</label><select id="f-qui">' +
+                '<option value="auto">La première libre</option>' +
+                d.equipe.map(function(x){ return '<option value="' + x.id + '">' + x.nom + '</option>'; }).join("") +
+              '</select></div>'
+            : '<div class="champ"><label for="f-ville">Ville</label><select id="f-ville">' +
+                Object.keys(POS).map(function(v){ return '<option value="' + v + '">' + v + '</option>'; }).join("") +
+              '</select></div>') +
+        '</div>' +
+        (salon ? '' :
+          '<div class="champ"><label for="f-detail">Adresse et accès</label>' +
+          '<input id="f-detail" type="text" autocomplete="off" placeholder="Rue, étage, code, où se garer"></div>') +
+        '<div class="row" style="margin-top:6px"><div class="corps">' +
+          '<h4>Demander l’acompte</h4><p id="f-ac-txt"></p></div>' +
+          '<button class="inter" type="button" id="f-ac" role="switch" aria-checked="true" aria-label="Demander l’acompte"></button>' +
+        '</div>' +
+        '<div id="f-erreur" class="avis" hidden></div>' +
+        '<button class="btn plein large" type="button" id="f-ok">Ajouter au planning</button>' +
+        '<button class="btn creux large" type="button" id="f-annul">Annuler</button>' +
+      '</div>';
+
+    var inter = document.getElementById("f-ac");
+    var demande = S.R.acompte;
+
+    function majAc(){
+      inter.setAttribute("aria-checked", String(demande && S.R.acompte));
+      inter.disabled = !S.R.acompte;
+      var prix = PRESTATIONS[Number(document.getElementById("f-presta").value)].prix;
+      document.getElementById("f-ac-txt").textContent = !S.R.acompte
+        ? "L’acompte est éteint dans les réglages."
+        : (demande ? "Un lien de paiement de " + acompteDe(prix) + " € part par SMS."
+                   : "Pas d’acompte pour cette cliente.");
+    }
+    inter.addEventListener("click", function(){ if (!S.R.acompte) return; demande = !demande; majAc(); });
+    document.getElementById("f-presta").addEventListener("change", majAc);
+    majAc();
+
+    document.getElementById("f-annul").addEventListener("click", fermerAjout);
+    document.getElementById("f-ok").addEventListener("click", function(){
+      var nom = document.getElementById("f-nom").value.trim();
+      var err = document.getElementById("f-erreur");
+      err.hidden = true;
+      if (nom.length < 2) {
+        err.textContent = "Il manque le nom de la cliente.";
+        err.hidden = false;
+        document.getElementById("f-nom").focus();
+        return;
+      }
+      var p = PRESTATIONS[Number(document.getElementById("f-presta").value)];
+      var heure = Number(document.getElementById("f-heure").value);
+      var r = { h:heure, min:p.min, nom:nom, presta:p.nom, prix:p.prix, neuf:true,
+                etat:(S.R.acompte && demande) ? "attente" : "sans" };
+      if (salon) {
+        var q = document.getElementById("f-qui").value;
+        if (q === "auto") q = premiereLibre(heure, p.min);
+        if (!q) {
+          err.textContent = "Tout le monde est occupé à " + hhmm(heure) +
+            ". Choisis une autre heure, ou une coiffeuse précise.";
+          err.hidden = false;
+          return;
+        }
+        r.qui = q;
+      } else {
+        r.ville = document.getElementById("f-ville").value;
+        r.detail = document.getElementById("f-detail").value.trim() || r.ville;
+      }
+      D().rdv.push(r);
+      fermerAjout();
+      rendreJour();
+      window.scrollTo(0, 0);
+    });
+  }
+
+  function fermerAjout(){
+    var zone = document.getElementById("zone-ajout");
+    if (zone) { zone.dataset.ouvert = "0"; zone.innerHTML = ""; }
+  }
+
+  function premiereLibre(h, min){
+    var e = D().equipe, pris = D().rdv;
+    for (var i = 0; i < e.length; i++) {
+      var libre = true;
+      for (var j = 0; j < pris.length; j++) {
+        if (pris[j].qui !== e[i].id) continue;
+        if (h < pris[j].h + pris[j].min && pris[j].h < h + min) { libre = false; break; }
+      }
+      if (libre) return e[i].id;
+    }
+    return null;
+  }
+
+  /* ═══════════ vue : clientes ═══════════ */
+
+  function libelleEnvoi(){
+    return S.R.envoi === "moi" ? "Ouvrir le message sur mon téléphone" : "Envoyer le rappel";
+  }
+
+  function rendreClientes(){
+    var d = D();
+    var actif = S.R.sms && S.R.retour;
+    var somme = d.relances.reduce(function(t, r){ return t + r.panier; }, 0);
+
+    var h = '<div class="titre-vue"><p class="sur">Moteur de retour</p>' +
+      '<h2>Elles devraient être revenues</h2>' +
+      '<p>Chaque cliente a son propre rythme. Quand elle le dépasse, elle apparaît ici.</p></div>' +
+      '<div class="bandeau">' +
+        '<div><b class="num">' + d.relances.length + '</b><span>en retard</span></div>' +
+        '<div><b class="num">' + somme + ' €</b><span>de chiffre en jeu</span></div>' +
+        '<div><b class="num">68 %</b><span>taux de retour</span></div>' +
+      '</div>';
+
+    if (!actif) {
+      h += '<div class="avis">Les rappels de retour sont éteints dans les réglages. ' +
+           'Les clientes en retard restent listées, mais rien ne part.</div>';
+    }
+
+    h += '<div class="liste">' + d.relances.map(function(r, i){
+      var fait = S.faits["rel-" + S.mode + "-" + i];
+      return '<article class="carte">' +
+        '<div class="cli"><div class="ini">' + initiales(r.nom) + '</div><div style="min-width:0">' +
+          '<span class="prix num">' + r.panier + ' €</span>' +
+          '<h3>' + echap(r.nom) + '</h3>' +
+          '<div class="meta">' + echap(r.ou) + ' · vient toutes les ' + r.rythme + ' semaines</div>' +
+          '<div class="jauge"><i style="width:' + Math.min(100, Math.round(r.ecoule / r.rythme * 62)) + '%"></i></div>' +
+          '<div class="meta" style="margin-top:6px">' + r.ecoule + ' semaines sans venir · <strong>' +
+            (r.ecoule - r.rythme) + ' semaines de retard</strong></div>' +
+        '</div></div>' +
+        '<div class="bulle"><em>Message prêt</em>' + echap(r.sms) + '</div>' +
+        '<button class="btn ' + (fait ? "creux" : "plein") + ' large" type="button" data-rel="' + i + '"' +
+          (fait || !actif ? " disabled" : "") + '>' +
+          (fait ? echap(fait) : (actif ? libelleEnvoi() : "Rappels éteints")) + '</button>' +
+        '</article>';
+    }).join("") + '</div>' +
+    '<div class="pied">Un seul message, au bon moment, à la bonne personne. Pas de campagne envoyée à tout le fichier.</div>';
+
+    var vue = document.getElementById("v-clientes");
+    vue.innerHTML = h;
+    Array.prototype.forEach.call(vue.querySelectorAll("[data-rel]"), function(b){
+      b.addEventListener("click", function(){
+        var i = Number(b.dataset.rel);
+        var prenom = d.relances[i].nom.split(" ")[0];
+        S.faits["rel-" + S.mode + "-" + i] =
+          (S.R.envoi === "moi" ? "Message ouvert pour " : "Rappel envoyé à ") + prenom;
+        rendreClientes();
+        majPastille();
+      });
+    });
+  }
+
+  function majPastille(){
+    var p = document.getElementById("pastille");
+    if (!p) return;
+    var reste = 0;
+    D().relances.forEach(function(r, i){ if (!S.faits["rel-" + S.mode + "-" + i]) reste += 1; });
+    p.hidden = (reste === 0) || !(S.R.sms && S.R.retour);
+  }
+
+  /* ═══════════ vue : trous ═══════════ */
+
+  function rendreTrous(){
+    var d = D(), salon = !!d.equipe, actif = S.R.sms && S.R.trou;
+
+    var h = '<div class="titre-vue"><p class="sur">Liste d’attente</p>' +
+      '<h2>Remplir le trou de ' + hhmm(d.trou.h) + '</h2>' +
+      '<p>' + (salon
+        ? "Classées selon la coiffeuse qu’elles suivent. Celle qui ne veut que Cléo se voit proposer un autre jour."
+        : "Classées par temps de route depuis ton rendez-vous précédent, à Wattignies.") + '</p></div>';
+
+    if (!actif) h += '<div class="avis">Les propositions de créneau sont éteintes dans les réglages.</div>';
+
+    h += '<div class="carte" style="margin-top:16px"><div>' + d.candidates.map(function(c, i){
+      var loin = c.route > 15;
+      var fait = S.faits["cand-" + S.mode + "-" + i];
+      return '<div class="cand"><div class="ini">' + initiales(c.nom) + '</div>' +
+        '<div class="corps"><h4>' + echap(c.nom) + '</h4>' +
+        '<div class="meta' + (loin ? " loin" : "") + '">' + echap(c.ou) +
+          (salon ? "" : " · " + c.route + " min de route") + (loin ? " · à décaler" : "") +
+          ' · ' + echap(c.veut) + '</div></div>' +
+        '<button class="mini' + (fait ? " fait" : "") + '" type="button" data-cand="' + i + '"' +
+          (fait || !actif ? " disabled" : "") + '>' +
+          (fait ? echap(fait) : (loin ? "Autre jour" : "Proposer")) + '</button></div>';
+    }).join("") + '</div>' +
+      '<div class="bulle"><em>Message envoyé</em>' +
+        echap(S.faits["sms-" + S.mode] || "Choisis une cliente pour voir le message.") + '</div></div>';
+
+    h += '<div class="pitch"><h3>Pourquoi ça marche</h3><ul>' +
+      (salon
+        ? '<li>La liste d’attente sait qui suit quelle coiffeuse, donc elle ne propose pas n’importe qui à n’importe qui.</li>'
+        : '<li>La liste d’attente connaît l’adresse de chacune, donc elle ne propose que ce qui tient dans la tournée.</li>') +
+      '<li>La première qui répond prend la place, les autres reçoivent un mot pour la prochaine fois.</li>' +
+      (salon
+        ? '<li>Le poste se remplit en quelques minutes, sans que personne décroche le téléphone.</li>'
+        : '<li>Le créneau se remplit en quelques minutes, sans story ni appels en série.</li>') +
+      '</ul></div>';
+
+    var vue = document.getElementById("v-trous");
+    vue.innerHTML = h;
+    Array.prototype.forEach.call(vue.querySelectorAll("[data-cand]"), function(b){
+      b.addEventListener("click", function(){
+        var i = Number(b.dataset.cand), c = d.candidates[i], loin = c.route > 15;
+        S.faits["cand-" + S.mode + "-" + i] = loin ? "Décalée" : "Proposé";
+        S.faits["sms-" + S.mode] = c.sms;
+        if (!loin) S.faits["trou-" + S.mode] = c.nom.split(" ")[0];
+        rendreTrous();
+        rendreJour();
+      });
+    });
+  }
+
+  /* ═══════════ vue : chiffres ═══════════ */
+
+  function rendreChiffres(){
+    var d = D(), c = d.chiffres;
+    var rappels = S.R.sms && S.R.retour;
+    document.getElementById("v-chiffres").innerHTML =
+      '<div class="titre-vue"><p class="sur">Novembre 2026</p>' +
+      '<h2>Ce que ça t’a rapporté</h2>' +
+      '<p>Pas des statistiques, des euros que tu n’aurais pas eus.</p></div>' +
+      '<div class="chiffres">' +
+        '<div class="kpi gros"><b class="num">' + c.ca + '</b><span>chiffre d’affaires du mois</span>' +
+          '<div class="barres" aria-hidden="true">' +
+            c.barres.map(function(v){ return '<i style="height:' + v + '%"></i>'; }).join("") +
+          '</div><div class="legende" aria-hidden="true">' +
+            '<span>juin</span><span>juil</span><span>août</span><span>sept</span><span>oct</span><span>nov</span>' +
+          '</div></div>' +
+        '<div class="kpi vert' + (S.R.acompte ? "" : " eteint") + '"><b class="num">' +
+          (S.R.acompte ? c.acompte : "0 €") + '</b><span>' +
+          (S.R.acompte ? c.acompteTxt : "acompte éteint : plus rien n’empêche un lapin") + '</span></div>' +
+        '<div class="kpi vert' + (rappels ? "" : " eteint") + '"><b class="num">' +
+          (rappels ? c.retour : "0 €") + '</b><span>' +
+          (rappels ? c.retourTxt : "rappels éteints : personne n’est relancé") + '</span></div>' +
+        '<div class="kpi"><b class="num">' + c.kpi3 + '</b><span>' + c.kpi3Txt + '</span></div>' +
+        '<div class="kpi"><b class="num">0</b><span>rendez-vous non honoré ce mois-ci</span></div>' +
+      '</div>' +
+      '<div class="pitch"><h3>L’argument de vente, en une phrase</h3><ul>' +
+        d.pitch.map(function(x){ return '<li>' + x + '</li>'; }).join("") + '</ul></div>' +
+      '<div class="pied">Chiffres d’exemple. Les deux cases vertes s’éteignent si tu coupes l’acompte ou les rappels.</div>';
+  }
+
+  /* ═══════════ vue : réglages ═══════════ */
+
+  function ligne(titre, sous, droite){
+    return '<div class="row"><div class="corps"><h4>' + titre + '</h4><p>' + sous + '</p></div>' + droite + '</div>';
+  }
+  function ligneSous(titre, droite){
+    return '<div class="row sous"><div class="corps"><h4>' + titre + '</h4></div>' + droite + '</div>';
+  }
+  function inter(id, valeur, desactive){
+    return '<button class="inter" type="button" id="' + id + '" role="switch" aria-checked="' + !!valeur + '"' +
+      (desactive ? " disabled" : "") + ' aria-label="' + id + '"></button>';
+  }
+  function brancherInter(id, poser){
+    var el = document.getElementById(id);
+    if (!el || el.disabled) return;
+    el.addEventListener("click", function(){
+      poser(el.getAttribute("aria-checked") !== "true");
+      apres();
+    });
+  }
+
+  function rendreReglages(){
+    var d = D(), salon = !!d.equipe;
+
+    document.getElementById("v-reglages").innerHTML =
+      '<div class="titre-vue"><p class="sur">Réglages</p>' +
+      '<h2>Ce que tu allumes ou pas</h2>' +
+      '<p>Chaque interrupteur change tout de suite ce que voient la cliente et toi.</p></div>' +
+
+      '<div class="bloc"><h3>L’acompte à la réservation</h3><div class="carte">' +
+        ligne("Demander un acompte",
+              "La cliente règle une part en ligne pour bloquer le créneau.",
+              inter("r-acompte", S.R.acompte)) +
+        '<div class="' + (S.R.acompte ? "" : "eteint") + '">' +
+          '<div class="row"><div class="corps"><h4>Part demandée</h4>' +
+            '<p>Sur une coupe à 32 €, cela fait ' + Math.max(5, Math.round(32 * S.R.part / 100)) + ' €.</p></div></div>' +
+          '<div class="segment">' +
+            [20, 30, 50].map(function(p){
+              return '<button type="button" data-part="' + p + '" aria-pressed="' + (S.R.part === p) + '"' +
+                (S.R.acompte ? "" : " disabled") + '>' + p + ' %</button>';
+            }).join("") + '</div>' +
+        '</div>' +
+        ligne("Remboursé si annulation plus de 24 h avant", "Au-delà, l’acompte reste acquis.",
+              inter("r-rembours", true, true)) +
+      '</div>' +
+      (S.R.acompte ? "" :
+        '<div class="avis">Sans acompte, rien n’empêche un lapin. En novembre, l’acompte a évité ' +
+        (salon ? "6 rendez-vous non honorés, soit 420 €" : "2 annulations de dernière minute, soit 148 €") + '.</div>') +
+      '</div>' +
+
+      '<div class="bloc"><h3>Les rappels par SMS</h3><div class="carte">' +
+        ligne("Service de rappels", "Tout ce qui part automatiquement vers les clientes.",
+              inter("r-sms", S.R.sms)) +
+        '<div class="' + (S.R.sms ? "" : "eteint") + '">' +
+          '<div class="row"><div class="corps"><h4>Qui envoie</h4><p>' +
+            (S.R.envoi === "moi"
+              ? "Le message s’ouvre dans tes SMS, tu appuies sur envoyer. Gratuit, et la cliente peut te répondre."
+              : "Le service envoie tout seul, même quand tu as les mains dans les cheveux. Environ 0,05 € le SMS.") +
+          '</p></div></div>' +
+          '<div class="segment">' +
+            '<button type="button" data-envoi="moi" aria-pressed="' + (S.R.envoi === "moi") + '"' +
+              (S.R.sms ? "" : " disabled") + '>Mon téléphone</button>' +
+            '<button type="button" data-envoi="service" aria-pressed="' + (S.R.envoi === "service") + '"' +
+              (S.R.sms ? "" : " disabled") + '>Le service</button>' +
+          '</div>' +
+          ligneSous("Rappel la veille du rendez-vous", inter("r-veille", S.R.veille, !S.R.sms)) +
+          ligneSous("Relance des clientes en retard", inter("r-retour", S.R.retour, !S.R.sms)) +
+          ligneSous("Proposer un créneau qui se libère", inter("r-trou", S.R.trou, !S.R.sms)) +
+        '</div>' +
+      '</div></div>' +
+
+      (salon
+        ? '<div class="bloc"><h3>L’équipe</h3><div class="carte">' +
+            d.equipe.map(function(m){
+              var n = d.rdv.filter(function(r){ return r.qui === m.id; }).length;
+              return '<div class="row"><span class="puce" style="background:' + m.couleur +
+                ';width:12px;height:12px"></span><div class="corps"><h4>' + m.nom + '</h4>' +
+                '<p>' + m.fait + ' · ' + n + ' rendez-vous aujourd’hui</p></div>' +
+                '<span class="val">Agenda propre</span></div>';
+            }).join("") +
+            '<div class="row"><div class="corps"><h4>Postes</h4>' +
+            '<p>Quatre fauteuils, trois occupés au maximum en même temps.</p></div><span class="val">4</span></div>' +
+          '</div></div>'
+        : '<div class="bloc"><h3>Zone et déplacement</h3><div class="carte">' +
+            '<div class="row"><div class="corps"><h4>Zone de déplacement</h4>' +
+            '<p>Au-delà, les créneaux ne sont pas proposés.</p></div><span class="val">15 km</span></div>' +
+            '<div class="row"><div class="corps"><h4>Frais au-delà de la zone</h4>' +
+            '<p>Ajoutés au prix de la prestation.</p></div><span class="val">0,50 €/km</span></div>' +
+            '<div class="row"><div class="corps"><h4>Temps de route</h4>' +
+            '<p>Bloqué dans l’agenda entre deux clientes.</p></div><span class="val">Automatique</span></div>' +
+          '</div></div>') +
+
+      '<div class="pied">Démo : les réglages sont gardés dans ce navigateur, rien n’est envoyé nulle part.</div>';
+
+    brancherInter("r-acompte", function(v){ S.R.acompte = v; });
+    brancherInter("r-sms", function(v){ S.R.sms = v; });
+    brancherInter("r-veille", function(v){ S.R.veille = v; });
+    brancherInter("r-retour", function(v){ S.R.retour = v; });
+    brancherInter("r-trou", function(v){ S.R.trou = v; });
+
+    var vue = document.getElementById("v-reglages");
+    Array.prototype.forEach.call(vue.querySelectorAll("[data-part]"), function(b){
+      b.addEventListener("click", function(){ S.R.part = Number(b.dataset.part); apres(); });
+    });
+    Array.prototype.forEach.call(vue.querySelectorAll("[data-envoi]"), function(b){
+      b.addEventListener("click", function(){ S.R.envoi = b.dataset.envoi; apres(); });
+    });
+  }
+
+  function apres(){
+    garder();
+    rendreJour();
+    rendreClientes();
+    rendreTrous();
+    rendreChiffres();
+    rendreReglages();
+    rendreCliente();
+    majPastille();
+  }
+
+  /* ═══════════ côté cliente ═══════════ */
+
+  var choix = { presta:0, creneau:null, qui:"auto" };
+
+  function rendreCliente(){
+    var d = D(), salon = !!d.equipe;
+    var p = PRESTATIONS[choix.presta];
+    var ac = acompteDe(p.prix);
+    var zone = document.getElementById("cli");
+
+    zone.innerHTML =
+      '<div class="entete"><h2>' + echap(d.nom) + '</h2><p>' + echap(d.sous) + '</p></div>' +
+
+      '<div class="titre-vue"><p class="sur">Étape 1</p><h2 style="font-size:20px">Ta prestation</h2></div>' +
+      '<div class="choix">' + PRESTATIONS.map(function(x, i){
+        return '<button class="opt" type="button" data-presta="' + i + '" aria-pressed="' + (choix.presta === i) + '">' +
+          '<div class="corps"><h4>' + x.nom + '</h4><div class="meta">' + duree(x.min) + '</div></div>' +
+          '<div class="p num">' + x.prix + ' €</div></button>';
+      }).join("") + '</div>' +
+
+      (salon
+        ? '<div class="titre-vue"><p class="sur">Étape 2</p><h2 style="font-size:20px">Avec qui ?</h2></div>' +
+          '<div class="choix">' +
+            '<button class="opt" type="button" data-qui="auto" aria-pressed="' + (choix.qui === "auto") + '">' +
+              '<div class="corps"><h4>Peu importe</h4>' +
+              '<div class="meta">La première disponible, donc plus de créneaux</div></div></button>' +
+            d.equipe.map(function(m){
+              return '<button class="opt" type="button" data-qui="' + m.id + '" aria-pressed="' + (choix.qui === m.id) + '">' +
+                '<div class="corps"><h4>' + m.nom + '</h4><div class="meta">' + m.fait + '</div></div>' +
+                '<span class="puce" style="background:' + m.couleur + ';width:12px;height:12px"></span></button>';
+            }).join("") + '</div>'
+        : '') +
+
+      '<div class="titre-vue"><p class="sur">Étape ' + (salon ? 3 : 2) + '</p>' +
+      '<h2 style="font-size:20px">Ton créneau</h2></div>' +
+      '<p class="note" style="margin-top:6px">' + (salon
+        ? "Les créneaux affichés sont ceux où la coiffeuse choisie est libre."
+        : "Seuls les créneaux que Léa peut atteindre depuis son rendez-vous précédent sont proposés.") + '</p>' +
+      '<div class="creneaux">' +
+        ["Ven. 15h30","Lun. 9h00","Lun. 14h15","Mar. 10h30","Mer. 16h00","Jeu. 11h00"].map(function(c){
+          return '<button class="cr" type="button" data-cr="' + c + '" aria-pressed="' + (choix.creneau === c) + '">' + c + '</button>';
+        }).join("") + '</div>' +
+
+      '<div class="titre-vue"><p class="sur">Étape ' + (salon ? 4 : 3) + '</p>' +
+      '<h2 style="font-size:20px">' + (S.R.acompte ? "L’acompte" : "On confirme") + '</h2></div>' +
+      '<div class="recap">' +
+        '<div class="ligne"><span>' + p.nom + '</span><span class="num">' + duree(p.min) + '</span></div>' +
+        (salon ? '<div class="ligne"><span>Avec</span><span>' +
+          (choix.qui === "auto" ? "la première libre" : membre(choix.qui).nom) + '</span></div>' : '') +
+        '<div class="ligne"><span>' + (choix.creneau || "Créneau à choisir") + '</span>' +
+          '<span class="num">' + p.prix + ' €</span></div>' +
+        (S.R.acompte
+          ? '<div class="ligne fort"><span>À régler maintenant</span><span class="num">' + ac + ' €</span></div>' +
+            '<p class="note">Le reste se règle sur place. L’acompte est déduit du prix final et remboursé si tu annules plus de 24 h avant.</p>'
+          : '<div class="ligne fort"><span>À régler sur place</span><span class="num">' + p.prix + ' €</span></div>' +
+            '<p class="note">Aucun acompte demandé. Le créneau est bloqué sur parole.</p>') +
+      '</div>' +
+      '<button class="btn plein large" type="button" id="payer"' + (choix.creneau ? "" : " disabled") + '>' +
+        (!choix.creneau ? "Choisis un créneau"
+          : (S.R.acompte ? "Payer l’acompte de " + ac + " € et réserver" : "Réserver le rendez-vous")) +
+      '</button>' +
+      '<div class="pied">Démo : aucun paiement réel, aucune donnée enregistrée.</div>';
+
+    Array.prototype.forEach.call(zone.querySelectorAll("[data-presta]"), function(b){
+      b.addEventListener("click", function(){ choix.presta = Number(b.dataset.presta); rendreCliente(); });
+    });
+    Array.prototype.forEach.call(zone.querySelectorAll("[data-qui]"), function(b){
+      b.addEventListener("click", function(){ choix.qui = b.dataset.qui; rendreCliente(); });
+    });
+    Array.prototype.forEach.call(zone.querySelectorAll("[data-cr]"), function(b){
+      b.addEventListener("click", function(){ choix.creneau = b.dataset.cr; rendreCliente(); });
+    });
+    var pay = document.getElementById("payer");
+    if (pay) pay.addEventListener("click", confirmer);
+  }
+
+  function confirmer(){
+    if (!choix.creneau) return;
+    var d = D(), salon = !!d.equipe, p = PRESTATIONS[choix.presta], ac = acompteDe(p.prix);
+    var avec = salon ? (choix.qui === "auto" ? "Inès, la première libre" : membre(choix.qui).nom)
+                     : d.nom.split(" ")[0];
+    document.getElementById("cli").innerHTML =
+      '<div class="carte ok-ecran" style="margin-top:20px">' +
+        '<div class="ok-rond"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></div>' +
+        '<h2 style="font-size:22px;font-weight:800">C’est réservé</h2>' +
+        '<p style="color:var(--muted);margin:8px 0 0;font-size:14.5px">' +
+          p.nom + ' · ' + choix.creneau + ' · avec ' + avec + '. ' +
+          (S.R.acompte ? "Acompte de " + ac + " € réglé, il restera " + (p.prix - ac) + " € sur place."
+                       : "Rien à régler maintenant, " + p.prix + " € sur place.") + '</p>' +
+        '<div class="bulle" style="text-align:left"><em>SMS reçu</em>' +
+          (salon
+            ? "Studio Cléo : c’est noté pour " + choix.creneau.toLowerCase() + " avec " + avec + ". À très vite au salon !"
+            : "Léa : c’est noté pour " + choix.creneau.toLowerCase() +
+              ". Je serai chez toi à l’heure, pense à me laisser une prise près d’un miroir. À très vite !") +
+        '</div>' +
+        '<button class="btn creux large" type="button" id="recommencer">Refaire une réservation</button>' +
+      '</div>' +
+      '<div class="pied">' + (salon
+        ? "Côté salon, le rendez-vous est déjà posé dans l’agenda de " + avec + "."
+        : "Côté Léa, le rendez-vous est déjà dans la tournée, avec le temps de route avant et après.") + '</div>';
+    document.getElementById("recommencer").addEventListener("click", function(){
+      choix.creneau = null;
+      rendreCliente();
+      window.scrollTo(0, 0);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  /* ═══════════ navigation ═══════════ */
+
+  var VUES = { jour:"v-jour", clientes:"v-clientes", trous:"v-trous", chiffres:"v-chiffres", reglages:"v-reglages" };
+
+  function montrer(nom){
+    S.vue = nom;
+    Object.keys(VUES).forEach(function(k){ document.getElementById(VUES[k]).hidden = (k !== nom); });
+    Array.prototype.forEach.call(document.querySelectorAll(".onglet"), function(o){
+      o.setAttribute("aria-selected", String(o.dataset.vue === nom));
+    });
+    window.scrollTo(0, 0);
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".onglet"), function(o){
+    o.addEventListener("click", function(){ montrer(o.dataset.vue); });
+  });
+
+  var bPro = document.getElementById("b-pro"), bCli = document.getElementById("b-cli");
   function cote(estPro){
     bPro.setAttribute("aria-pressed", String(estPro));
     bCli.setAttribute("aria-pressed", String(!estPro));
-    pro.hidden = !estPro;
-    cli.hidden = estPro;
+    document.getElementById("pro").hidden = !estPro;
+    document.getElementById("cli").hidden = estPro;
+    document.querySelector(".onglets").hidden = !estPro;
     window.scrollTo(0, 0);
   }
   bPro.addEventListener("click", function(){ cote(true); });
   bCli.addEventListener("click", function(){ cote(false); });
 
-  /* ---------- onglets ---------- */
-  var onglets = Array.prototype.slice.call(document.querySelectorAll(".onglet"));
-  var vues = { jour:"v-jour", clientes:"v-clientes", trous:"v-trous", chiffres:"v-chiffres" };
-
-  function montrer(nom){
-    Object.keys(vues).forEach(function(k){
-      document.getElementById(vues[k]).hidden = (k !== nom);
-    });
-    onglets.forEach(function(o){ o.setAttribute("aria-selected", String(o.dataset.vue === nom)); });
+  function poserMode(m){
+    S.mode = m;
+    S.filtre = "tous";
+    choix.qui = "auto";
+    choix.creneau = null;
+    document.getElementById("m-domicile").setAttribute("aria-pressed", String(m === "domicile"));
+    document.getElementById("m-salon").setAttribute("aria-pressed", String(m === "salon"));
+    document.getElementById("demo-texte").textContent = D().demo;
+    apres();
     window.scrollTo(0, 0);
   }
-  onglets.forEach(function(o){ o.addEventListener("click", function(){ montrer(o.dataset.vue); }); });
-  document.getElementById("aller-trou").addEventListener("click", function(){ montrer("trous"); });
+  document.getElementById("m-domicile").addEventListener("click", function(){ poserMode("domicile"); });
+  document.getElementById("m-salon").addEventListener("click", function(){ poserMode("salon"); });
 
-  /* ---------- moteur de retour ---------- */
-  var relances = [
-    { nom:"Christelle Verdière", ville:"Houplin-Ancoisne", rythme:7, ecoule:11, panier:64,
-      sms:"Coucou Christelle, c’est Léa. Ça fait 11 semaines, tu veux que je passe cette semaine ? J’ai jeudi 14 h ou vendredi 10 h." },
-    { nom:"Nadia Belkacem", ville:"Vendeville", rythme:6, ecoule:9, panier:85,
-      sms:"Bonjour Nadia, c’est Léa. Ton balayage date de 9 semaines, je serai à Vendeville mardi matin si tu veux que je passe." },
-    { nom:"Aurélie Flament", ville:"Seclin", rythme:5, ecoule:8, panier:48,
-      sms:"Coucou Aurélie, c’est Léa. Je passe sur Seclin lundi après-midi, je te garde un créneau ?" }
-  ];
-  var envoyees = 0;
-  var liste = document.getElementById("liste-relances");
-
-  function initiales(nom){
-    return nom.split(" ").map(function(m){ return m.charAt(0); }).join("").slice(0,2).toUpperCase();
-  }
-
-  relances.forEach(function(r, i){
-    var retard = r.ecoule - r.rythme;
-    var art = document.createElement("article");
-    art.className = "carte";
-    art.innerHTML =
-      '<div class="cli">' +
-        '<div class="ini">' + initiales(r.nom) + '</div>' +
-        '<div style="min-width:0">' +
-          '<span class="prix num">' + r.panier + ' €</span>' +
-          '<h3>' + r.nom + '</h3>' +
-          '<div class="meta">' + r.ville + ' · vient toutes les ' + r.rythme + ' semaines</div>' +
-          '<div class="jauge"><i style="width:' + Math.min(100, Math.round(r.ecoule / r.rythme * 62)) + '%"></i></div>' +
-          '<div class="meta" style="margin-top:6px">' + r.ecoule + ' semaines sans venir · <strong>' + retard + ' semaines de retard</strong></div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="bulle"><em>Message prêt</em>' + r.sms + '</div>' +
-      '<button class="btn plein large" type="button">Envoyer le rappel</button>';
-    var btn = art.querySelector("button");
-    btn.addEventListener("click", function(){
-      if (btn.disabled) return;
-      btn.disabled = true;
-      btn.textContent = "Rappel envoyé à " + r.nom.split(" ")[0];
-      btn.classList.remove("plein");
-      btn.classList.add("creux");
-      envoyees += 1;
-      majPastille();
-    });
-    liste.appendChild(art);
-  });
-
-  function majPastille(){
-    var p = document.getElementById("pastille");
-    if (p) p.hidden = (envoyees >= relances.length);
-  }
-
-  /* ---------- liste d'attente ---------- */
-  var candidates = [
-    { nom:"Léna Caruso", ville:"Wattignies", route:4, veut:"Coupe + brushing",
-      sms:"Léna, j’ai une place qui se libère vendredi à 15 h 30, je suis juste à côté avant. Ça t’irait ?" },
-    { nom:"Fanny Dhaussy", ville:"Templemars", route:7, veut:"Coupe femme",
-      sms:"Fanny, un créneau se libère vendredi 15 h 30 sur Templemars. Je te le garde 1 h, tu me dis ?" },
-    { nom:"Inès Roussel", ville:"Lille", route:22, veut:"Couleur",
-      sms:"Inès, j’ai vendredi 15 h 30 mais Lille me fait 22 min de route depuis mon rendez-vous. Je préfère te proposer lundi matin." }
-  ];
-  var zoneCand = document.getElementById("liste-cand");
-  var texteSms = document.getElementById("texte-sms");
-
-  candidates.forEach(function(c){
-    var loin = c.route > 15;
-    var el = document.createElement("div");
-    el.className = "cand";
-    el.innerHTML =
-      '<div class="ini">' + initiales(c.nom) + '</div>' +
-      '<div class="corps">' +
-        '<h4>' + c.nom + '</h4>' +
-        '<div class="meta' + (loin ? ' loin' : '') + '">' + c.ville + ' · ' + c.route + ' min de route' +
-        (loin ? ' · hors tournée' : '') + ' · ' + c.veut + '</div>' +
-      '</div>' +
-      '<button class="mini" type="button">' + (loin ? "Autre jour" : "Proposer") + '</button>';
-    var b = el.querySelector("button");
-    b.addEventListener("click", function(){
-      if (b.disabled) return;
-      b.disabled = true;
-      b.classList.add("fait");
-      b.textContent = loin ? "Décalée" : "Proposé";
-      texteSms.textContent = c.sms;
-      if (!loin) {
-        var t = document.getElementById("bloc-trou");
-        t.innerHTML = '<h3>15 h 30 · proposé à ' + c.nom.split(" ")[0] + '</h3>' +
-          '<p>Message parti. La place est bloquée 1 h, le temps qu’elle réponde.</p>';
-      }
-    });
-    zoneCand.appendChild(el);
-  });
-
-  /* ---------- côté cliente ---------- */
-  var choisie = document.querySelector("#prestations .opt[aria-pressed='true']");
-  var creneau = null;
-  var btnPayer = document.getElementById("payer");
-
-  function majRecap(){
-    document.getElementById("r-nom").textContent = choisie.dataset.nom;
-    document.getElementById("r-duree").textContent = choisie.dataset.duree;
-    document.getElementById("r-prix").textContent = choisie.dataset.prix + " €";
-    document.getElementById("r-ac").textContent = choisie.dataset.ac + " €";
-    document.getElementById("r-creneau").textContent = creneau ? creneau : "Créneau à choisir";
-    btnPayer.disabled = !creneau;
-    btnPayer.textContent = creneau
-      ? "Payer l’acompte de " + choisie.dataset.ac + " € et réserver"
-      : "Choisis un créneau";
-  }
-
-  Array.prototype.forEach.call(document.querySelectorAll("#prestations .opt"), function(o){
-    o.addEventListener("click", function(){
-      Array.prototype.forEach.call(document.querySelectorAll("#prestations .opt"), function(x){
-        x.setAttribute("aria-pressed", "false");
-      });
-      o.setAttribute("aria-pressed", "true");
-      choisie = o;
-      majRecap();
-    });
-  });
-
-  Array.prototype.forEach.call(document.querySelectorAll("#creneaux .cr"), function(c){
-    c.addEventListener("click", function(){
-      Array.prototype.forEach.call(document.querySelectorAll("#creneaux .cr"), function(x){
-        x.setAttribute("aria-pressed", "false");
-      });
-      c.setAttribute("aria-pressed", "true");
-      creneau = c.textContent.trim();
-      majRecap();
-    });
-  });
-
-  btnPayer.addEventListener("click", function(){
-    if (btnPayer.disabled) return;
-    var reste = Number(choisie.dataset.prix) - Number(choisie.dataset.ac);
-    document.getElementById("ok-detail").textContent =
-      choisie.dataset.nom + " · " + creneau + " · acompte de " + choisie.dataset.ac +
-      " € réglé, il restera " + reste + " € sur place.";
-    document.getElementById("ok-sms").textContent =
-      "Léa : c’est noté pour " + creneau.toLowerCase() + ". Je serai chez toi à l’heure, " +
-      "pense à me laisser une prise près d’un miroir. À très vite !";
-    document.getElementById("resa-form").hidden = true;
-    document.getElementById("resa-ok").hidden = false;
-    window.scrollTo(0, 0);
-  });
-
-  document.getElementById("recommencer").addEventListener("click", function(){
-    creneau = null;
-    Array.prototype.forEach.call(document.querySelectorAll("#creneaux .cr"), function(x){
-      x.setAttribute("aria-pressed", "false");
-    });
-    majRecap();
-    document.getElementById("resa-ok").hidden = true;
-    document.getElementById("resa-form").hidden = false;
-    window.scrollTo(0, 0);
-  });
-
-  majRecap();
-  majPastille();
+  /* ═══════════ départ ═══════════ */
+  document.getElementById("demo-texte").textContent = DATA.domicile.demo;
+  apres();
+  montrer("jour");
 })();
 </script>
 
